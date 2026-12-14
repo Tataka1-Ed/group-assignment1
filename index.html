@@ -152,6 +152,19 @@ html[lang=en] .base p{font-size:16px;letter-spacing:-.01em;max-width:34ch}
  .options .pill{font-size:13px;gap:4px}
  .dialogTop h2{font-size:20px}
 }
+.more{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:clamp(26px,4.4vh,48px)}
+.more #decide{margin:0}
+#duel{background:#74e4c3;box-shadow:2px 3px var(--ink);gap:10px;padding-inline:15px}
+#duel .vs-icon{width:40px}
+#duel:hover{transform:translateY(-2px);box-shadow:3px 5px var(--ink)}
+#duel:active{transform:translateY(1px);box-shadow:1px 1px var(--ink)}
+@media(max-width:760px){
+ .more{gap:12px;margin-top:22px}
+ #duel{gap:6px;height:41px;padding:0 11px}
+ #duel .vs-icon{width:33px}
+ .more #decide{padding-inline:8px;gap:6px}
+}
+@media(max-width:365px){.more{gap:8px}.more #decide{font-size:13px}#duel{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 </style>
@@ -237,7 +250,18 @@ html[lang=en] .base p{font-size:16px;letter-spacing:-.01em;max-width:34ch}
    </div>
   </article>
  </section>
- <button id="decide"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg><span data-text="random">帮我选一个</span></button>
+ <div class="more">
+  <a id="duel" href="./nailong.html?duel=1&amp;lang=zh" class="pill">
+   <svg class="vs-icon" viewBox="0 0 56 34" aria-hidden="true" stroke="#211d28" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(10 13 17)"><circle cx="13" cy="17" r="11.5" fill="#ffda47"/><path d="M10 13v2m7-2v2m-9 4q5 7 10 0" fill="none"/></g>
+    <g transform="rotate(-10 43 17)"><circle cx="43" cy="17" r="11.5" fill="#baa4ff"/><path d="M39 13v2m7-2v2m-9 4q5 7 10 0" fill="none"/></g>
+    <path d="M33 1 20 19h8l-4 14 13-19h-8Z" fill="#fffef9"/>
+   </svg>
+   <span data-text="duel">好友对决</span>
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+  </a>
+  <button id="decide"><svg class="icon" aria-hidden="true"><use href="#dice"/></svg><span data-text="random">帮我选一个</span></button>
+ </div>
 </main>
 <dialog id="sharing" aria-labelledby="dialogTitle">
  <div class="dialogTop"><h2 id="dialogTitle"></h2><button class="pill" id="dismiss"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
@@ -332,10 +356,10 @@ if(!['zh','en'].includes(lang)){
 }
 if(lang!=='en')lang='zh';
 const texts={
- zh:{home:'游戏大厅',brand:'凭感觉',shareHub:'分享大厅',intro:'今天玩',focus:'哪一版',end:'？',
+ zh:{home:'游戏大厅',brand:'凭感觉',shareHub:'分享大厅',intro:'今天玩',focus:'哪一版',end:'？',duel:'好友对决',
    classic:'经典版',aboutClassic:'调颜色、辨音高、记时长，试试你的直觉。',nailong:'奶龙版',aboutDragon:'给奶龙上色、调笑声，看它多久笑到躺平。',play:'开始游戏',random:'帮我选一个',
    scan:'扫码就能玩，也可以把链接发给朋友。',save:'存二维码',copy:'复制链接',copied:'已复制',manual:'请长按复制',close:'关闭',share:'分享',versions:'游戏版本',qr:'二维码',address:'游戏链接',switch:'Switch to English'},
- en:{home:'Game hub',brand:'By Feel',shareHub:'Share hub',intro:'Pick your ',focus:'game',end:'!',
+ en:{home:'Game hub',brand:'By Feel',shareHub:'Share hub',intro:'Pick your ',focus:'game',end:'!',duel:'Friend duel',
    classic:'Classic',aboutClassic:'Test your eye, ear and timing.',nailong:'Nailong',aboutDragon:'Paint Nailong and tune his laugh.',play:'Play',random:'Surprise me',
    scan:'Scan to play or send a link to a friend.',save:'Save QR',copy:'Copy link',copied:'Copied!',manual:'Copy manually',close:'Close',share:'Share ',versions:'Games',qr:' QR code',address:'Game link',switch:'切换为中文'}
 };
@@ -351,6 +375,7 @@ function render(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   document.title=t('brand')+'! · '+t('home');
   $('brandName').textContent=t('brand');
+  $('duel').href='./nailong.html?duel=1&lang='+lang;
   for(const el of document.querySelectorAll('[data-text]'))el.textContent=t(el.dataset.text);
   for(const a of document.querySelectorAll('a[data-game]')){
     a.href='./'+pathFor(a.dataset.game);
@@ -428,7 +453,7 @@ $('decide').onclick=()=>{
 };
 window.addEventListener('pagehide',cancelRoll);
 window.addEventListener('keydown',e=>{if(e.key==='Escape')cancelRoll()});
-document.querySelectorAll('.launch').forEach(a=>a.addEventListener('click',cancelRoll));
+document.querySelectorAll('.launch,#duel').forEach(a=>a.addEventListener('click',cancelRoll));
 render();
 Dragon.paint($('lead'),'','laughing');
 </script>
