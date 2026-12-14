@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8ef">
-  <meta name="description" content="凭感觉！玩三款感官记忆小游戏，调回刚才的颜色，找回听过的音高，按出相同的时长。">
+  <meta name="description" content="凭感觉！调颜色、辨音高、记时长，再跟着鼓点敲节奏。">
   <title>凭感觉！ · 感官记忆小游戏</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUxYjI0IiBzdHJva2Utd2lkdGg9IjMuNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDMwIDI3KSI+CjxwYXRoIGQ9Ik05IDMwQzQgMTMgMTkgMyAzMSA2QzQ2IDQgNTYgMTcgNTMgMzFRNTMgNDYgMzIgNDhRMTMgNDkgOSAzMFoiIGZpbGw9IiMxZTFiMjQiLz4KPHBhdGggZD0iTTcgMjZDNiAxMSAxOCAzIDMxIDRDNDYgMyA1NSAxNyA1MSAyOVE0OCA0NCAzMCA0NFE5IDQ0IDcgMjZaIiBmaWxsPSIjZmZkYTQzIi8+CjxwYXRoIGQ9Ik0xOCAyOVEyOSA0MCA0MSAyOCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz4KPGVsbGlwc2UgY3g9IjIzIiBjeT0iMTkiIHJ4PSIzLjEiIHJ5PSI2LjciIGZpbGw9IiMxZTFiMjQiIHN0cm9rZT0ibm9uZSIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjE5IiByeD0iMy4xIiByeT0iNi43IiBmaWxsPSIjMWUxYjI0IiBzdHJva2U9Im5vbmUiLz4KPC9nPjxwYXRoIGQ9Ik00OSA4TDUyIDNNNTQgMTNMNjAgMTIiIHN0cm9rZS13aWR0aD0iMy40Ii8+Cjwvc3ZnPgo=" type="image/svg+xml">
   <style>
@@ -848,6 +848,194 @@ html[lang=en] .brand{letter-spacing:-.055em}
  .f-hint{font-size:12px}
 }
 
+/* The practice shelf now has four same-size cards. */
+.rhythm{--accent:#ff9daf}
+.rhythm-art .sticker{width:44%;height:87%;left:28%;bottom:8%;transform:rotate(-5deg)}
+.rhythm-art svg{position:relative}
+.card.rhythm{--twist:1deg}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.75vw,26px)}
+.card,html[lang=en] .card{display:flex;flex-direction:column;padding:14px clamp(10px,1.2vw,18px) 18px}
+.card .art,.card .dragonart{width:100%;margin:0 auto 6px;aspect-ratio:300/234;flex-shrink:0}
+.card .card-title,html[lang=en] .card .card-title{font-size:clamp(21px,2.05vw,30px);margin:3px auto 6px}
+.card .desc,html[lang=en] .card .desc{font-size:clamp(13px,1.13vw,16px);text-align:center;align-self:center;line-height:1.43;margin-bottom:18px}
+.card .start{width:100%;padding:0 5px;margin-top:auto;min-height:48px}
+@media(min-width:761px){
+  .lobby:has(.cards){max-width:1150px}
+  .card .art{max-height:218px}
+}
+@media(max-width:950px) and (min-width:761px){
+  .card,html[lang=en] .card{border-radius:18px;padding:11px 9px 13px}
+  .card .start{font-size:15px;min-height:41px;gap:6px;border-radius:11px}
+  .card .desc,html[lang=en] .card .desc{font-size:13px;letter-spacing:-.023em}
+}
+@media(max-width:760px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+  .card,html[lang=en] .card{padding:9px 10px 11px;text-align:center;border-radius:19px}
+  .cards .card .art{width:100%;max-width:min(20svh,168px);margin-bottom:0;height:auto}
+  .cards .card .card-title,html[lang=en] .cards .card .card-title{font-size:clamp(17px,5vw,24px);letter-spacing:-.035em;margin:4px auto 5px}
+  .cards .card .desc,html[lang=en] .cards .card .desc{font-size:clamp(12px,3.2vw,14px);letter-spacing:-.025em;margin-bottom:10px;line-height:1.35;text-wrap:balance}
+  .card .start{min-height:37px;font-size:14px;gap:5px;border-radius:11px}
+  .practice-foot{flex-wrap:wrap}
+}
+@media(max-width:374px),(max-height:710px) and (max-width:760px){
+  .cards{gap:12px 10px}
+  .card,html[lang=en] .card{padding:5px 7px 9px;border-radius:16px;box-shadow:3px 3px var(--ink)}
+  .cards .card .art{max-width:clamp(90px,16svh,137px)}
+  .cards .card .desc,html[lang=en] .cards .card .desc{font-size:11.5px;margin-bottom:7px}
+  .card .start{min-height:34px;font-size:13px}
+  .practice-foot{margin-top:17px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .card:hover .rhythm-art .mascot{transform:rotate(5deg) translateY(-5%)}
+  .card:hover .mallets{transform:translateY(-16px)}
+}
+.track{align-items:center}
+.round-number{color:var(--ink);white-space:nowrap;font:750 14px/1 system-ui,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin-right:3px}
+@media(max-width:375px){.track{gap:4px}.round-number{font-size:12px}}
+.echo-art{margin-bottom:22px;border-radius:17px;border:2.5px solid var(--ink);position:relative;padding:10px 0 20px;isolation:isolate;overflow:hidden;background:repeating-conic-gradient(from 3deg at 50% 72%,#ffffff2c 0deg 10deg,transparent 10deg 20deg),var(--accent)}
+.echo-art:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#9c264533 .9px,transparent 1px) center/7px 7px;mask-image:linear-gradient(transparent 32%,black)}
+.echo-art .art{margin:auto;width:min(85%,34svh,290px)}
+.echo-stamp{display:inline-block;padding:4px 14px;margin-top:-4px;position:relative;border:2px solid var(--ink);border-radius:20px;box-shadow:2px 2px var(--ink);background:var(--yellow);font-size:14px;font-weight:800;transform:rotate(-3deg)}
+.echo-intro p{font-weight:620;line-height:1.55;text-wrap:balance;margin:12px auto 4px}
+.echo-intro .free-start{color:#605863;font-size:15px;margin-top:3px}
+.echo-intro .primary{margin-top:21px}
+.echo-alt,.echo-actions #backHome{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:9px 0 -8px;font-size:15px;font-weight:680;color:#49434c;padding:6px 12px;text-underline-offset:4px;text-decoration:none}
+.echo-alt:hover,.echo-actions #backHome:hover{text-decoration:underline}
+.echo-alt[hidden]{display:none}
+.echo-pause .art{width:175px}
+#pips{display:flex;gap:11px;align-items:center;justify-content:center;margin:18px auto}
+#pips i{width:22px;height:22px;background:#fffef9;border-radius:50%;border:2.5px solid var(--ink);box-shadow:1px 2px var(--ink)}
+#pips .filled{background:var(--accent)}
+#drum{display:grid;position:relative;place-items:center;isolation:isolate;touch-action:none;-webkit-touch-callout:none;aspect-ratio:1.9/1;min-height:246px;width:100%;border:2.7px solid var(--ink);border-radius:20px;background:radial-gradient(#211e2a1f 1px,transparent 1px) center/11px 11px,#d9cdfb;overflow:hidden}
+#drum:disabled{opacity:1}
+#drum:not(:disabled){background-color:#ffe196;cursor:pointer}
+#drum::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 4deg at 50% 50%,#fff6 0 9deg,transparent 9deg 18deg);mask-image:radial-gradient(ellipse,transparent 40%,black)}
+#drum.beat-hit{background-color:#fff18c}
+#drum>*{pointer-events:none}
+.drum-rim,.drum-face{border-radius:50%;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.drum-rim{width:min(84%,228px);aspect-ratio:1.22;margin:-14px 0 0;background:#ff627f;padding:11px;box-shadow:inset 0 5px #ff9daf,0 3px var(--ink),0 15px #b83955,0 18px var(--ink),0 26px #37233230}
+.drum-face{width:100%;height:100%;background:#fffaf0;box-shadow:inset 0 5px #f7e3c3;gap:3px}
+.drum-print{width:40%;display:grid;place-items:center;transform:rotate(-7deg);margin-top:-3px}
+.drum-print canvas,.drum-print img{width:100%;height:auto;filter:drop-shadow(2px 3px #3a24482e)}
+#drumCue{font-size:clamp(20px,5vw,24px);line-height:1.2;font-weight:900}
+.beat-hit .drum-face{background:var(--mint)}
+@media(prefers-reduced-motion:no-preference){
+ .beat-hit .drum-rim{transform:translateY(8px) scale(.97);box-shadow:0 3px var(--ink),0 9px #b83955,0 12px var(--ink),0 16px #37233230}
+ .beat-hit .drum-print{transform:rotate(9deg)}
+ #pips .filled{transform:scale(1.08)}
+}
+#tapTip{font-weight:630;font-size:16px;min-height:1.5em;margin:19px auto 0;text-wrap:balance}
+#echoReplay{padding-inline:16px;border:2px solid var(--ink);border-radius:30px;margin:13px auto 0}
+#echoReplay:disabled{opacity:.55}
+.echo-review .score{margin:9px auto 4px}
+.echo-review>strong{color:#544b59;font-size:16px}
+.echo-lanes{display:grid;gap:10px;margin:20px 0 16px}
+.echo-lane{display:flex;align-items:center;gap:12px;background:#f9f6ea;border-radius:14px;border:2px solid var(--ink);min-height:66px;padding:8px 24px 8px 14px;text-align:left;--dot:var(--mint)}
+#yourBeat{--dot:var(--accent)}
+.echo-lane>span:first-child{width:87px;display:flex;align-items:center;font-weight:750;gap:7px}
+.echo-lane span .icon{width:16px}
+.rail{position:relative;height:3px;background:var(--ink);flex:1}
+.rail i{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);background:var(--dot)}
+.rail .lane-lit{background:var(--ink);box-shadow:0 0 0 4px var(--dot),0 0 0 6px var(--ink);z-index:1}
+.echo-lane.playing{background:#fff4bf}
+.echo-advice{font-weight:720;font-size:16px}
+.copy-code{font-size:14px;gap:8px;min-height:37px;padding:4px 12px;box-shadow:1px 2px var(--ink)}
+.copy-code b{font:800 16px/1.2 ui-monospace,monospace;letter-spacing:.045em}
+.copy-code .icon{width:16px}
+.copy-code:hover{background:var(--yellow)}
+.echo-report{border-top:2px solid var(--ink);margin:18px 0 0}
+.echo-line{display:grid;grid-template-columns:.75fr 1fr 1.4fr .9fr;border-bottom:1px solid #dcdad3;align-items:center;min-height:42px;font-variant-numeric:tabular-nums}
+.echo-line b{background:var(--accent);width:27px;height:27px;margin:auto;border:2px solid var(--ink);border-radius:50%;line-height:23px;font-size:14px}
+.echo-bars{display:flex;align-items:center;gap:3px;justify-content:center}
+.echo-bars i{height:18px;width:5px;background:var(--ink);border-radius:4px}
+.echo-bars i:nth-child(even){height:10px}
+.echo-actions{display:flex;justify-content:center;gap:15px}
+@media(max-width:600px){
+  .echo-art{margin-bottom:19px;padding:8px 0 15px}
+  .echo-art .art{width:min(72%,29svh,235px)}
+  .echo-intro p,.echo-intro .free-start,#tapTip,.echo-advice{font-size:14px}
+  .echo-stamp{font-size:13px;padding:4px 11px}
+  .echo-lane{min-height:57px;gap:7px;padding-inline:9px 16px;font-size:14px}
+  .echo-lane>span:first-child{width:75px;gap:5px}
+  .echo-lane span .icon{width:13px}
+  .rail i{width:14px;height:14px;border-width:2px}
+  .echo-line{font-size:14px;min-height:40px}
+  .echo-line.titles{font-size:13px}
+  .echo-end button .icon{width:16px}
+  .echo-end .btn{font-size:15px}
+  .echo-end .duo{margin-top:18px}
+  #drum{min-height:clamp(212px,31svh,276px)}
+  .drum-rim{width:min(80%,27svh,224px)}
+}
+@media(max-width:373px),(max-height:670px){
+  .echo-art .art{width:min(72%,25svh,206px)}
+  .rhythm .game-body{padding:15px 12px}
+  .echo-intro h1{font-size:22px}
+  .echo-intro .primary{margin-top:14px}
+  .echo-intro p,.echo-intro .free-start,#tapTip,.echo-advice,.echo-end .btn{font-size:13px}
+  .echo-alt,.echo-actions #backHome{font-size:14px;margin-top:5px}
+  .echo-line{min-height:35px}
+  #pips{margin:12px auto}
+  #drum{min-height:193px}
+  .drum-rim{width:min(80%,180px)}
+  #tapTip{margin-top:12px}
+  .echo-review .score{font-size:48px}
+  .echo-lane>span:first-child{width:66px;font-size:13px}
+}
+
+/* Thumb-friendly fine adjustments and one-step practice from mixed results. */
+.slider,html[lang=en] .slider{grid-template-columns:53px 38px minmax(0,1fr) 38px;gap:12px;text-align:left}
+html[lang=en] .slider{grid-template-columns:84px 38px minmax(0,1fr) 38px}
+.range-name label,.range-name output{display:block;line-height:1.3;text-align:left}
+.range-name label{font-size:15px;font-weight:750}
+.range-name output{font-size:14px;color:#665f6a}
+.nudge{display:flex;align-items:center;justify-content:center;background:#fffdf6;font:750 22px/1 system-ui,sans-serif;border:2px solid var(--ink);box-shadow:1px 2px var(--ink);border-radius:13px;min-height:38px;touch-action:manipulation}
+.nudge:not(:disabled):active{box-shadow:none;transform:translateY(2px)}
+@media(hover:hover){.nudge:not(:disabled):hover{background:var(--accent)}}
+.tune-pitch{display:grid;grid-template-columns:43px minmax(0,1fr) 43px;align-items:center;gap:13px}
+.tune-pitch .nudge{min-height:42px}
+.sound-slider{padding-top:0}
+.sound-slider .spaced{align-items:center;line-height:1.3}
+#pitchValue{font-size:16px;font-weight:780;font-variant-numeric:tabular-nums}
+.sound-slider+.note{font-size:14px;margin-top:12px;text-wrap:balance}
+.sliders+.primary,.sound-slider+.note+.duo{margin-top:20px}
+.focus-area{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0;padding:12px 15px;text-align:left;border:2px solid var(--ink);box-shadow:2px 3px var(--ink);border-radius:15px;background:color-mix(in srgb,var(--accent) 35%,var(--paper))}
+.focus-area strong{font-size:16px;font-variant-numeric:tabular-nums}
+.focus-area p{font-size:14px;line-height:1.4;margin-top:4px;text-wrap:pretty;color:#443c48}
+#focusPractice{display:flex;align-items:center;gap:5px;flex:none;font-weight:750;font-size:14px;min-height:41px;padding:6px 10px;color:var(--paper);background:var(--ink);border:2px solid var(--ink);border-radius:11px}
+#focusPractice:hover{color:var(--ink);background:var(--paper)}
+@media(max-width:600px){
+ .slider,html[lang=en] .slider{grid-template-columns:42px 35px minmax(0,1fr) 35px;gap:8px}
+ html[lang=en] .slider{grid-template-columns:71px 35px minmax(0,1fr) 35px}
+ .range-name label{font-size:14px}.range-name output,.sound-slider+.note{font-size:13px}
+ html[lang=en] .range-name label{font-size:13px;letter-spacing:-.02em}
+ .nudge{border-radius:11px;min-height:35px;font-size:20px}
+ .tune-pitch{grid-template-columns:38px minmax(0,1fr) 38px;gap:11px}
+ .tune-pitch .nudge{min-height:38px}
+ .sliders,[data-theme=dragon] .color .sliders{gap:10px}
+ .focus-area{padding:12px 10px;gap:7px}
+ .focus-area p,#focusPractice{font-size:13px}
+ .focus-area strong{font-size:14px}
+ #focusPractice{padding:6px 9px;gap:3px}
+}
+@media(max-width:365px){
+ .slider{gap:6px}
+ html[lang=en] .slider{grid-template-columns:60px 32px minmax(0,1fr) 32px;gap:6px}
+ html[lang=en] .range-name label{font-size:12px}
+ .focus-area{gap:4px;padding:10px 8px}
+ .focus-area p,#focusPractice{font-size:12px}
+ html[lang=en] #focusPractice .icon{display:none}
+ .echo-lane{gap:15px}
+}
+@media(max-height:720px){
+ .arena:has(.sliders) .game-body,.arena:has(.tune-pitch) .game-body{padding-block:15px}
+ .color-stage#preview{height:clamp(100px,18svh,140px);margin-block:10px}
+ [data-theme=dragon] .color .sliders{margin-top:12px;gap:8px}
+ .sliders+.primary,.sound-slider+.note+.duo{margin-top:15px}
+ .sound .game-body:has(.tune-pitch) .clip-slot{height:clamp(112px,23svh,160px);margin:12px auto}
+ #replay{margin-top:8px}
+}
+
 /* The studio lives entirely inside the shared dialog. */
 dialog:has(.nl-studio){width:min(474px,calc(100% - 28px));padding:20px;max-height:92dvh;overscroll-behavior:contain}
 dialog:has(.nl-studio) .modal-head{margin:0 0 14px}
@@ -1516,13 +1704,30 @@ const Art = (() => {
     }
   }
 
+  // Schedule the whole phrase on a single audio clock. A falling pitch
+  // makes a round drum tone with a short, woody attack.
+  function beats(offsets,delay=0,accent=true) {
+    if (!sfx || !unlock()) return false;
+    const base=context.currentTime+delay/1000;
+    offsets.forEach((ms,i)=>{
+      const at=base+ms/1000;
+      const root=accent&&i===0?220:156;
+      const osc=context.createOscillator();
+      osc.frequency.setValueAtTime(root*2.8,at);
+      osc.frequency.exponentialRampToValueAtTime(root,at+.045);
+      effects.add(play(osc,at,.146,.26,true));
+      effects.add(voice(root*4.08,at,.058,.056,true));
+    });
+    return true;
+  }
+
   function silence() {
     stop();
     clearEffects();
   }
   window.addEventListener('pagehide', silence);
   document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
-  window.SenseAudio = { unlock, setSfx, cue, tone, begin, tune, stop, prepareLaugh, laugh, tuneLaugh };
+  window.SenseAudio = { unlock, setSfx, cue, beats, silence, tone, begin, tune, stop, prepareLaugh, laugh, tuneLaugh };
 })();
 
 </script>
@@ -3874,12 +4079,35 @@ const MatchCode=(()=>{
     }
     return {dragon:'DS'.includes(code[0]),seed:code.slice(1,5),host:points.slice(0,3),guest:points.length===6?points.slice(3):null};
   }
+  // Eight-character rhythm invites use a separate length and parser.
+  // 20 bits for the pattern, 15 bits for style + total, 5 for typos.
+  function encodeBeat({seed,dragon,goal}){
+    if(!seed||seed.length!==4||[...seed].some(c=>!digits.includes(c))||
+       !Number.isInteger(goal)||goal<0||goal>5000)throw Error('Invalid rhythm');
+    const score=goal+(dragon?8192:0);
+    const data=seed+digits[score>>10]+codeFor(score&1023);
+    return data+check(data);
+  }
+  function decodeBeat(input){
+    if(typeof input!=='string'||input.length>512)return null;
+    let code=input.trim().normalize('NFKC');
+    if(/^https?:\/\//i.test(code)){
+      try{code=new URL(code).searchParams.get('beat')||''}catch{return null}
+    }
+    code=code.toUpperCase().replace(/[\s-]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0');
+    if(code.length!==8||[...code].some(c=>!digits.includes(c))||
+       check(code.slice(0,7))!==code[7])return null;
+    const data=[...code.slice(4,7)].reduce((n,c)=>n*32+digits.indexOf(c),0);
+    const goal=data&8191;
+    if(data>=16384||goal>5000)return null;
+    return {seed:code.slice(0,4),dragon:data>=8192,goal};
+  }
   const pretty=code=>code.match(/.{1,4}/g).join(' ');
   const link=(code,lang)=>base+'?duel=1&lang='+lang+'#'+code;
   const total=scores=>scores.reduce((a,b)=>a+b,0);
   // A stable order makes the 3 scores unambiguous even on another device.
   const plan=(seed,getTargets)=>fields.map(id=>({id,value:getTargets(id,'vs1-'+seed)[0]}));
-  return {encode,decode,newSeed,pretty,link,plan,total,fields};
+  return {encode,decode,newSeed,pretty,link,plan,total,fields,encodeBeat,decodeBeat};
 })();
 
 </script>
@@ -4471,6 +4699,382 @@ const Duel=(()=>{
 </script>
 <script>
 'use strict';
+// A portable sequence of intervals. Keep these v1 patterns independent of
+// the three-sense daily, ranked and duel generators.
+const BeatMap=(()=>{
+  const choices=[
+    [[2,2]],
+    [[1,2],[2,1]],
+    [[1,1,2],[2,1,1],[1,2,1]],
+    [[1,2,1,2],[2,1,2,1],[1,1,2,2],[2,2,1,1]],
+    [[1,1,3,1,2],[2,1,1,3,1],[1,2,1,1,3],[3,1,2,1,1],[1,3,1,2,1]]
+  ];
+  function plan(seed){
+    let n=0;
+    for(const c of seed)n=Math.imul(n,37)+c.charCodeAt(0);
+    function pick(list){
+      n=(Math.imul(n,1664525)+1013904223)>>>0;
+      return list[Math.floor(n*list.length/4294967296)];
+    }
+    return choices.map((patterns,i)=>{
+      const unit=pick(i===0?[240,270,300,330]:i===4?[200,220,240,260]:[240,265,290,315]);
+      const value=[0];
+      for(const steps of pick(patterns))value.push(value.at(-1)+unit*steps);
+      return {id:'rhythm',value};
+    });
+  }
+  // Compare adjacent beats, not timestamps relative to the playback.
+  // A late start costs nothing. A small slip doesn't shift every later beat.
+  function assess(original,guess){
+    const delta=original.slice(1).map((end,i)=>Math.round(guess[i+1]-guess[i])-(end-original[i]));
+    const mean=arr=>arr.reduce((a,b)=>a+b,0)/arr.length;
+    const points=Math.round(mean(delta.map((d,i)=>{
+      const excess=Math.max(0,Math.abs(d)-18);
+      const tolerance=65+0.12*(original[i+1]-original[i]);
+      return 1000/(1+(excess/tolerance)**1.65);
+    })));
+    return {id:'rhythm',original,guess,delta,points,error:Math.round(mean(delta.map(Math.abs)))};
+  }
+  return {plan,assess};
+})();
+
+</script>
+<script>
+'use strict';
+const Rhythm=(()=>{
+  const info=()=>({
+    title:L('节奏复刻','Rhythm Echo'),
+    desc:L('记住鼓点，再敲一遍','Tap the beat from memory.'),
+    hint:L('先听鼓点或看闪光，再点鼓面或按空格键。第一拍随时开始，只比较相邻两拍之间隔了多久。','Listen or watch for flashes, then tap the drum or press Space. Start when ready. Only the gaps between taps count.')
+  });
+
+  function art(){
+    const sparkle=(x,y,s,fill)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-14Q2-3 13 0Q2 2 0 14Q-3 2-13 0Q-3-2 0-14Z" fill="${fill}" stroke-width="3"/>`;
+    const stick=angle=>`<g transform="rotate(${angle} 150 165)"><path d="M145 163V56h10v107a5 5 0 0 1-10 0Z" fill="#fff4d7"/><circle cx="150" cy="52" r="13" fill="#ffda47"/><path d="M144 50q1-5 6-5" stroke="white" stroke-width="3"/></g>`;
+    return `<span class="art dragonart rhythm-art" aria-hidden="true">
+      ${dragon?Dragon.sprite('joy','','mascot'):''}
+      <svg viewBox="0 0 300 234" fill="none" stroke="#211d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+       <ellipse cx="150" cy="216" rx="92" ry="6" stroke="none" fill="#211d28"/>
+       ${sparkle(45,103,.91,'#fffdf2')}${sparkle(253,171,.8,'#ffda47')}${sparkle(209,28,.69,'#fffdf2')}
+       <path d="M22 129l17 5m-21 10 19-1m224-34 17-9m-15 20 20-3"/>
+       <g transform="rotate(-16 55 155)"><path d="M46 188v-32l21 4v10l-21-4" fill="#211d28"/><ellipse cx="38" cy="190" rx="9" ry="7" fill="#baa4ff"/></g>
+       <g transform="rotate(-5 150 150)">
+        <path d="M68 137V188a82 24 0 0 0 164 0v-51Z" fill="#8e6cf5"/>
+        <path d="M69 150l19 45 24-31 24 40 27-38 27 34 17-44 15 31 8-33" stroke-width="5"/>
+        <path d="M68 184c13 30 147 33 164 0v10c-12 30-153 30-164 0Z" fill="#ffda47"/>
+        <path d="M65 130v12a85 26 0 0 0 170 0v-12Z" fill="#ffda47"/>
+        <ellipse cx="150" cy="130" rx="85" ry="27" fill="#fffdf2"/>
+        <path d="M78 129q7-11 38-13" stroke-width="3"/>
+       </g>
+       <g class="mallets" transform="translate(0 -24) scale(1 1.02)">${stick(-48)}${stick(48)}</g>
+       ${!dragon?`<path d="M125 59v18m21-18v18m-29 12q17 19 37 0" stroke-width="7" transform="translate(16,-20)"/><path d="M144 11l5 8 8-9"/>`:''}
+      </svg></span>`;
+  }
+
+  let pending=[], taps=[], listening=null;
+  const active=()=>game?.id==='rhythm';
+  const schedule=(fn,ms)=>pending.push(setTimeout(fn,ms));
+  function hush(){
+    pending.forEach(clearTimeout);
+    pending=[];
+    audio.silence();
+    if(listening){
+      listening.classList.remove('playing');
+      listening.setAttribute('aria-pressed','false');
+      listening=null;
+    }
+    for(const node of main.querySelectorAll('.beat-hit,.lane-lit'))node.classList.remove('beat-hit','lane-lit');
+  }
+  function route(open){
+    if(location.protocol==='file:')return;
+    const url=new URL(location.href);
+    for(const field of ['rhythm','beat','icons'])url.searchParams.delete(field);
+    if(open){
+      url.searchParams.set('rhythm','1');
+      if(!dragon)url.searchParams.set('icons','1');
+      if(game.goal!=null)url.searchParams.set('beat',MatchCode.encodeBeat({seed:game.seed,goal:game.goal,dragon}));
+    }
+    if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
+  }
+  function dispose(){hush();route(false)}
+  function enter(fromLink=false,previous=null,code=null){
+    const q=new URL(location.href).searchParams;
+    const raw=fromLink?q.get('beat'):null;
+    const invited=code||MatchCode.decodeBeat(raw);
+    if(invited)dragon=invited.dragon;
+    else if(fromLink)dragon=q.get('icons')!=='1';
+    const seed=previous?.seed||invited?.seed||MatchCode.newSeed();
+    serial++;reset();hush();mode='practice';displayTheme();
+    game={id:'rhythm',mode,plan:BeatMap.plan(seed),seed,goal:previous?.goal??invited?.goal??null,rows:[]};
+    route(true);document.title=info().title+L(' · 凭感觉！',' · By Feel!');
+    if(previous)listen();else intro();
+    if(raw&&!invited)enterCode(true);
+  }
+  function enterCode(invalid=false){
+    modal(L('输入节奏码','Enter rhythm code'),`<form id="codeForm">
+      <label for="matchInput">${L('输入朋友发来的 8 位节奏码，或粘贴同题链接。','Enter an 8-character rhythm code or paste the invite link.')}</label>
+      <input id="matchInput" maxlength="512" placeholder="XXXX XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      <p id="codeError" role="alert"></p><button type="submit" class="btn primary">${L('打开同一组题','Load challenge')}${icon('arrow')}</button></form>`);
+    const field=$('#matchInput');
+    const message=L('节奏码不完整或有误，请核对后再试。','Please check the rhythm code and try again.');
+    field.focus();
+    if(invalid)$('#codeError').textContent=message;
+    field.oninput=()=>{$('#codeError').textContent='';field.removeAttribute('aria-invalid')};
+    $('#codeForm').onsubmit=e=>{
+      e.preventDefault();
+      const code=MatchCode.decodeBeat(field.value);
+      if(!code){
+        field.setAttribute('aria-invalid','true');
+        $('#codeError').textContent=message;field.focus();return;
+      }
+      dialog.close();enter(false,null,code);
+    };
+  }
+  function intro(){
+    setPhase('rIntro');
+    document.title=info().title+L(' · 凭感觉！',' · By Feel!');
+    const best=book().rhythm?.best;
+    const goal=game.goal!=null?L('好友战绩 ','Friend’s score ')+decimal(game.goal)+' / 50':
+      best!=null?L('个人最佳 ','Best ')+decimal(best)+' / 50':L('5 轮 · 从 3 拍到 6 拍','5 rounds · 3 to 6 beats');
+    stage(`<div class="echo-intro">
+      <div class="echo-art">${art()}<span class="echo-stamp">${goal}</span></div>
+      <h1>${L('你能敲回这个节奏吗？','Can you echo the beat?')}</h1>
+      <p>${L('先听鼓点或看闪光，再点鼓面或按空格键。','Listen or watch the flashes. Then tap the drum or press Space.')}</p>
+      <p class="free-start">${L('第一拍随时开始，只比每两拍之间的间隔。','Start when you like. Only the gaps count.')}</p>
+      <button class="btn primary" id="echoStart">${icon('play')}${L('播放第一轮','Play first rhythm')}</button>
+      <div class="echo-actions"><button class="echo-alt" id="echoBack">${L('返回练习页','Practice')}</button>
+      <button class="echo-alt" id="echoJoin">${L('输入节奏码','Enter code')}${icon('arrow')}</button></div>
+    </div>`);
+    $('#echoStart').onclick=()=>listen();
+    $('#echoBack').onclick=()=>lobby();
+    $('#echoJoin').onclick=()=>enterCode();
+  }
+  // Schedule audio once, then light beats against the same wall clock.
+  // The visual track also works with effects off or no AudioContext.
+  function play(times,lead,light,complete){
+    hush();
+    const hasAudio=audio.beats(times,lead);
+    const start=performance.now()+lead;
+    times.forEach((t,i)=>{
+      schedule(()=>light(i),Math.max(0,start+t-performance.now()));
+    });
+    schedule(complete,Math.max(0,start+times.at(-1)+320-performance.now()));
+    return hasAudio;
+  }
+  function light(i){
+    const pad=$('#drum');
+    if(!pad)return;
+    const pip=$('#pips').children[i];
+    pip.classList.add('filled');
+    pad.classList.add('beat-hit');
+    schedule(()=>pad.classList.remove('beat-hit'),86);
+  }
+  function listen(replay=false){
+    hush();taps=[];setPhase('rListen');
+    const notes=target(), count=notes.length;
+    if(!replay)game.replayed=false;
+    stage(`<div class="echo-play">
+      <h1 id="call" role="status">${L('记住这 '+count+' 拍','Remember '+count+' beats')}</h1>
+      <div id="pips" aria-hidden="true">${notes.map(()=>'<i></i>').join('')}</div>
+      <button id="drum" disabled aria-label="${L('敲鼓','Tap drum')}">
+        <span class="drum-rim"><span class="drum-face">
+          <span class="drum-print">${dragon?Dragon.sprite('face'):`<img alt="" src="${$('#home img').getAttribute('src')}">`}</span>
+          <strong id="drumCue">${L('示范中','Listen')}</strong>
+        </span></span>
+      </button>
+      <p id="tapTip">${L('示范结束后再敲','Wait for your turn.')}</p>
+      <button class="echo-alt" id="echoReplay" disabled>${icon('repeat')}${game.replayed?L('已回放','Replay used'):L('再播一次','Replay')}</button>
+    </div>`,false);
+    window.scrollTo(0,0);main.focus({preventScroll:true});
+    const pad=$('#drum'),again=$('#echoReplay');
+    const audible=play(notes,540,light,()=>{
+      setPhase('rTap');
+      for(const pip of $('#pips').children)pip.classList.remove('filled');
+      $('#call').textContent=L('轮到你敲 '+count+' 拍','Your turn · '+count+' taps');
+      $('#drumCue').textContent=L('点我开敲','Tap here');
+      $('#tapTip').textContent=L('点鼓面或按空格键，第一拍随时开始','Tap or press Space. Start when ready.');
+      pad.disabled=false;
+      again.disabled=!!game.retry||game.replayed;
+      pad.focus({preventScroll:true});
+    });
+    if(!audible){
+      $('#drumCue').textContent=L('看闪光','Watch');
+      $('#tapTip').textContent=L('看鼓面闪光，等示范结束后再敲','Watch the flashes, then take your turn.');
+    }
+    if(game.retry)again.hidden=true;
+    again.onclick=()=>{
+      if(phase!=='rTap'||game.retry||game.replayed||taps.length)return;
+      game.replayed=true;listen(true);
+    };
+    pad.oncontextmenu=e=>e.preventDefault();
+    pad.onpointerdown=e=>{
+      if(e.button!==0||!e.isPrimary||pad.disabled)return;
+      e.preventDefault();
+      tap(e);
+    };
+    // Keyboard and assistive activation must not double-count pointer clicks.
+    pad.onclick=e=>{if(e.detail===0&&!e.pointerType)tap(e)};
+  }
+  function tap(e){
+    if(!active()||phase!=='rTap'||dialog.open||document.hidden)return;
+    const t=e.timeStamp||performance.now();
+    if(taps.length&&t-taps.at(-1)<100)return;
+    const notes=target(), i=taps.length;
+    taps.push(t);
+    $('#echoReplay').disabled=true;
+    audio.beats([0],0,i===0);
+    light(i);
+    $('#drumCue').textContent=taps.length+' / '+notes.length;
+    $('#tapTip').textContent=L('继续敲，保持刚才的节奏','Keep the pattern going.');
+    clearTimeout(timer);
+    if(taps.length===notes.length){
+      setPhase('rFinish');
+      $('#drum').disabled=true;
+      $('#tapTip').textContent=L('敲完啦！','That’s it!');
+      const row=BeatMap.assess(notes,taps.map(t=>t-taps[0]));
+      if(!game.retry){
+        game.rows.push(row);
+        if(done())record();
+      }
+      timer=setTimeout(()=>review(row),270);
+    }else timer=setTimeout(()=>pause(true),2400);
+  }
+  window.addEventListener('keydown',e=>{
+    if(!active()||dialog.open||phase!=='rTap'||!['Space','Enter'].includes(e.code))return;
+    if(e.target.closest('button')&&e.target!==$('#drum'))return;
+    e.preventDefault();
+    if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey)tap(e);
+  });
+
+  function pause(timeout=false){
+    if(!active()||!['rTap','rListen'].includes(phase))return;
+    clearTimeout(timer);hush();setPhase('rPaused');
+    stage(`<div class="prep echo-pause">${art()}<h1>${timeout?L('刚才没敲完','Missed a beat?'):L('已暂停','Paused')}</h1>
+      <p>${L('已完成的轮次会保留，接着从这一轮开始。','Previous rounds are safe. Restart this rhythm when ready.')}</p>
+      <button id="continue" class="btn">${icon('play')}${L('重播本轮','Restart round')}</button></div>`);
+    $('#continue').onclick=()=>listen(true);
+  }
+  function suspend(){
+    if(!active())return;
+    if(phase==='rListen'||phase==='rTap')pause();
+    else hush();
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('blur',()=>{if(active()&&phase==='rTap'&&taps.length)pause()});
+  function leave(){
+    if(phase==='rFinish')return;
+    if(phase==='rIntro'||phase==='rEnd'||done()){lobby();return}
+    const restart=['rListen','rTap'].includes(phase);
+    if(restart)pause();
+    hush();
+    modal(L('退出本局？','Leave this game?'),`<p>${L('还没完成的对局不会记录成绩。','Unfinished games won’t be saved.')}</p><div class="duo"><button class="btn plain" id="exit">${L('退出本局','Leave')}</button><button class="btn" id="resume">${L('继续游戏','Resume')}</button></div>`);
+    $('#exit').onclick=()=>{dialog.close();lobby()};
+    $('#resume').onclick=()=>{dialog.close();if(restart)listen(true)};
+  }
+  function advice(row){
+    const {delta}=row;
+    const worst=delta.reduce((best,v,i)=>Math.abs(v)>Math.abs(delta[best])?i:best,0);
+    const ms=Math.abs(delta[worst]),a=worst+1,b=a+1;
+    return ms<=18?L('每个间隔都在 18 毫秒以内，满分！','All gaps within 18 ms. Perfect!'):
+      L(`第 ${a} → ${b} 拍，间隔${delta[worst]<0?'短':'长'}了 ${ms} 毫秒`,`Taps ${a} → ${b} were ${ms} ms too ${delta[worst]<0?'close':'far apart'}.`);
+  }
+  function lane(name,times,duration,id){
+    return `<button class="echo-lane" id="${id}" aria-pressed="false" aria-label="${L('回放','Play ')+name}">
+      <span>${icon('play')}${name}</span>
+      <span class="rail" aria-hidden="true">${times.map(t=>`<i style="left:${100*t/duration}%"></i>`).join('')}</span></button>`;
+  }
+  function wireLane(id,times){
+    const el=$('#'+id);
+    el.onclick=()=>{
+      if(listening===el){hush();return}
+      const dots=el.querySelectorAll('.rail i');
+      play(times,140,i=>{
+        dots[i].classList.add('lane-lit');
+        schedule(()=>dots[i].classList.remove('lane-lit'),98);
+      },hush);
+      listening=el;el.classList.add('playing');el.setAttribute('aria-pressed','true');
+    };
+  }
+  function review(row){
+    hush();setPhase('result');
+    const {points,original,guess,error}=row;
+    const duration=Math.max(original.at(-1),guess.at(-1));
+    const label=points===1000?L('一拍不差！','Right on beat!'):points>=850?L('节奏稳了！','Great rhythm!'):L('听听哪里不一样','Compare the beats');
+    const retry=!game.retry&&points<1000;
+    audio.cue(points>=900?'perfect':'reveal');
+    stage(`<div class="echo-review">
+      <h1>${label}</h1><div class="score">${decimal(points)}<small> / 10</small></div>
+      <strong>${L('平均偏差 '+error+' 毫秒','Mean error '+error+' ms')}</strong>
+      <div class="echo-lanes">${lane(L('原节奏','Original'),original,duration,'originalBeat')}${lane(L('你敲的','Yours'),guess,duration,'yourBeat')}</div>
+      <p class="echo-advice">${advice(row)}</p>
+      ${game.retry?retryFeedback(game.rows.at(-1).points,points):''}
+      <div class="${retry?'duo practice-choice':''}">
+      ${retry?`<button id="retryRound" class="btn plain">${icon('repeat')}${L('再敲一次','Retry')}</button>`:''}
+      <button id="next" class="btn primary">${done()?L('查看总成绩','See results'):L('播放下一轮','Play next')} ${icon('arrow')}</button></div>
+      ${retry?`<p class="retry-tip">${L('重试只练手，计分以第一次为准。','Only your first try counts.')}</p>`:''}
+    </div>`);
+    wireLane('originalBeat',original);
+    wireLane('yourBeat',guess);
+    if(retry)$('#retryRound').onclick=()=>{game.retry=true;listen()};
+    $('#next').onclick=()=>{game.retry=false;done()?finish():listen()};
+  }
+  const resultCode=()=>MatchCode.encodeBeat({seed:game.seed,dragon,goal:sum(game.rows)});
+  function invitation(){
+    const url=new URL('https://tataka1-ed.github.io/group-assignment1/nailong.html');
+    url.searchParams.set('rhythm','1');
+    url.searchParams.set('lang',L('zh','en'));
+    url.searchParams.set('beat',resultCode());
+    return url.href;
+  }
+  async function copyChallenge(){
+    const url=invitation();
+    try{
+      await navigator.clipboard.writeText(url);
+      toast(L('链接已复制，好友能玩同一组鼓点','Link copied! Your friend gets the same beats.'));
+    }catch{
+      modal(L('复制同题链接','Copy challenge link'),`<textarea id="manual" readonly aria-label="${L('邀请链接','Invite link')}"></textarea>`);
+      $('#manual').value=url;$('#manual').select();
+    }
+  }
+  function finish(silent=false){
+    hush();setPhase('rEnd');
+    document.title=L('节奏成绩 · 凭感觉！','Rhythm results · By Feel!');
+    if(!silent)audio.cue('finish');
+    const {rows,goal,best}=game,total=sum(rows),diff=total-goal;
+    const title=goal==null?best?L('刷新个人最佳！','New best!'):L('五轮敲完啦！','All five rounds cleared!'):
+      diff===0?L('和好友打平了！','It’s a tie!'):diff>0?L('领先好友 '+decimal(diff)+' 分','Ahead by '+decimal(diff)):L('还差 '+decimal(-diff)+' 分追平','Behind by '+decimal(-diff));
+    const bestText=L('个人最佳 ','Personal best ')+decimal(book().rhythm.best);
+    show(`<section class="arena rhythm enter" id="summary"><div class="game-body echo-end">
+      <button class="badge copy-code" id="echoCode" aria-label="${L('复制节奏码 ','Copy rhythm code ')+MatchCode.pretty(resultCode())}">${L('节奏码','Rhythm code')} <b>${MatchCode.pretty(resultCode())}</b>${icon('copy')}</button>
+      <h1>${title}</h1><div class="score">${decimal(total)}<small> / 50</small></div>
+      <p class="summary-note">${goal!=null?L('好友 ','Friend ')+decimal(goal)+' · ':''}${bestText}</p>
+      <div class="echo-report">
+        <div class="echo-line titles"><span>${L('轮次','Round')}</span><span>${L('拍数','Beats')}</span><span>${L('平均偏差','Mean error')}</span><span>${L('得分','Score')}</span></div>
+        ${rows.map((r,i)=>`<div class="echo-line"><b>${i+1}</b><span class="echo-bars" aria-label="${r.original.length}">${'<i></i>'.repeat(r.original.length)}</span><span>${r.error} ms</span><strong>${decimal(r.points)}</strong></div>`).join('')}
+      </div>
+      <div class="duo"><button class="btn plain" id="copyBeats">${icon('copy')}${L('复制同题链接','Copy invite')}</button>
+      <button class="btn" id="again">${icon('repeat')}${L('再战这组','Replay set')}</button></div>
+      <div class="echo-actions"><button id="backHome" class="echo-alt">${L('返回练习页','Practice')}</button>
+      <button class="echo-alt" id="fresh">${L('换组鼓点','New beats')}${icon('arrow')}</button></div>
+    </div></section>`);
+    $('#echoCode').onclick=async()=>{
+      const code=MatchCode.pretty(resultCode());
+      try{await navigator.clipboard.writeText(code);toast(L('节奏码已复制，离线版也能输入','Code copied! It works offline too.'))}
+      catch{modal(L('复制节奏码','Copy rhythm code'),`<input id="matchInput" aria-label="${L('节奏码','Rhythm code')}" readonly value="${code}">`);$('#matchInput').select()}
+    };
+    $('#copyBeats').onclick=copyChallenge;
+    $('#again').onclick=()=>enter(false,game);
+    $('#fresh').onclick=()=>enter();
+    $('#backHome').onclick=()=>lobby();
+  }
+  function translate(){if(phase==='rIntro')intro();else if(phase==='rEnd')finish(true)}
+  return {info,art,enter,translate,dispose,leave};
+})();
+
+</script>
+<script>
+'use strict';
 const requestedLang=new URLSearchParams(location.search).get('lang');
 let language=requestedLang;
 if(!['en','zh'].includes(language)){
@@ -4554,8 +5158,29 @@ function score(id,target,guess,precision=1){
   else distance=Math.abs(Math.log(Math.max(1,guess)/target))/SETTINGS.timeTolerance;
   return Math.round(1000/(1+(distance*precision)**1.55));
 }
+function nudge(id,name,delta){
+  const amount=id==='pitch'?L('四分之一个半音','a quarter semitone'):id==='h'?L('1 度','1 degree'):'1%';
+  const title=L(name+(delta<0?'减':'加')+amount,(delta<0?'Lower ':'Raise ')+name+' by '+amount);
+  return `<button type="button" class="nudge" aria-controls="${id}" aria-label="${title}" title="${title}" data-step="${delta}">${delta<0?'−':'+'}</button>`;
+}
+function fineTune(){
+  for(const button of main.querySelectorAll('.nudge')){
+    const range=document.getElementById(button.getAttribute('aria-controls'));
+    const step=Number(button.dataset.step);
+    const limit=()=>{
+      button.disabled=range.id!=='h'&&range.valueAsNumber===Number(step<0?range.min:range.max);
+    };
+    button.onclick=()=>{
+      if(phase!=='adjust'||drag!==null)return;
+      const next=range.valueAsNumber+step;
+      range.value=range.id==='h'?(next+360)%360:next;
+      range.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    range.addEventListener('input',limit);limit();
+  }
+}
 function slider(id,name,max,value){
-  return `<div class="slider"><label for="${id}">${name}</label><input type="range" min="0" max="${max}" value="${value}" id="${id}"><output for="${id}"></output></div>`;
+  return `<div class="slider"><div class="range-name"><label for="${id}">${name}</label><output for="${id}"></output></div>${nudge(id,name,-1)}<input type="range" min="0" max="${max}" value="${value}" id="${id}">${nudge(id,name,1)}</div>`;
 }
 const lockButton=()=>`<button class="btn primary" id="submit">${L("确认答案","Submit")}</button>`;
 function waveform(active=false){
@@ -4596,8 +5221,8 @@ Object.assign(icons,{
 });
 const dragonModes=()=>({
   color:{title:L("奶龙调色盘","Color Lab"),desc:L("记住肤色，调出同款奶龙","Match Nailong’s color."),hint:L("记住奶龙的颜色。点色盘选底色，再用滑杆微调。答完还可以画上花纹。","Remember Nailong’s color. Pick a hue, then fine-tune it with the sliders. Add a doodle after you submit.")},
-  sound:{title:L("魔性大笑","Laugh Track"),desc:L("听一阵笑，再调回原来的音高","Match the pitch of the laugh."),hint:L("记住笑声的音高，拖动滑杆变调，可以反复试听自己的笑声。","Listen to the laugh, then drag the slider to match its pitch. Preview your answer as often as you like.")},
-  time:{title:L("笑到躺平","Laugh & Flop"),desc:L("从笑到倒，按出相同的时长","Time the laugh until the flop."),hint:L("绿框亮起时开始计时，奶龙躺平时结束。按住按钮或空格键，还原相同时长。","Watch from the green border to the flop. Hold the button or space bar to match that duration.")}
+  sound:{title:L("魔性大笑","Laugh Track"),desc:L("听笑声，调回同样的音高","Match the pitch of the laugh."),hint:L("记住笑声的音高，拖动滑杆变调。点 − 或 + 微调，随时可以试听。","Listen to the laugh, then drag the slider to match its pitch. Preview your answer as often as you like.")},
+  time:{title:L("笑到躺平","Laugh & Flop"),desc:L("按住，还原笑到倒的时长","Time the laugh until the flop."),hint:L("绿框亮起时开始计时，奶龙躺平时结束。按住按钮或空格键，还原相同时长。","Watch from the green border to the flop. Hold the button or space bar to match that duration.")}
 });
 const names=()=>({practice:L('自由练习','Practice'),daily:L('每日挑战','Daily'),rank:L('排行榜','Ranked'),duel:L('好友对决','Duel')});
 const ids=Object.keys(modes());
@@ -4618,8 +5243,9 @@ function persist(){
 let dragon=true,mode='practice',game=null,phase='lobby',timer,toastTimer,held=null,drag=null,serial=0;
 const theme=()=>dragon?'dragon':'classic';
 const themeName=()=>dragon?L("奶龙版","Nailong"):L("经典版","Classic");
-const rules=id=>(dragon?dragonModes():modes())[id];
-const illustration=id=>dragon?Dragon.art(id):Art(id);
+const rules=id=>id==='rhythm'?Rhythm.info():(dragon?dragonModes():modes())[id];
+const illustration=id=>id==='rhythm'?Rhythm.art():dragon?Dragon.art(id):Art(id);
+const practiceIds=[...ids,'rhythm'];
 const book=()=>saved[theme()]??={};
 const today=()=>book().daily?.date===day()?book().daily:null;
 const board=()=>book().board?.week===week(day())?book().board.list:[];
@@ -4635,24 +5261,25 @@ function toast(msg){
 }
 function fxIcon(){
   const on=saved.fx!==false;audio.setSfx(on);
-  $('#fx').innerHTML=icon(on?'volume':'mute');$('#fx').title=on?L("关闭提示音","Turn off sound effects"):L("开启提示音","Turn on sound effects");
+  $('#fx').innerHTML=icon(on?'volume':'mute');$('#fx').title=on?L("关闭鼓声和提示音","Mute drums and effects"):L("开启鼓声和提示音","Enable drums and effects");
   $('#fx').setAttribute('aria-label',$('#fx').title);
 }
 fxIcon();
 $('#stats').innerHTML=icon('stats');$('#help').innerHTML=icon('help');
 $('#fx').onclick=()=>{
   saved.fx=saved.fx===false;fxIcon();persist();
-  if(saved.fx)audio.cue('tap');
-  toast(saved.fx?L("提示音已开启","Sound effects on"):L("提示音已关闭，音高题仍会播放","Effects off. Pitch questions still play sound."));
+  if(saved.fx&&phase!=='rTap')audio.cue('tap');
+  toast(saved.fx?L("鼓声和提示音已开启","Drums and effects on"):L("已关闭鼓声和提示音，音高题仍会播放","Drums and effects off. Pitch still plays."));
 };
 function reset(){
   clearTimeout(timer);audio.stop();Dragon.stop();held=null;drag=null;
 }
 function setPhase(next){
-  phase=next;$('#language').hidden=!['lobby','summary'].includes(phase);
-  for(const id of ['#stats','#help'])$(id).disabled=['ready','memory','holding','loading'].includes(phase);
+  phase=next;$('#language').hidden=!['lobby','summary','rIntro','rEnd'].includes(phase);
+  for(const id of ['#stats','#help'])$(id).disabled=['ready','memory','holding','loading','rListen','rTap','rFinish'].includes(phase);
+  $('#fx').disabled=phase==='rListen';
   document.body.classList.toggle('in-round',phase!=='lobby');
-  document.body.classList.toggle('at-results',phase==='summary');
+  document.body.classList.toggle('at-results',phase==='summary'||phase==='rEnd');
 }
 function show(html,focus=true){
   main.innerHTML=html;Dragon.mount(main);
@@ -4668,7 +5295,7 @@ function localizeHeader(){
   hub.title=L('返回游戏大厅','Back to game hub');
   hub.setAttribute('aria-label',hub.title);
   document.documentElement.lang=L('zh-CN','en');
-  document.querySelector('meta[name="description"]').content=L('凭感觉！给奶龙调色、模仿笑声、记住时长。','Play by Feel! Match Nailong’s color, pitch and timing.');
+  document.querySelector('meta[name="description"]').content=L('凭感觉！给奶龙调色、模仿笑声、记住时长、敲出节奏。','Play by Feel! Match Nailong’s color, pitch, timing and rhythm.');
   $('#home > span').innerHTML=L('凭感觉','By Feel')+'<span class="bang">!</span>';
   $('#home').setAttribute('aria-label',L('凭感觉！回到首页','By Feel! Back to home'));
   $('.skins').setAttribute('aria-label',L('切换画风','Visual style'));
@@ -4683,7 +5310,7 @@ function localizeHeader(){
   fxIcon();Dragon.mount($('header'));
 }
 $('#language').onclick=()=>{
-  if(phase!=='lobby'&&phase!=='summary')return;
+  if($('#language').hidden)return;
   const nickname=$('#alias')?.value;
   english=!english;
   const chosen=L('zh','en');
@@ -4695,6 +5322,7 @@ $('#language').onclick=()=>{
   }
   clearTimeout(toastTimer);$('#toast').classList.remove('show');
   localizeHeader();
+  if(game?.id==='rhythm')return Rhythm.translate();
   if(phase==='summary'){summary(true);return;}
   lobby();if(nickname!=null&&$('#alias'))$('#alias').value=nickname;
 };
@@ -4704,6 +5332,7 @@ for(const t of ['classic','dragon'])$('#'+t).onclick=()=>{
   audio.cue('tap');saved.theme=t;dragon=t==='dragon';persist();lobby();
 };
 function lobby(){
+  if(game?.id==='rhythm')Rhythm.dispose();
   serial++;reset();game=null;setPhase('lobby');displayTheme();
   document.title=L('凭感觉！','By Feel!')+' · '+themeName();
   show(`<div class="lobby enter">
@@ -4733,7 +5362,7 @@ function planFor(style,id,date){
   }
   return order.slice(0,style==='daily'?5:9).map((id,i)=>({id,value:targets(id,stamp)[Math.floor(i/3)]}));
 }
-const short=id=>({color:L("颜色","Color"),sound:L("音高","Pitch"),time:L("时间","Time")})[id];
+const short=id=>({rhythm:L('节奏','Rhythm'),color:L("颜色","Color"),sound:L("音高","Pitch"),time:L("时间","Time")})[id];
 function pastDate(date,n){
   return new Date(Date.parse(date)-n*86400000).toISOString().slice(0,10);
 }
@@ -4782,11 +5411,11 @@ function select(next,silent=false){
   if(mode==='duel'){
     Duel.render(shelf);
   }else if(mode==='practice'){
-    shelf.innerHTML=`<div class="cards">${ids.map(id=>`<button class="card ${id}" data-game="${id}">${illustration(id)}
+    shelf.innerHTML=`<div class="cards">${practiceIds.map(id=>`<button class="card ${id}" data-game="${id}">${illustration(id)}
       <span class="card-title label">${rules(id).title}</span><span class="desc">${rules(id).desc}</span>
       <span class="start">${icon('play')}${L("开始练习","Play")}</span></button>`).join('')}</div>
       <div class="practice-foot"><span>${L("单项 5 轮 · 每题可回看一次","5 rounds · 1 replay each")}</span>${dragon?`<button id="doodle">${icon('brush')}${L("自由涂鸦","Doodle")}</button>`:''}</div>`;
-    for(const b of document.querySelectorAll('.card'))b.onclick=()=>start(b.dataset.game);
+    for(const b of shelf.querySelectorAll('.card'))b.onclick=()=>b.dataset.game==='rhythm'?Rhythm.enter():start(b.dataset.game);
     if($('#doodle'))$('#doodle').onclick=()=>openStudio('#ffca45');
   }else if(mode==='daily'){
     const result=today(),plan=planFor('daily',null,day());
@@ -4824,7 +5453,7 @@ function select(next,silent=false){
   Dragon.mount(shelf);
 }
 $('#help').onclick=()=>{
-  modal(L(themeName()+'玩法','How to play · '+themeName()),`<p>${L("每轮满分 10 分，还原得越准，得分越高。","The closer you get, the more you score. Each round is worth 10 points.")}</p>${ids.map(id=>`<div class="rules ${id}"><div class="tinyart">${illustration(id)}</div><div><h3>${rules(id).title}</h3><p>${rules(id).hint}</p></div></div>`).join('')}
+  modal(L(themeName()+'玩法','How to play · '+themeName()),`<p>${L("每轮满分 10 分，还原得越准，得分越高。","The closer you get, the more you score. Each round is worth 10 points.")}</p>${practiceIds.map(id=>`<div class="rules ${id}"><div class="tinyart">${illustration(id)}</div><div><h3>${rules(id).title}</h3><p>${rules(id).hint}</p></div></div>`).join('')}
   <p class="fine">${L("练习每轮能回看一次。每日 5 题只记首次完成的成绩。冲榜有 3 颗心，每 3 轮提高及格线。","Practice gives you one replay per round. Daily counts your first finish. Ranked gives you three hearts and gets harder every three rounds.")}</p>
   <p class="fine">${L("好友对决各玩相同的 3 题，按总分决胜。把同一条邀请发给多位好友，再打开他们的战报，即可在好友榜上比较成绩。也可以在好友榜点「同机接力」轮流玩。","Play the same three rounds. Share one invite with everyone, then open their result links in this browser to compare scores. Choose Pass & play on the board to take turns on one device.")}</p>`);
   Dragon.mount(dialog);
@@ -4832,11 +5461,12 @@ $('#help').onclick=()=>{
 $('#stats').onclick=()=>{
   const page=book();
   modal(L("我的战绩 · ","My scores · ")+themeName(),`<div class="stats-row titles"><span>${L("练习","Practice")}</span><span>${L("局数","Games")}</span><span>${L("最高分","Best")}</span><span>${L("最近一局","Last")}</span></div>
-  ${ids.map(id=>`<div class="stats-row ${id}"><strong>${short(id)}</strong><span>${page[id]?.count||0}</span><span>${page[id]?decimal(page[id].best):'—'}</span><span>${page[id]?decimal(page[id].last):'—'}</span></div>`).join('')}
+  ${practiceIds.map(id=>`<div class="stats-row ${id}"><strong>${short(id)}</strong><span>${page[id]?.count||0}</span><span>${page[id]?decimal(page[id].best):'—'}</span><span>${page[id]?decimal(page[id].last):'—'}</span></div>`).join('')}
   <p class="fine">${L("今日挑战　","Daily · ")}${today()?decimal(sum(today().rows))+' / 50':L("尚未完成","Not completed")}<br>${L("本周榜首　","Weekly leader · ")}${board().length?esc(board()[0].name)+' · '+decimal(board()[0].total)+L(" 分"," pts"):L("等你来挑战","No scores yet")}</p>
   <p class="fine">${L("战绩保存在当前浏览器，经典版和奶龙版分开统计。","This browser saves scores separately for Classic and Nailong.")}</p>`);
 };
 function goHome(){
+  if(game?.id==='rhythm')return Rhythm.leave();
   if(!game||phase==='summary'||done()){lobby();return;}
   const restart=['ready','memory','holding'].includes(phase);
   const replaying=game.replayed;
@@ -4882,7 +5512,7 @@ function stage(html,anim=true){
     <button class="tool" id="leave" aria-label="${L('退出本局','Leave game')}" title="${L('退出本局','Leave game')}">${icon('x')}</button>
     <span class="round-label">${rules(id).title}<span class="badge">${lineTitle()}</span></span>
     <strong class="total">${decimal(sum(rows))} <small>${L("分","pts")}</small></strong></div>
-    <div class="track" aria-label="${L(`第 ${index+1} 轮，共 ${plan.length} 轮`,`Round ${index+1} of ${plan.length}`)}">${plan.map((q,i)=>`<i class="${i<rows.length?'done':i===index?'active':''} ${rows[i]?.lost?'lost':''}"></i>`).join('')}</div>
+    <div class="track" role="img" aria-label="${L(`第 ${index+1} 轮，共 ${plan.length} 轮`,`Round ${index+1} of ${plan.length}`)}"><span class="round-number" aria-hidden="true">${index+1} / ${plan.length}</span>${plan.map((q,i)=>`<i class="${i<rows.length?'done':i===index?'active':''} ${rows[i]?.lost?'lost':''}"></i>`).join('')}</div>
     ${health}<div class="game-body">${html}</div></section>`,anim);
   $('#leave').onclick=goHome;
   if($('#replay'))$('#replay').onclick=()=>{
@@ -4953,11 +5583,14 @@ function colorInput(){
     }else $('#preview').style.background=color;
     inputs[1].style.background=`linear-gradient(90deg,${hex([h,0,v])},${hex([h,100,v])})`;
     inputs[2].style.background=`linear-gradient(90deg,#000,${hex([h,s,100])})`;
-    inputs.forEach((e,i)=>e.nextElementSibling.textContent=e.value+(i?'%':'°'));
+    inputs.forEach((e,i)=>{
+      const text=e.value+(i?'%':'°');
+      e.parentElement.querySelector('output').textContent=text;e.setAttribute('aria-valuetext',text);
+    });
   }
   for(const el of inputs)el.oninput=refresh;
   for(const b of document.querySelectorAll('[data-hue]'))b.onclick=()=>{inputs[0].value=b.dataset.hue;refresh()};
-  refresh();$('#submit').onclick=()=>reveal(values());
+  fineTune();refresh();$('#submit').onclick=()=>reveal(values());
 }
 function stopListening(){
   audio.stop();Dragon.stop();$('.clip-slot video')?.remove();
@@ -4973,8 +5606,8 @@ function playNote(button,n){
 function soundInput(){
   setPhase('adjust');stopListening();
   stage(`<h1>${dragon?L("把笑声调回去","Match the laugh"):L("找回刚才的音高","Match the pitch")}</h1>${dragon?clipView('laughing'):waveform()}
-   <div class="sound-slider"><input id="pitch" type="range" min="0" max="2400" value="${game.guess??1200}" aria-label="${L('音高滑杆','Pitch')}"><div class="spaced"><span>${dragon?L("低沉","Deep"):L("低音","Low")}</span><span>${dragon?L("尖细","Squeaky"):L("高音","High")}</span></div></div>
-   <p class="note">${dragon?L("拖动滑杆，听听它怎么笑","Drag the slider to hear the laugh change."):L("拖动滑杆就能听到音高变化","Drag the slider to change the pitch.")}</p>
+   <div class="sound-slider"><div class="tune-pitch">${nudge('pitch',L('音高','pitch'),-25)}<input id="pitch" type="range" min="0" max="2400" value="${game.guess??1200}" aria-label="${L('音高滑杆','Pitch')}">${nudge('pitch',L('音高','pitch'),25)}</div><div class="spaced"><span>${dragon?L("低沉","Deep"):L("低音","Low")}</span><output id="pitchValue" for="pitch"></output><span>${dragon?L("尖细","Squeaky"):L("高音","High")}</span></div></div>
+   <p class="note">${L("拖动试听，点 − 或 + 微调四分之一个半音","Drag to listen. Tap − or + for a quarter-semitone step.")}</p>
    <div class="duo"><button id="listen" class="btn plain">${icon('volume')}${dragon?L("试听笑声","Preview"):L("试听我的音","Preview")}</button>${lockButton()}</div>${againButton()}`,false);
   const control=$('#pitch'),listen=$('#listen'),value=()=>control.valueAsNumber;
   control.onpointerdown=e=>{
@@ -4982,7 +5615,13 @@ function soundInput(){
     if(dragon)Dragon.animate(3.7,6.5,true);
     ringPitch(value(),Infinity);$('.wavebox')?.classList.add('playing');
   };
+  function labelPitch(){
+    const label=toneLabel(value());
+    $('#pitchValue').textContent=label;control.setAttribute('aria-valuetext',label);
+  }
+  labelPitch();fineTune();
   control.oninput=()=>{
+    labelPitch();
     if(drag===null)playNote(listen,value());
     else if(dragon)audio.tuneLaugh(value());
     else audio.tune(hz(value()));
@@ -5133,6 +5772,20 @@ function recap(id,v){
   if(id==='sound')return `<button class="mini" data-note="${v}">${icon('volume')}${toneLabel(v)}</button>`;
   return seconds(v);
 }
+// Compare averages, since daily and early ranked runs can have unequal
+// numbers of color, pitch and time questions. No missed round counts twice.
+function focusArea(rows){
+  const groups=ids.map(id=>({id,rounds:rows.filter(r=>r.id===id)})).filter(g=>g.rounds.length);
+  for(const g of groups)g.mean=sum(g.rounds)/g.rounds.length;
+  const low=groups.sort((a,b)=>a.mean-b.mean)[0];
+  if(!low||low.mean===1000)return '';
+  const {id,rounds,mean}=low;
+  const sample=rounds.reduce((a,b)=>a.points<=b.points?a:b);
+  const which=rows.indexOf(sample)+1;
+  const suggestion=L('第 '+which+' 轮，','Round '+which+' · ')+detail(id,sample.original,sample.guess);
+  return `<div class="focus-area ${id}"><div><strong>${short(id)}${L(' · 均分 ',' · Avg ')}${decimal(Math.round(mean))} / 10</strong>
+    <p>${suggestion}</p></div><button id="focusPractice" data-focus="${id}">${L({color:'练调色',sound:'练音高',time:'练计时'}[id],'Train '+short(id))}${icon('arrow')}</button></div>`;
+}
 function summary(silent=false){
   reset();setPhase('summary');document.title=L('本局成绩 · 凭感觉！','Results · By Feel!');
   const {id,rows,mode:style,review,best,date}=game;
@@ -5148,12 +5801,15 @@ function summary(silent=false){
    ${best?L('<div class="newbest">刷新个人最高分！</div>','<div class="newbest">New personal best!</div>'):''}
    ${style==='rank'?`<p class="summary-note">${esc(game.nickname)} · ${game.rank<=100?L('个人最好成绩排本机第 '+game.rank+' 名','Personal best #'+game.rank+' on this device'):L("未进前 100 名","Outside the top 100")}</p>`:style==='daily'?`<p class="summary-note">${L(`连续完成 ${book().streak} 天 · 明天再见！`,`${book().streak}-day streak · See you tomorrow!`)}</p>`:''}
    ${style==='daily'?recentDaily(date):''}
+   ${style==='practice'?'':focusArea(rows)}
    <div class="recap"><div class="rline titles"><span>${L("轮次","Round")}</span><span>${L("原题","Target")}</span><span>${L("你的答案","Yours")}</span><span>${L("得分","Score")}</span></div>
    ${rows.map((r,i)=>`<div class="rline ${r.id}"><span>${i+1} ${short(r.id)}</span><div>${recap(r.id,r.original)}</div><div>${recap(r.id,r.guess)}</div><strong ${r.lost?'class="failed"':''}>${decimal(r.points)}</strong></div>`).join('')}</div>
    <div class="duo"><button class="btn plain" id="copy">${icon('copy')}${L("复制成绩","Copy score")}</button><button class="btn" id="again">${icon(style==='rank'?'trophy':'repeat')}${style==='daily'?L("去练习","Practice"):style==='rank'?L("看周榜","Leaderboard"):L("再来一局","Play again")}</button></div>
    <button id="backHome">${L("返回首页","Back home")}</button>
   </div></section>`);
   bindNotes();
+  const drill=$('#focusPractice');
+  if(drill)drill.onclick=()=>{mode='practice';start(drill.dataset.focus)};
   $('#again').onclick=()=>{
     if(style==='practice')start(id);
     else {mode=style==='daily'?'practice':'rank';lobby();}
@@ -5166,7 +5822,8 @@ function summary(silent=false){
   };
 }
 Duel.init();
-lobby();
+if(mode!=='duel'&&new URL(location.href).searchParams.get('rhythm')==='1')Rhythm.enter(true);
+else lobby();
 
 </script>
 <!--
