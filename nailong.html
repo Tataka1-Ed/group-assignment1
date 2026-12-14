@@ -523,6 +523,42 @@ html[lang=en] .brand{letter-spacing:-.055em}
 
 @media(max-width:460px){html[lang=en] .league-head{flex-wrap:wrap;gap:5px 8px}html[lang=en] .modal-head h2{font-size:21px}}
 
+.home-area{display:flex;align-items:center;gap:14px}
+#returnHub{color:inherit;text-decoration:none}
+.in-round #returnHub{display:none}
+@media(max-width:940px){
+ .home-area{gap:7px}
+ .brand{font-size:23px}
+ .brand img{width:40px}
+}
+@media(min-width:551px) and (max-width:720px){
+ .brand{font-size:20px}
+ .brand img{width:32px}
+ #returnHub{width:31px;height:31px;font-size:16px}
+ .skins button,.skins button span,html[lang=en] .skins button{font-size:13px}
+ .skins button,html[lang=en] .skins button{min-width:74px}
+}
+@media(max-width:550px){
+ .home-area{gap:6px}
+ .brand{font-size:21px}
+ .brand img{width:32px}
+ #returnHub{width:33px;height:33px;font-size:15px;border-width:2px}
+}
+@media(max-width:372px){
+ .brand{font-size:18px}
+ .brand img{width:27px}
+ #returnHub{width:29px;height:29px}
+ .actions{gap:4px}
+ #language{padding-inline:7px}
+ .actions .tool{width:30px;height:30px}
+ header{padding-inline:11px}
+}
+@media(max-width:339px){
+ #language svg{display:none}
+ .brand img{display:none}
+}
+
+
 /* The studio lives entirely inside the shared dialog. */
 dialog:has(.nl-studio){width:min(474px,calc(100% - 28px));padding:20px;max-height:92dvh;overscroll-behavior:contain}
 dialog:has(.nl-studio) .modal-head{margin:0 0 14px}
@@ -588,7 +624,8 @@ html[lang="en"] .nl-tools button{font-size:11px;letter-spacing:-.01em}
    </filter>
   </defs></svg>
   <header>
-    <button id="home" class="brand" aria-label="凭感觉！回到首页"><img width="54" height="48" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUxYjI0IiBzdHJva2Utd2lkdGg9IjMuNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDMwIDI3KSI+CjxwYXRoIGQ9Ik05IDMwQzQgMTMgMTkgMyAzMSA2QzQ2IDQgNTYgMTcgNTMgMzFRNTMgNDYgMzIgNDhRMTMgNDkgOSAzMFoiIGZpbGw9IiMxZTFiMjQiLz4KPHBhdGggZD0iTTcgMjZDNiAxMSAxOCAzIDMxIDRDNDYgMyA1NSAxNyA1MSAyOVE0OCA0NCAzMCA0NFE5IDQ0IDcgMjZaIiBmaWxsPSIjZmZkYTQzIi8+CjxwYXRoIGQ9Ik0xOCAyOVEyOSA0MCA0MSAyOCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz4KPGVsbGlwc2UgY3g9IjIzIiBjeT0iMTkiIHJ4PSIzLjEiIHJ5PSI2LjciIGZpbGw9IiMxZTFiMjQiIHN0cm9rZT0ibm9uZSIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjE5IiByeD0iMy4xIiByeT0iNi43IiBmaWxsPSIjMWUxYjI0IiBzdHJva2U9Im5vbmUiLz4KPC9nPjxwYXRoIGQ9Ik00OSA4TDUyIDNNNTQgMTNMNjAgMTIiIHN0cm9rZS13aWR0aD0iMy40Ii8+Cjwvc3ZnPgo="><span>凭感觉<span class="bang">!</span></span></button>
+    <div class="home-area"><a id="returnHub" class="tool" href="./index.html" aria-label="返回游戏大厅" title="返回游戏大厅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+    <button id="home" class="brand" aria-label="凭感觉！回到首页"><img width="54" height="48" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUxYjI0IiBzdHJva2Utd2lkdGg9IjMuNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEwIDMwIDI3KSI+CjxwYXRoIGQ9Ik05IDMwQzQgMTMgMTkgMyAzMSA2QzQ2IDQgNTYgMTcgNTMgMzFRNTMgNDYgMzIgNDhRMTMgNDkgOSAzMFoiIGZpbGw9IiMxZTFiMjQiLz4KPHBhdGggZD0iTTcgMjZDNiAxMSAxOCAzIDMxIDRDNDYgMyA1NSAxNyA1MSAyOVE0OCA0NCAzMCA0NFE5IDQ0IDcgMjZaIiBmaWxsPSIjZmZkYTQzIi8+CjxwYXRoIGQ9Ik0xOCAyOVEyOSA0MCA0MSAyOCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz4KPGVsbGlwc2UgY3g9IjIzIiBjeT0iMTkiIHJ4PSIzLjEiIHJ5PSI2LjciIGZpbGw9IiMxZTFiMjQiIHN0cm9rZT0ibm9uZSIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjE5IiByeD0iMy4xIiByeT0iNi43IiBmaWxsPSIjMWUxYjI0IiBzdHJva2U9Im5vbmUiLz4KPC9nPjxwYXRoIGQ9Ik00OSA4TDUyIDNNNTQgMTNMNjAgMTIiIHN0cm9rZS13aWR0aD0iMy40Ii8+Cjwvc3ZnPgo="><span>凭感觉<span class="bang">!</span></span></button></div>
     <div class="skins" role="group" aria-label="游戏主题"><button id="classic">经典版</button><button id="dragon">奶龙版</button></div>
     <div class="actions">
       <button id="language" class="tool" lang="en" aria-label="Switch to English">EN</button>
@@ -1343,7 +1380,7 @@ try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function persist(){
   try{localStorage.setItem(key,JSON.stringify(saved))}catch{toast(L("本次记录只在当前页面保留","Scores will only last until you close the page."))}
 }
-let dragon=saved.theme!=='classic',mode='practice',game=null,phase='lobby',timer,toastTimer,held=null,drag=null,serial=0;
+let dragon=true,mode='practice',game=null,phase='lobby',timer,toastTimer,held=null,drag=null,serial=0;
 const theme=()=>dragon?'dragon':'classic';
 const themeName=()=>dragon?L("奶龙版","Nailong"):L("经典版","Classic");
 const rules=id=>(dragon?dragonModes():modes())[id];
@@ -1388,13 +1425,17 @@ function displayTheme(){
   $('#classic').setAttribute('aria-pressed',String(!dragon));$('#dragon').setAttribute('aria-pressed',String(dragon));
 }
 function localizeHeader(){
+  const hub=$('#returnHub');
+  hub.href='./index.html?lang='+L('zh','en');
+  hub.title=L('返回游戏大厅','Back to game hub');
+  hub.setAttribute('aria-label',hub.title);
   document.documentElement.lang=L('zh-CN','en');
   document.querySelector('meta[name="description"]').content=L('凭感觉！给奶龙调色、模仿笑声、记住时长。','Play by Feel! Match Nailong’s color, pitch and timing.');
   $('#home > span').innerHTML=L('凭感觉','By Feel')+'<span class="bang">!</span>';
   $('#home').setAttribute('aria-label',L('凭感觉！回到首页','By Feel! Back to home'));
-  $('.skins').setAttribute('aria-label',L('游戏主题','Game theme'));
-  $('#classic').innerHTML='<img alt="" src="'+$('#home img').getAttribute('src')+'">'+L('经典<span>版</span>','Classic');
-  $('#dragon').innerHTML=Dragon.sprite('face')+L('奶龙<span>版</span>','Nailong');
+  $('.skins').setAttribute('aria-label',L('切换画风','Visual style'));
+  $('#classic').innerHTML='<img alt="" src="'+$('#home img').getAttribute('src')+'">'+L('图标<span>风格</span>','Icons');
+  $('#dragon').innerHTML=Dragon.sprite('face')+L('奶龙<span>风格</span>','Nailong');
   const langButton=$('#language');
   langButton.innerHTML=icon('globe')+L('EN','中文');
   langButton.lang=L('en','zh-CN');
