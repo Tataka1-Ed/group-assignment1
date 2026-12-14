@@ -725,6 +725,129 @@ html[lang=en] .brand{letter-spacing:-.055em}
  .retry-tip{font-size:12px}
 }
 
+/* Friend history and same-set scores */
+.duelTools{gap:clamp(10px,3.3vw,23px);flex-wrap:wrap}
+.duelTools button{white-space:nowrap}
+.duelScore .board-actions{margin-top:16px;gap:10px}
+.board-actions #sendDuel{margin:0}
+#rematch{width:100%;margin-top:10px}
+.duelScore .board-actions button{padding-inline:6px}
+#openBoard{background:#dbfaef}
+#openBoard .icon{color:var(--ink)}
+#dialog:has(.friends){
+ width:min(504px,calc(100vw - 32px));max-height:min(91dvh,880px);padding:23px 23px 19px;
+}
+#dialog:has(.friends) .modal-head{margin-bottom:14px}
+#dialog:has(.friends) .modal-head h2{letter-spacing:-.03em;font-family:system-ui,"PingFang SC",sans-serif}
+#dialog:has(.friends) .modal-head .tool{flex:none}
+.friends{font-size:15px}
+.f-title,.friend-line,.f-actions,.f-tabs,.log-row,.f-name,.f-link{display:flex;align-items:center;gap:9px}
+.f-title{justify-content:space-between;margin-bottom:16px;color:#55515b;font-size:14px}
+.f-title b{font-weight:650}
+.f-link{font-weight:730;text-decoration:underline;text-underline-offset:4px;min-height:34px;font-size:14px;gap:4px;color:var(--ink);white-space:nowrap}
+.f-link:hover,.f-name:hover{text-decoration:underline;text-underline-offset:4px;color:#582db5}
+.f-link .icon{width:17px}
+.f-tabs{border:2px solid var(--ink);border-radius:23px;padding:3px;background:#f9f8f0;gap:3px}
+.f-tabs button{height:35px;flex:1;border-radius:20px;font-weight:730;font-size:15px}
+.f-tabs button[aria-pressed=true]{color:white;background:var(--ink)}
+.f-tabs [data-sort="0"][aria-pressed=true]{color:var(--ink);background:var(--yellow)}
+.f-tabs [data-sort="1"][aria-pressed=true]{color:var(--ink);background:var(--violet)}
+.f-tabs [data-sort="2"][aria-pressed=true]{color:var(--ink);background:var(--mint)}
+.friend-list,.log-list{max-height:min(40dvh,380px);overflow-y:auto;scrollbar-width:thin;margin-block:13px}
+.friend-line{display:grid;grid-template-columns:32px minmax(0,1fr) min-content;column-gap:13px;padding:12px 10px;border-bottom:1.5px solid #dfddd4;font-variant-numeric:tabular-nums}
+.friend-line:last-child{border-bottom:0}
+.friend-line[data-rank="1"]{background:#fff2bd;border-radius:16px;border-bottom-color:transparent}
+.position{border:2px solid var(--ink);display:grid;place-items:center;border-radius:10px;aspect-ratio:1;line-height:1.15;font-weight:850;background:#fffef9}
+[data-rank="1"] .position{background:var(--yellow)}
+[data-rank="2"] .position{background:var(--violet)}
+[data-rank="3"] .position{background:var(--mint)}
+.name-box{min-width:0}
+.f-name{min-height:32px;max-width:100%;font-size:16px;font-weight:750;text-align:left;gap:7px}
+.f-name bdi{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.f-name .icon{width:15px;color:#655c69}
+.f-points{font:900 24px/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.f-values{display:flex;gap:9px;font-size:12px;white-space:nowrap;font-weight:550;line-height:1.65;color:#5e5260}
+.f-values .strong{background:linear-gradient(transparent 66%,var(--accent) 67% 96%,transparent 96%);color:var(--ink);font-weight:750}
+.f-actions{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-actions .btn{font-size:16px;text-decoration:none;padding:6px;min-height:46px}
+.f-hint,.f-empty{font-size:14px;color:#5b5360;line-height:1.5;text-wrap:pretty}
+.f-empty{background:#f3f0e7;border-radius:13px;padding:13px 15px;color:#413945}
+.board-more{display:flex;justify-content:center;align-items:center;gap:clamp(13px,5vw,26px);margin:10px auto 7px}
+.board-more .f-link{min-height:37px}
+.f-status{margin:12px auto 0;font-size:14px;color:#13614a;font-weight:650}
+#reportInput,#f-label{display:block;box-sizing:border-box;min-width:0;width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:13px;margin:14px auto 0;font:500 16px/1.55 system-ui,sans-serif;user-select:text;color:inherit}
+#reportInput{resize:vertical;max-height:35vh;overflow-wrap:anywhere}
+#f-error:not(:empty){margin-top:12px;color:#a12e23;font-size:14px;font-weight:650}
+.log-list{max-height:52dvh}
+.log-row{width:100%;padding:13px 5px;text-align:left;gap:13px;border-bottom:1.5px solid #dfddd4}
+.log-row:last-child{border:0}
+.log-row:hover{background:#f8f6ed}
+.log-row strong,.log-row b{font-size:16px;font-weight:750;display:block}
+.log-row small{color:#61586a;display:block;font-size:13px;margin-top:3px}
+.log-best{margin-left:auto;text-align:right}
+.log-best b{font-weight:880;font-size:20px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.f-sticker{display:grid;place-items:center;width:50px;height:50px;flex:none;border-radius:14px;border:2px solid var(--ink);box-shadow:2px 2px var(--ink)}
+.f-sticker.yellow{background:var(--yellow)}.f-sticker.purple{background:var(--violet)}
+.f-sticker .icon{width:55%;height:55%}
+.f-sticker canvas{width:93%;height:auto;filter:drop-shadow(1px 2px 0 #211d2844)}
+#rankImage{display:block;width:min(100%,39vh);border:2px solid var(--ink);border-radius:12px;margin:12px auto;-webkit-touch-callout:default}
+.card-publish .f-actions{position:sticky;bottom:-20px;background:var(--paper);padding-block:7px 12px;margin-top:6px}
+@media(max-width:480px){
+ #dialog:has(.friends){padding:18px 15px 15px}
+ #dialog:has(.friends) .modal-head h2{font-size:23px}
+ .f-values{font-size:11px;gap:6px}
+ .f-points{font-size:21px}
+ .friend-line{padding:10px 6px;grid-template-columns:28px minmax(0,1fr) min-content;gap:8px}
+ .log-row{gap:10px}
+ .log-row strong{font-size:15px}
+ .log-row small{font-size:12px}
+ .f-title,.f-link,.f-hint,.f-empty{font-size:13px}
+ .f-title{margin-bottom:10px}
+ .card-publish .f-actions{bottom:-16px}
+ .duelTools button{font-size:14px}
+ .f-sticker{width:40px;height:40px}
+ .f-actions .btn{font-size:15px}
+}
+@media(max-width:390px){
+ .f-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;white-space:normal}
+ .f-values span{display:grid;justify-items:start;line-height:1.42}
+ .f-title{flex-wrap:wrap;gap:4px}
+ .duelTools{gap:10px}
+ .duelTools button,html[lang=en] .duelTools button{font-size:13px}
+ .log-row .icon:not(.f-sticker .icon){display:none}
+}
+@media(max-width:353px){
+ .duelTools button,html[lang=en] .duelTools button{font-size:12px}
+ .duelScore .board-actions .btn{gap:4px;font-size:13px}
+ .f-name{font-size:15px}
+ .log-row strong{font-size:13px}
+ .log-row small{font-size:11px}
+ .log-row{gap:7px;padding-inline:0}
+ .log-best b{font-size:17px}
+ .f-points{font-size:18px}
+ .f-title,.f-link{font-size:12px}
+ .f-sticker{width:34px;height:34px;border-radius:10px}
+ .f-actions .btn{font-size:14px}
+}
+/* Keep a single scroll area on phones, even when there are many results. */
+@media(max-width:480px),(max-height:740px){
+ .friend-list,.log-list{max-height:none;overflow:visible}
+ .f-title{margin-bottom:7px}
+ .f-actions{margin-top:11px}
+ .friend-line{padding-block:8px}
+ .f-name{min-height:29px}
+}
+@media(max-height:700px){
+ #dialog:has(.friends){max-height:94dvh;padding-block:13px}
+ #dialog:has(.friends) .modal-head{margin-bottom:6px}
+ .friend-list{margin-block:8px}
+ .f-tabs button{height:30px}
+ .friend-line{padding-block:5px}
+ .board-more{margin-block:3px}
+ .f-status{margin-top:8px;font-size:12px}
+ .f-hint{font-size:12px}
+}
+
 /* The studio lives entirely inside the shared dialog. */
 dialog:has(.nl-studio){width:min(474px,calc(100% - 28px));padding:20px;max-height:92dvh;overscroll-behavior:contain}
 dialog:has(.nl-studio) .modal-head{margin:0 0 14px}
@@ -3762,10 +3885,327 @@ const MatchCode=(()=>{
 </script>
 <script>
 'use strict';
+// A board is keyed by the original invitation, including style, question seed
+// and all three host scores. The existing 12/18-character codes still work.
+const Standings=(()=>{
+  const {encode,decode,total}=MatchCode;
+  const key='feelit-duel-boards-v1',limit=20;
+  const inviteFor=m=>encode({...m,guest:null});
+  let local=[],temporary=false;
+  const tidy=name=>typeof name==='string'?Array.from(name.normalize('NFC')
+    .replace(/[\x00-\x1f\x7f\u202A-\u202E\u2066-\u2069]/g,'').trim()).slice(0,12).join(''):'';
+  function validGroup(obj){
+    if(!obj||typeof obj!=='object'||!Array.isArray(obj.players))return false;
+    const first=decode(obj.id);
+    if(!first||first.guest||encode(first)!==obj.id||obj.players[0]?.code!==obj.id)return false;
+    const seen=new Set();
+    for(const row of obj.players){
+      const match=decode(row?.code);
+      if(!match||encode(match)!==row.code||inviteFor(match)!==obj.id||seen.has(row.code))return false;
+      row.name=tidy(row.name);
+      seen.add(row.code);
+    }
+    return true;
+  }
+  // Refresh before writes so a second invitation opened in a different tab
+  // does not normally get overwritten by a stale scorecard.
+  function read(){
+    if(!temporary){
+      try{
+        const val=JSON.parse(localStorage.getItem(key)||'[]');
+        local=Array.isArray(val)?val.filter(validGroup).slice(0,limit):[];
+      }catch{temporary=true}
+    }
+    return local;
+  }
+  function write(){
+    local.length=Math.min(local.length,limit);
+    if(!temporary)try{localStorage.setItem(key,JSON.stringify(local))}catch{temporary=true}
+  }
+  function ensure(match,fromLegacy=false){
+    const id=inviteFor(match),code=encode(match);
+    const list=read();
+    const index=list.findIndex(g=>g.id===id);
+    const group=index<0?{id,players:[{code:id,name:''}]}:list[index];
+    if(index>=0&&group.players.some(p=>p.code===code))return group;
+    if(match.guest)group.players.push({code,name:''});
+    if(index>=0)list.splice(index,1);
+    group.updated=fromLegacy?0:Date.now();
+    list.unshift(group);write();return group;
+  }
+  function addReports(id,input){
+    const errors=[],reports=[],codes=new Set();
+    let duplicates=0;
+    const group=read().find(g=>g.id===id);
+    if(!group)return {missing:true};
+    group.players.forEach(p=>codes.add(p.code));
+    const lines=input.trim().split(/\r?\n/);
+    lines.forEach((raw,i)=>{
+      if(!raw.trim())return;
+      const match=decode(raw);
+      if(!match||!match.guest){errors.push({line:i+1,kind:'invalid'});return}
+      if(inviteFor(match)!==id){errors.push({line:i+1,kind:'other'});return}
+      const code=encode(match);
+      if(codes.has(code)){duplicates++;return}
+      codes.add(code);reports.push({code,name:''});
+    });
+    if(errors.length||!input.trim())return {added:0,duplicates,errors};
+    if(reports.length){
+      group.players.push(...reports);group.updated=Date.now();
+      local.splice(local.indexOf(group),1);local.unshift(group);write();
+    }
+    return {added:reports.length,duplicates,errors};
+  }
+  function rename(id,code,name){
+    const member=read().find(g=>g.id===id)?.players.find(p=>p.code===code);
+    if(member){member.name=tidy(name);write()}
+  }
+  function table(group,category=-1){
+    const rows=group.players.map((player,i)=>{
+      const match=decode(player.code),scores=match.guest||match.host;
+      return {...player,i,scores,value:category===-1?total(scores):scores[category]};
+    }).sort((a,b)=>b.value-a.value||a.i-b.i);
+    rows.forEach((row,i)=>row.rank=i&&row.value===rows[i-1].value?rows[i-1].rank:i+1);
+    return rows;
+  }
+  return {read,ensure,inviteFor,addReports,rename,table,key,limit,temporary:()=>temporary};
+})();
+
+</script>
+<script>
+'use strict';
+const FriendBoard=(()=>{
+  const {decode,link,fields}=MatchCode;
+  const {read,ensure,table,addReports,rename}=Standings;
+  const themeOf=m=>m.dragon?L('奶龙','Nailong'):L('图标','Icons');
+  const people=n=>L(n+' 人',n+(n===1?' player':' players'));
+  const byName=row=>row.name||(row.i?L('好友 '+row.i,'Friend '+row.i):L('发起人','Host'));
+  const sortTitle=k=>k===-1?L('总分','Total'):short(fields[k]);
+  const title=()=>L('同题好友榜','Friend scores');
+  const tip=()=>Standings.temporary()?L('浏览器限制了存储，这些记录只会保留到关闭页面。','Storage is unavailable. Scores last until you close this page.'):
+     L('只保存在此浏览器。打开好友发回的战报就能收录。','Saved in this browser. Open a result link here to add it.');
+  const pencil='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg>';
+  const plus='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg>';
+  const dateText=g=>Number.isSafeInteger(g.updated)&&g.updated>0?new Date(g.updated).toLocaleDateString(L('zh-CN','en-GB'),{month:'short',day:'numeric'}):L('上版记录','Earlier');
+  function paintDialog(heading,content){
+    modal(heading,`<div class="friends">${content}</div>`);
+    dialog.scrollTop=0;
+  }
+  function showHistory(){
+    const list=read();
+    paintDialog(L('对决记录','Duel history'),`
+      <p class="f-hint">${L('保留最近 '+Standings.limit+' 组题。点开一组查看排名或继续邀请好友。','Your last '+Standings.limit+' sets. Pick one to see its scores or invite more friends.')}</p>
+      <div class="log-list">${list.map((g,i)=>{
+        const m=decode(g.id),leader=table(g)[0];
+        return `<button class="log-row" data-history="${i}">
+          <span class="f-sticker ${m.dragon?'yellow':'purple'}">${m.dragon?Dragon.sprite('face'):icon('bolt')}</span>
+          <span class="log-set"><strong>${themeOf(m)} · #${m.seed}</strong>
+           <small>${dateText(g)} · ${g.players.length>1?people(g.players.length):L('等待应战','Awaiting results')}</small></span>
+          <span class="log-best"><b>${decimal(leader.value)}</b><small>${g.players.length>1?L('最高分','Best'):L('得分','Score')}</small></span>
+          ${icon('arrow')}</button>`;
+      }).join('')||`<p class="f-empty">${L('先发起一场对决，或输入好友发来的战报码。','Play a duel or open a result code to get started.')}</p>`}</div>
+      <p class="f-hint">${tip()}</p>`);
+    Dragon.mount(dialog);
+    for(const b of dialog.querySelectorAll('[data-history]'))b.onclick=()=>show(decode(list[+b.dataset.history].id));
+  }
+  function playerRow(row,category){
+    const name=esc(byName(row));
+    const points=decimal(row.value);
+    const best=category===-1?Math.max(...row.scores):row.scores[category];
+    return `<div class="friend-line" data-rank="${row.rank}">
+      <span class="position">${row.rank}</span>
+      <div class="name-box">
+       <button class="f-name" data-nick="${row.i}" title="${L('修改备注','Edit label')}" aria-label="${L('修改备注 ','Edit label for ')}${name}"><bdi>${name}</bdi>${pencil}</button>
+       <span class="f-values">${row.scores.map((n,i)=>`<span class="${fields[i]} ${n===best&&category===-1||category===i?'strong':''}">${short(fields[i])} ${decimal(n)}</span>`).join('')}</span>
+      </div>
+      <span class="f-points">${points}</span>
+    </div>`;
+  }
+  function show(match,category=-1,notice=''){
+    const group=ensure(match);
+    const rows=table(group,category),invite=decode(group.id);
+    const scoreButton=$('#openBoard');
+    if(scoreButton?.dataset.set===group.id)scoreButton.innerHTML=triggerLabel(group);
+    paintDialog(title(),`
+      <div class="f-title"><b>${themeOf(invite)} · #${invite.seed} · ${people(rows.length)}</b>
+       <button class="f-link" id="toLog">${L('对决记录','History')} ${icon('arrow')}</button></div>
+      <div class="f-tabs" role="group" aria-label="${L('切换排名依据','Sort by score')}">
+        ${[-1,0,1,2].map(k=>`<button data-sort="${k}" aria-pressed="${category===k}">${sortTitle(k)}</button>`).join('')}
+      </div>
+      ${notice?`<p class="f-status" role="status">${notice}</p>`:''}
+      <div class="friend-list">${rows.map(row=>playerRow(row,category)).join('')}</div>
+      ${rows.length===1?`<div class="f-empty">${L('把同一条邀请发进群，收到战报后在这里添加。','Invite everyone with the same link. Add their results here.')}</div>`:''}
+      <div class="duo f-actions">
+       <button class="btn plain" id="inviteSet">${icon('send')}${L('邀请好友','Invite')}</button>
+       <button class="btn" id="addReports">${plus}${L('添加战报','Add results')}</button>
+      </div>
+      <div class="board-more">
+       <button id="nextFriend" class="f-link">${icon('play')}${L('同机接力','Pass & play')}</button>
+       <button id="exportBoard" class="f-link">${icon('trophy')}${L('生成榜单图片','Scorecard')}</button>
+      </div>
+      <p class="f-hint">${tip()}</p>`);
+    $('#toLog').onclick=showHistory;
+    $('#inviteSet').onclick=()=>Duel.share(invite,()=>show(invite,category));
+    $('#addReports').onclick=()=>importResults(invite,category);
+    $('#exportBoard').onclick=()=>exportBoard(invite,rows,category);
+    $('#nextFriend').onclick=()=>{dialog.close();Duel.open(invite)};
+    for(const btn of dialog.querySelectorAll('[data-sort]'))btn.onclick=()=>{
+      const key=+btn.dataset.sort;
+      show(invite,key);
+      dialog.querySelector('[data-sort="'+key+'"]').focus({preventScroll:true});
+    };
+    for(const btn of dialog.querySelectorAll('[data-nick]'))btn.onclick=()=>editName(invite,category,rows.find(r=>r.i===+btn.dataset.nick));
+  }
+  function editName(invite,category,row){
+    paintDialog(L('备注昵称','Player label'),`<form id="nameForm">
+       <label for="f-label">${L('留空恢复默认昵称。备注只存在本机，生成榜单图片时会显示。','Clear to reset. Labels stay on this device and appear on saved scorecards.')}</label>
+       <input id="f-label" maxlength="12" autocomplete="off" type="text" placeholder="${esc(byName({...row,name:''}))}">
+       <div class="duo f-actions">
+        <button class="btn plain" type="button" id="backBoard">${L('返回榜单','Back')}</button>
+        <button class="btn" type="submit">${L('保存','Save')}</button>
+       </div></form>`);
+    const input=$('#f-label');
+    input.value=row.name;input.focus();input.select();
+    $('#backBoard').onclick=()=>show(invite,category);
+    $('#nameForm').onsubmit=e=>{
+      e.preventDefault();
+      rename(Standings.inviteFor(invite),row.code,input.value);
+      show(invite,category);
+    };
+  }
+  function importResults(invite,category){
+    paintDialog(L('添加战报','Add results'),`<form id="reportForm">
+      <label for="reportInput">${L('粘贴同一组题的战报链接或 18 位战报码，每行一条。相同战报只记一次。','Paste one result link or 18-character code per line. Only results for this set count. Duplicates are skipped.')}</label>
+      <textarea id="reportInput" rows="4" maxlength="20000" spellcheck="false" autocomplete="off" placeholder="${L('粘贴战报链接或代码','Paste a link or code')}"></textarea>
+      <p id="f-error" role="alert"></p>
+      <div class="duo f-actions"><button class="btn plain" type="button" id="backBoard">${L('返回榜单','Back')}</button>
+      <button class="btn" type="submit">${L('确认添加','Add')}</button></div></form>`);
+    const input=$('#reportInput'),error=$('#f-error');
+    $('#backBoard').onclick=()=>show(invite,category);
+    input.focus();
+    input.oninput=()=>{error.textContent='';input.removeAttribute('aria-invalid')};
+    $('#reportForm').onsubmit=e=>{
+      e.preventDefault();
+      const result=addReports(Standings.inviteFor(invite),input.value);
+      if(result.missing){show(invite,category,L('请重新添加战报。','Please add the results again.'));return}
+      if(!input.value.trim())error.textContent=L('先粘贴一份战报。','Paste a result first.');
+      else if(result.errors.length){
+        const {line,kind}=result.errors[0];
+        const reason=kind==='other'?L('属于另一组题。','belongs to a different set.'):L('需要完整的战报链接或 18 位战报码。','needs a result link or an 18-character code.');
+        error.textContent=L('第 '+line+' 行','Line '+line+' ')+reason+L('请修改后再添加。',' Please fix it before adding.');
+      }else{
+        const {added,duplicates}=result;
+        const text=added?L('已添加 '+added+' 份战报','Added '+added+' result'+(added===1?'':'s')):L('榜单已有这些战报','Already on this board');
+        show(invite,category,text+(added&&duplicates?L('，跳过 '+duplicates+' 份重复战报',' · Skipped '+duplicates):''));
+        return;
+      }
+      input.setAttribute('aria-invalid','true');input.focus();
+    };
+  }
+
+  // Four quiet modules around the symbol. Paint whole pixels at any card size.
+  function drawQR(ctx,url,x,y,space){
+    const qr=qrcode(0,'M');
+    qr.addData(url);qr.make();
+    const n=qr.getModuleCount(),cell=Math.floor(space/(n+8)),side=(n+8)*cell;
+    const left=Math.floor(x-side/2),top=Math.floor(y-side/2);
+    ctx.fillStyle='#fff';ctx.fillRect(left,top,side,side);
+    ctx.fillStyle='#211d28';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))
+      ctx.fillRect(left+(j+4)*cell,top+(i+4)*cell,cell,cell);
+  }
+  function makeCard(invite,rows,category){
+    const canvas=document.createElement('canvas');
+    const W=900,H=660+rows.length*106;
+    canvas.width=W;canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    const ink='#211d28',white='#fffef9',faded='#554e60',violet='#baa4ff',yellow='#ffdc47',mint='#74e4c3';
+    const accent=[mint,yellow,violet,mint][category+1];
+    const rect=(x,y,w,h,fill,r=0,line=0)=>{
+      ctx.beginPath();
+      if(r&&ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);
+      ctx.fillStyle=fill;ctx.fill();
+      if(line){ctx.strokeStyle=ink;ctx.lineWidth=line;ctx.stroke()}
+    };
+    const label=(s,x,y,size,max,weight=800,align='left',color=ink)=>{
+      ctx.font=weight+' '+size+'px system-ui, "PingFang SC", sans-serif';
+      ctx.fillStyle=color;ctx.textBaseline='middle';ctx.textAlign=align;
+      ctx.fillText(s,x,y,max);
+    };
+    rect(0,0,W,H,accent);
+    for(let i=12;i<W;i+=26)for(let j=12;j<H;j+=26)rect(i,j,4,4,'#211d282d',2);
+    rect(41,43,830,H-68,ink,42);
+    rect(30,30,830,H-68,white,42,7);
+    const cap=category===-1?30:10;
+    label(L('凭感觉！','By Feel!')+'   /   '+themeOf(invite)+'   #'+invite.seed,82,100,33,505,850);
+    rect(643,69,171,62,accent,30,4);
+    label(people(rows.length),728,100,28,154,800,'center');
+    label(title(),78,192,72,730,950);
+    label(L('排名','Rank'),80,277,26,100,750,'left',faded);
+    label(L('玩家','Player'),201,277,26,300,750,'left',faded);
+    label(sortTitle(category)+'  /  '+cap,804,277,28,303,750,'right',faded);
+    rows.forEach((r,i)=>{
+      const y=310+i*106,medal=[yellow,violet,mint][r.rank-1];
+      rect(70,y,749,95,r.rank===1?'#fff1b5':'#f3f1e9',19);
+      rect(89,y+16,62,62,medal||white,18,4);
+      label(String(r.rank),120,y+47,33,52,950,'center');
+      label(byName(r),195,y+36,35,412);
+      rect(196,y+66,403,9,'#d6d1ca',4);
+      if(r.value)rect(196,y+66,Math.max(6,403*r.value/(cap*100)),9,ink,4);
+      label(decimal(r.value),800,y+48,45,178,925,'right');
+    });
+    const code=Standings.inviteFor(invite);
+    const yy=H-328;
+    ctx.setLineDash([11,10]);ctx.lineWidth=3;ctx.strokeStyle='#aaa4ac';
+    ctx.beginPath();ctx.moveTo(74,yy);ctx.lineTo(817,yy);ctx.stroke();
+    label(L('下一位，轮到你！','Your turn!'),82,yy+72,42,428,925);
+    label(L('扫码挑战同一组题','Scan to play the same set'),82,yy+132,31,430,675,'left',faded);
+    rect(82,yy+179,408,60,ink,16);
+    label(MatchCode.pretty(code),286,yy+209,31,380,800,'center',white);
+    drawQR(ctx,link(code,L('zh','en')),673,yy+150,271);
+    return canvas.toDataURL('image/png');
+  }
+  function exportBoard(invite,rows,category){
+    const top=rows.slice(0,10);
+    paintDialog(L('分享好友榜','Share leaderboard'),`<div class="card-publish">
+      <p class="f-hint">${rows.length>10?L('图片展示前 10 条成绩。','The card shows the top 10. '):''}${L('图片含本机备注。二维码可加入同一组题。','Your labels appear on this image. Scan to join the same set.')}</p>
+      <img id="rankImage" alt="${title()}">
+      <div class="duo f-actions">
+       <button class="btn plain" id="backBoard">${L('返回榜单','Back')}</button>
+       <a class="btn" id="saveRank" download="ByFeel-${invite.seed}-${category<0?'total':fields[category]}.png">${L('保存图片','Save image')}</a>
+      </div></div>`);
+    $('#backBoard').onclick=()=>show(invite,category);
+    try{
+      $('#saveRank').href=$('#rankImage').src=makeCard(invite,top,category);
+    }catch{
+      show(invite,category,L('请截图保存当前榜单。','Take a screenshot to save this board.'));
+    }
+  }
+  const triggerLabel=g=>icon('trophy')+' '+L('好友榜','Scores')+' · '+g.players.length;
+  function button(match){
+    const id=Standings.inviteFor(match);
+    const group=ensure(match);
+    return `<button class="btn plain" id="openBoard" data-set="${id}">${triggerLabel(group)}</button>`;
+  }
+  // Another tab may open a returned score while the host's original tab
+  // is still showing the invitation. Update the count without moving focus.
+  window.addEventListener('storage',e=>{
+    if(e.key!==Standings.key)return;
+    const ctl=document.getElementById('openBoard');
+    if(!ctl)return;
+    const group=read().find(g=>g.id===ctl.dataset.set);
+    if(group)ctl.innerHTML=triggerLabel(group);
+  });
+  return {show,showHistory,drawQR,button};
+})();
+
+</script>
+<script>
+'use strict';
 const Duel=(()=>{
   const {encode,decode,pretty,total,fields}=MatchCode;
   const lastKey='feelit-duel-last-v1';
-  let selected=null,warning=false,last=null,showLast=false;
+  let selected=null,warning=false,last=null,showLast=false,previousSeed=null;
   const textScore=scores=>decimal(total(scores));
   function readLink(){
     const url=new URL(location.href);
@@ -3777,6 +4217,7 @@ const Duel=(()=>{
   }
   function init(){
     try{last=decode(localStorage.getItem(lastKey))}catch{}
+    if(last&&!Standings.read().length)Standings.ensure(last,true);
     readLink();
     window.addEventListener('hashchange',()=>{
       if(!['lobby','summary'].includes(phase)||new URL(location.href).searchParams.get('duel')!=='1')return;
@@ -3808,11 +4249,15 @@ const Duel=(()=>{
     mode='duel';lobby();
   }
   function newRun(){
-    return {dragon,seed:selected?.seed||MatchCode.newSeed(),host:selected?.host||null};
+    let seed=selected?.seed||MatchCode.newSeed();
+    if(!selected&&seed===previousSeed)seed=(seed[0]==='0'?'1':'0')+seed.slice(1);
+    previousSeed=seed;
+    return {dragon,seed,host:selected?.host||null};
   }
   function finish(run){
     const points=run.rows.map(r=>r.points),{seed,dragon,host}=run.match;
     last=run.matchResult={seed,dragon,host:host||points,guest:host?points:null};
+    Standings.ensure(last);
     try{localStorage.setItem(lastKey,encode(last))}catch{}
   }
   const difference=delta=>delta===0?L('平手','Tied'):delta>0?
@@ -3880,12 +4325,13 @@ const Duel=(()=>{
         <div class="duelRoute">${route}</div>
         <button class="btn primary" id="goDuel">${icon('bolt')}${invite?L('接受挑战','Accept challenge'):L('发起对决','Start a duel')}</button>
         <div class="duelTools">
-          ${invite?`<button id="different">${L('发起新对决','Start a new duel')}</button>`:`<button id="enterCode">${L('输入挑战码','Enter a code')}</button>${last?`<button id="lastDuel">${L('上次对决','Last duel')}</button>`:''}`}
+          ${invite?`<button id="different">${L('发起新对决','Start a new duel')}</button>`:`<button id="enterCode">${L('输入挑战码','Enter a code')}</button>${last?`<button id="lastDuel">${L('上次对决','Last duel')}</button>`:''}<button id="duelLog">${L('对决记录','History')}</button>`}
         </div>
       </div></section>`;
     $('#goDuel').onclick=()=>start();
     if($('#different'))$('#different').onclick=()=>open(null);
     if($('#enterCode'))$('#enterCode').onclick=enterCode;
+    if($('#duelLog'))$('#duelLog').onclick=FriendBoard.showHistory;
     if($('#lastDuel'))$('#lastDuel').onclick=()=>{
       dragon=last.dragon;selected=null;showLast=true;lobby();
     };
@@ -3918,13 +4364,22 @@ const Duel=(()=>{
          <strong class="${guest&&y>x?'bright':''}">${guest?decimal(y):'—'}</strong></div>`;
       }).join('')}</div>
       ${guest&&personal?`<p class="sendTip">${L('把战报发给好友，对方才能看到你的成绩。','Send the result so your friend can see your score.')}</p>`:''}
-      <button type="button" class="btn primary" id="sendDuel">${icon('send')} ${guest?L('分享战报','Share result'):L('邀请好友','Invite a friend')}</button>
+      <div class="duo board-actions">
+        <button type="button" class="btn" id="sendDuel">${icon('send')} ${guest?L('分享战报','Share result'):L('邀请好友','Invite')}</button>
+        ${FriendBoard.button(match)}
+      </div>
       ${!guest?`<button class="btn plain" id="passPhone">${L('同一台设备，换人挑战','Pass this device')} ${icon('arrow')}</button>`:''}
-      <button type="button" id="different">${icon('repeat')} ${L("换一组新题","New duel")}</button>
+      ${guest?`<button type="button" id="rematch" class="btn plain">${icon('repeat')} ${L('再战一局 · 新题','Rematch · New set')}</button>`:''}
+      <button type="button" id="different">${L("返回对决首页","Back to duels")}</button>
     </section>`;
   }
   function wireScorecard(match){
     $('#sendDuel').onclick=()=>share(match);
+    $('#openBoard').onclick=()=>FriendBoard.show(match);
+    if($('#rematch'))$('#rematch').onclick=()=>{
+      previousSeed=match.seed;
+      dragon=match.dragon;open(null);start();
+    };
     if($('#passPhone'))$('#passPhone').onclick=()=>open(match);
     $('#different').onclick=()=>open(null);
   }
@@ -3964,18 +4419,12 @@ const Duel=(()=>{
     }else{
       block(210,246,480,100,24,mint,6);label(textScore(host)+' / 30',295,65,900);
     }
-    const qr=qrcode(0,'M');
-    qr.addData(link);qr.make();
-    const size=qr.getModuleCount(),cell=Math.floor(437/(size+8)),full=(size+8)*cell;
-    const x=Math.floor((900-full)/2),y=Math.floor(576-full/2);
-    block(x,y,full,full,0,'#fff');
-    ctx.fillStyle=ink;
-    for(let r=0;r<size;r++)for(let k=0;k<size;k++)if(qr.isDark(r,k))ctx.fillRect(x+(4+k)*cell,y+(4+r)*cell,cell,cell);
+    FriendBoard.drawQR(ctx,link,450,576,437);
     label(guest?L('扫码查看两人的成绩','Scan for the breakdown'):L('扫码挑战同一组三题','Scan to play the same three rounds'),818,39);
     label(pretty(code),887,40,760);
     return c.toDataURL('image/png');
   }
-  function share(match){
+  function share(match,back=null){
     const code=encode(match),link=MatchCode.link(code,L('zh','en')),report=!!match.guest;
     const title=report?L('分享战报','Share result'):L('邀请好友','Invite a friend');
     modal(title,`<div class="duelShare">
@@ -3988,8 +4437,10 @@ const Duel=(()=>{
         <button class="btn" id="copyInvite">${icon('copy')} ${L('复制链接','Copy link')}</button>
        </div>
        <div id="copyStatus" role="status"></div>
+       ${back?`<button class="f-link" id="backBoard">${L('返回好友榜','Back to scores')}</button>`:''}
     </div>`);
     const image=$('#duelPoster'),save=$('#savePoster'),field=$('#duelLink'),status=$('#copyStatus');
+    if(back)$('#backBoard').onclick=back;
     field.value=link;field.onclick=()=>field.select();
     try{
       save.href=image.src=poster(match,link,code);
@@ -4014,7 +4465,7 @@ const Duel=(()=>{
     $('#copyInvite').onclick=()=>copy(link,L('链接已复制','Link copied!'));
     $('#copyCode').onclick=()=>copy(code,L('已复制代码','Code copied!'));
   }
-  return {init,onMode,render,newRun,finish,delta,results};
+  return {init,onMode,render,newRun,finish,delta,results,share,open};
 })();
 
 </script>
@@ -4375,7 +4826,7 @@ function select(next,silent=false){
 $('#help').onclick=()=>{
   modal(L(themeName()+'玩法','How to play · '+themeName()),`<p>${L("每轮满分 10 分，还原得越准，得分越高。","The closer you get, the more you score. Each round is worth 10 points.")}</p>${ids.map(id=>`<div class="rules ${id}"><div class="tinyart">${illustration(id)}</div><div><h3>${rules(id).title}</h3><p>${rules(id).hint}</p></div></div>`).join('')}
   <p class="fine">${L("练习每轮能回看一次。每日 5 题只记首次完成的成绩。冲榜有 3 颗心，每 3 轮提高及格线。","Practice gives you one replay per round. Daily counts your first finish. Ranked gives you three hearts and gets harder every three rounds.")}</p>
-  <p class="fine">${L("好友对决各玩相同的 3 题，按总分决胜。先玩完，再分享链接或把手机交给朋友。对决不计入周榜。","In a duel you play the same three rounds. The higher total wins. Finish first, then send the link or pass your phone. Duels do not affect ranked scores.")}</p>`);
+  <p class="fine">${L("好友对决各玩相同的 3 题，按总分决胜。把同一条邀请发给多位好友，再打开他们的战报，即可在好友榜上比较成绩。也可以在好友榜点「同机接力」轮流玩。","Play the same three rounds. Share one invite with everyone, then open their result links in this browser to compare scores. Choose Pass & play on the board to take turns on one device.")}</p>`);
   Dragon.mount(dialog);
 };
 $('#stats').onclick=()=>{
