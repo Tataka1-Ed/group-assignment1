@@ -608,7 +608,27 @@ html[lang=en] .brand{letter-spacing:-.055em}
 .badcode,#codeError{color:#a04122;font-size:14px;padding-bottom:12px}
 #codeError:empty{display:none}
 #matchInput,#duelLink{width:100%;font-size:16px;height:48px;background:white;margin:15px 0 10px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;user-select:text}
-#codeForm .primary{margin-top:10px}
+#dialog:has(#codeForm){width:min(455px,calc(100vw - 32px))}
+#dialog:has(#codeForm) .modal-head{margin-bottom:14px}
+#codeForm label{font-size:15px;font-weight:600;line-height:1.5}
+#codeForm #matchInput{margin:13px 0 16px}
+#matchInput[aria-invalid=true]{border-color:#a04122}
+#codeForm .primary{margin-top:18px}
+#codeKinds:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#codeKinds span{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:680}
+#codeKinds b{display:grid;place-items:center;background:#ff9daf;border:2px solid var(--ink);border-radius:50%;font-size:13px;font-weight:800;width:28px;height:28px}
+#codeKinds span:nth-child(2) b{background:var(--mint)}
+#codeKinds span:last-child b{background:var(--yellow)}
+#codePreview:empty{display:none}
+#codePreview{padding:6px 10px;border-radius:10px;background:#bcf5e0;font-size:15px;font-weight:740;text-align:center}
+#codePreview[data-kind=beat]{background:#ffcfda}
+#codePreview[data-kind=report]{background:#ffe996}
+#codeError{padding:13px 0 0}
+@media(max-width:370px){
+ #codeKinds span{font-size:12px;gap:3px}
+ #codeKinds b{width:23px;height:23px;font-size:11px}
+ #codeForm label,#codePreview{font-size:14px}
+}
 .beat{display:flex;align-items:baseline;gap:7px;margin:-9px 0 9px;font-weight:800}
 .beat b{font:950 35px/1.18 system-ui;letter-spacing:-.045em;background:linear-gradient(transparent 66%,var(--mint) 66% 94%,transparent 94%)}
 .pace{margin:15px auto -3px;background:#f2eee7;border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-variant-numeric:tabular-nums}
@@ -1034,6 +1054,262 @@ html[lang=en] .slider{grid-template-columns:84px 38px minmax(0,1fr) 38px}
  .sliders+.primary,.sound-slider+.note+.duo{margin-top:15px}
  .sound .game-body:has(.tune-pitch) .clip-slot{height:clamp(112px,23svh,160px);margin:12px auto}
  #replay{margin-top:8px}
+}
+
+/* Tap Duel · red and blue arcade buttons */
+.tap-page,#tapShortcut{--red:#ff806d;--blue:#6fc7ff;--ink:#211d28}
+.tap-page:not(.tap-field) #returnHub{display:flex}
+.tap-page:has(.tap-intro) .brand,.tap-page:has(.tap-end) .brand{cursor:pointer}
+.tap-intro,.tap-end{
+  margin:clamp(20px,6svh,75px) auto 0;background:var(--paper);
+  display:grid;grid-template-columns:49% 51%;width:min(100%,934px);
+  border:3px solid var(--ink);border-radius:28px;box-shadow:6px 7px var(--ink);
+  overflow:hidden;text-align:left
+}
+.tap-intro h1,.tap-end h1{font-family:system-ui,'PingFang SC',sans-serif;font-size:clamp(32px,3.35vw,43px);-webkit-text-stroke:.03em;letter-spacing:-.03em}
+.tap-poster,.tap-winner{display:grid;min-width:0;background:linear-gradient(110deg,#ff9988 0 49.5%,var(--ink) 49.7% 50.3%,#8ed6ff 50.5%);border-right:var(--edge);position:relative;isolation:isolate;overflow:hidden}
+.tap-poster:before,.tap-winner:before,.tap-pad:before{
+  content:"";position:absolute;inset:0;background:repeating-conic-gradient(from -4deg,#fff4 0 7deg,transparent 7deg 19deg);z-index:-1}
+.tap-poster:after,.tap-winner:after,.tap-pad:after{
+  content:"";position:absolute;inset:0;background:radial-gradient(#1e1b2438 1.25px,transparent 1.4px) center/8px 8px;
+  mask-image:radial-gradient(ellipse,transparent 28%,#000);z-index:-1}
+.tap-cast{width:100%;align-self:center;overflow:visible}
+.tap-figures,.tap-labels,.tap-fine,.tap-topline,.tap-rule,.tap-arena,.tap-center,.tap-lamp,.pad-title,.tap-dots,.tap-balance,.tap-final,.tap-summary,.tap-log li,.tap-log span,#tapReport,#tapShortcut,.tap-pair,.tap-jump{display:flex;align-items:center;justify-content:center}
+.tap-figures{width:100%;position:relative;justify-content:space-between;padding-inline:1%}
+.tap-fighter{width:44%;transform:rotate(-7deg) translateY(-3%)}
+.tap-fighter:last-child{transform:rotate(7deg) translateY(3%)}
+.tap-fighter svg,.tap-emblem svg,.pad-art svg{width:100%;height:auto}
+.tap-emblem{width:19%;position:absolute;left:40.5%;top:45%;transform:translateY(-50%) rotate(7deg);filter:drop-shadow(2px 4px var(--ink))}
+.tap-labels{justify-content:space-around;margin-top:25px}
+.tap-labels>span,.pad-title{
+ display:flex;align-items:center;gap:10px;background:var(--paper);padding:5px 8px 5px 13px;
+ border-radius:30px;box-shadow:2px 3px var(--ink);border:2px solid var(--ink);
+ font-size:17px;line-height:1.2;font-weight:800;
+}
+.tap-labels>span:not(:has(kbd)){min-height:41px;padding-right:13px}
+.tap-page kbd{background:var(--ink);color:white;font:800 15px/25px system-ui,sans-serif;width:26px;text-align:center;border-radius:7px}
+.tap-settings,.tap-details{padding:clamp(22px,3.1vw,40px);min-width:0}
+.tap-topline,.tap-summary{justify-content:space-between;gap:10px}
+.tap-topline>span{
+ white-space:nowrap;display:inline-flex;font-size:15px;font-weight:800;padding:4px 12px;transform:rotate(4deg);background:var(--yellow);
+ border:2px solid var(--ink);box-shadow:2px 2px var(--ink);border-radius:25px
+}
+.tap-team{display:flex;margin:23px auto 13px;padding:4px;border:2.5px solid var(--ink);border-radius:30px;gap:4px}
+.tap-team button{flex:1;border-radius:24px;font-size:16px;font-weight:760;height:40px}
+.tap-team button[aria-pressed=true]{background:var(--ink);color:white}
+.tap-team button[aria-pressed=false]:hover{background:#f4efe5}
+.tap-description{font-size:16px;line-height:1.5;color:#4f4753;font-weight:560;margin-bottom:18px;text-wrap:pretty}
+.tap-rule{gap:13px;justify-content:flex-start;font-size:18px;font-weight:800;line-height:1.35;padding-block:13px;border-top:1.6px dashed #c8c0b8}
+.tap-rule svg{width:39px;height:43px;flex:none}
+.tap-rule small{display:block;color:#534c56;font-size:14px;font-weight:550;margin-top:3px}
+label.tap-rule{cursor:pointer}
+#tapFeints{-webkit-appearance:none;appearance:none;cursor:pointer;margin:0 0 0 auto;flex:none;height:30px;width:50px;border:2.5px solid var(--ink);border-radius:30px;background:#e2dfdc;display:grid;align-items:center;padding-inline:3px}
+#tapFeints:checked{background:var(--mint)}
+#tapFeints:before{content:"";width:17px;height:17px;box-sizing:border-box;background:var(--paper);border:2px solid var(--ink);border-radius:50%;transition:transform .18s}
+#tapFeints:checked:before{transform:translateX(100%) translateX(5px);background:var(--ink)}
+#tapStart{margin-top:10px}
+.tap-fine{margin:14px 0 -9px;font-size:14px;gap:6px;color:#5b525b;font-weight:630}
+.tap-fine span{margin-inline:4px}
+.tap-fine button,#tapReport{font-weight:730;text-decoration:underline;text-underline-offset:4px;min-height:34px}
+.tap-help p{margin-top:13px;font-size:15px;line-height:1.58}
+.tap-stats h3{font-size:19px;margin:20px auto 6px}
+.tap-balance{margin:12px 0 20px;gap:10px}
+.tap-balance span{flex:1;background:#ffc0b2;border:2px solid var(--ink);padding:8px;text-align:center;border-radius:12px;font-weight:800}
+.tap-balance span+span{background:#a9dfff}
+#tapShortcut{
+ border:2.5px solid var(--ink);border-radius:20px;box-shadow:3px 4px var(--ink);
+ background:var(--paper);margin:26px auto 0;max-width:100%;padding:8px 13px;gap:16px;text-align:left;line-height:1.3;
+}
+.tap-pair{width:91px;flex:none}
+.tap-pair svg{width:51%;flex:none}
+#tapShortcut b{font-size:18px}
+#tapShortcut small{display:block;margin-top:2px;font-weight:550;font-size:14px}
+.tap-jump{background:var(--yellow);border:2px solid;border-radius:50%;width:35px;height:35px;flex:none}
+#tapShortcut:hover{background:#fff3bd}
+.tap-page .tap-end{margin-top:clamp(16px,4svh,47px)}
+.tap-winner{background-color:#fff4d4;grid-template-rows:auto auto;align-content:center;gap:22px;padding:32px 8px;text-align:center}
+.tap-winner .tap-cast{max-width:370px;margin:auto}
+.tap-winner .tap-labels{display:none}
+.tap-winner .tap-emblem svg{fill:var(--yellow)}
+.tap-winner .tap-emblem{filter:drop-shadow(1px 2px var(--ink));top:40%;width:15%;left:42.5%}
+.tap-winner h1{color:var(--paper);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;text-shadow:2px 5px 0 var(--ink)}
+.tap-winner p{display:none}
+.tap-final{font-size:17px;font-weight:800;gap:12px;margin:20px auto 0;width:max-content;background:var(--paper);border:2.5px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:50px;padding:6px 19px}
+.tap-final span{display:flex;align-items:center;gap:16px}
+.tap-final b,.tap-final em{font:950 31px/1.2 system-ui,sans-serif}
+.tap-final em{font-size:24px}
+.tap-summary{font-size:18px;font-weight:700}
+.tap-summary b{font:900 25px/1.25 system-ui,sans-serif;background:linear-gradient(transparent 64%,var(--yellow) 64% 93%,transparent 93%)}
+.tap-details .duo{margin-top:20px}
+.tap-series{text-align:center;margin:10px auto 17px;color:#5b535b;font-size:14px;font-weight:650;text-wrap:balance}
+.tap-log{list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums}
+.tap-log li{font-size:16px;font-weight:680;min-height:43px;border-bottom:1.5px solid #dfdcd4}
+.tap-log li:first-child{font-weight:780;color:#5b525d;font-size:14px;border-block:2px solid var(--ink);min-height:39px}
+.tap-log span{flex:1}
+.tap-log b{flex:0 0 30%;font-size:14px;text-align:center;color:#766e78}
+.tap-log .scored{padding:4px 0;border-radius:8px;background:#ffb5a7;font-weight:850}
+.tap-log .scored:last-child{background:#aae1ff}
+#tapReport{gap:7px;margin:12px auto -8px;font-size:15px}
+@media(max-width:900px){
+ .tap-intro,.tap-end{grid-template-columns:44% 56%}
+ .tap-settings,.tap-details{padding:22px}
+ .tap-rule{font-size:16px}
+}
+@media(max-width:700px){
+ .tap-intro,.tap-end,.tap-page .tap-end{margin-top:14px;width:min(100%,452px);grid-template-columns:100%;border-radius:22px;box-shadow:4px 5px var(--ink)}
+ .tap-settings,.tap-details{padding:19px}
+ .tap-poster,.tap-winner{border-right:0;border-bottom:var(--edge)}
+ .tap-poster{padding-block:11px 13px}
+ .tap-cast{width:min(94%,40svh,330px);margin:auto}
+ .tap-labels{margin-top:6px}
+ .tap-labels>span{font-size:13px;padding:4px 5px 4px 10px;gap:7px;box-shadow:1px 2px var(--ink)}
+ .tap-labels>span:not(:has(kbd)){min-height:31px;padding-right:10px}
+ .tap-page kbd{line-height:19px;width:20px;font-size:12px;border-radius:5px}
+ .tap-intro h1,.tap-end h1{font-size:29px}
+ .tap-topline>span{font-size:13px;padding:3px 10px}
+ .tap-team{margin:15px auto 10px;padding:3px}
+ .tap-team button{font-size:15px;height:36px}
+ .tap-description{font-size:14px;margin-bottom:12px}
+ .tap-rule{padding-block:10px;gap:11px}
+ .tap-rule svg{width:33px;height:36px}
+ .tap-rule small{font-size:13px}
+ .tap-fine{margin-top:8px;font-size:13px}
+ #tapShortcut{padding:9px 10px;gap:10px;width:100%;justify-content:space-between;margin-top:20px}
+ #tapShortcut small{font-size:12px}
+ .tap-pair{width:68px}
+ .tap-winner{padding:14px 0 18px;gap:3px}
+ .tap-winner .tap-cast{width:min(72%,30svh,240px)}
+ .tap-final{margin-top:13px;padding:4px 14px;gap:9px;font-size:15px}
+ .tap-final b{font-size:24px}
+ .tap-summary{font-size:16px}
+ .tap-summary b{font-size:22px}
+ .tap-series{font-size:13px;margin:10px 0 13px}
+ .tap-details .duo{margin-top:15px}
+ .tap-details .btn{font-size:14px}
+ .tap-log li{font-size:14px;min-height:38px}
+ .tap-log b{font-size:13px}
+}
+@media(max-width:372px),(max-width:700px) and (max-height:720px){
+ .tap-intro,.tap-page .tap-end{margin-top:6px}
+ .tap-poster{padding:7px 0}
+ .tap-cast{width:min(80%,33svh)}
+ .tap-settings,.tap-details{padding:13px}
+ .tap-intro h1,.tap-end h1{font-size:25px}
+ .tap-team{margin:11px 0 9px}
+ .tap-team button{font-size:13px;height:32px}
+ .tap-rule{padding-block:8px;font-size:14px;gap:7px}
+ .tap-rule small,.tap-fine{font-size:12px}
+ .tap-description{font-size:13px;margin-bottom:8px}
+ .tap-labels{display:none}
+ #tapShortcut{gap:6px}
+ .tap-pair{width:52px}
+ #tapShortcut small{font-size:11.5px}
+ #tapShortcut b{font-size:16px}
+ .tap-jump{width:30px;height:30px}
+ .tap-winner .tap-cast{width:175px}
+ .tap-summary{font-size:14px}
+ .tap-summary b{font-size:20px}
+ .tap-details .btn{font-size:13px}
+}
+
+/* One shared signal in the middle. Pads face each player in portrait. */
+body.tap-field{overscroll-behavior:none;overflow:hidden}
+body.tap-field header{display:none}
+body.tap-field main{padding:0;margin:0}
+.tap-arena{
+  position:fixed;inset:0;overflow:hidden;height:100%;height:100dvh;width:100%;background:var(--ink);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;
+  --lamp:clamp(93px,min(14vw,24vh),172px);--divider:clamp(60px,8vw,94px)
+}
+.tap-arena button{touch-action:none;-webkit-touch-callout:none}
+.tap-pad{height:100%;flex:1;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-width:0;min-height:0;cursor:pointer;background:var(--tint);opacity:1}
+.tap-pad.red{--tint:#ffad9f;--team:var(--red)}
+.tap-pad.blue{--tint:#9fddff;--team:var(--blue)}
+.tap-pad>*{pointer-events:none}
+.tap-pad:before{opacity:.58}
+.tap-pad:disabled{cursor:default}
+.tap-pad:focus-visible{outline:5px dashed var(--ink);outline-offset:-12px}
+.pad-wrap{display:grid;justify-items:center;align-content:center;gap:clamp(16px,4vh,42px);width:100%;height:100%}
+.pad-title{gap:10px;z-index:1;padding:7px 15px;font-size:clamp(16px,2vw,25px);box-shadow:3px 4px var(--ink)}
+.tap-dots{gap:6px;margin-left:6px}
+.tap-dots i{width:clamp(16px,1.7vw,22px);height:auto;aspect-ratio:1;border-radius:50%;background:#eeeae5;border:2.5px solid var(--ink)}
+.tap-dots .won{background:var(--yellow);box-shadow:1px 1px var(--ink)}
+.pad-art{display:block;width:clamp(115px,min(31vw,39vh),365px)}
+.pad-copy{display:grid;gap:12px;justify-items:center}
+.pad-copy strong{
+  display:block;line-height:1.1;letter-spacing:-.035em;font-weight:950;
+  font-size:clamp(26px,min(4vw,6vh),62px);padding:.34em .68em .38em;
+  background:var(--paper);border:3px solid var(--ink);border-radius:80px;box-shadow:3px 6px var(--ink);
+}
+.pad-copy small{display:block;font-weight:720;font-size:clamp(15px,min(2vw,3.2vh),21px);line-height:1.5;padding-top:5px}
+.tap-center{width:var(--divider);height:100%;flex:none;position:relative;flex-direction:column;justify-content:space-between;padding-block:max(15px,3svh);z-index:1}
+.tap-center button{
+ display:grid;place-items:center;background:#393640;color:var(--paper);border-radius:50%;
+ width:clamp(37px,min(6vw,8vh),48px);height:auto;aspect-ratio:1;font-size:18px
+}
+.tap-center button:hover{background:#635f6d}
+#tapIndicator{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.tap-lamp{
+ width:var(--lamp);height:var(--lamp);border-radius:50%;border:5px solid var(--ink);background:var(--paper);
+ gap:7%;font-size:calc(var(--lamp)*.185);font-weight:880;letter-spacing:-.035em
+}
+.tap-lamp i{width:13%;height:auto;aspect-ratio:1;border-radius:100%;background:#524c59}
+.tap-lamp svg{width:79%;height:79%}
+[data-state=ready] .tap-pad.armed strong{background:var(--mint)}
+[data-state=ready] .tap-pad:not(.armed):active strong{transform:translateY(3px)}
+:is([data-state=wait],[data-state=star]) .pad-copy strong{background:var(--ink);color:var(--paper);box-shadow:none}
+[data-state=go] .tap-pad{background:var(--team)}
+[data-state=go] .tap-pad:before,[data-state=result] .tap-pad:before{opacity:1}
+[data-state=go] .tap-lamp{background:#ffffec}
+[data-state=go] .tap-lamp svg{width:112%;height:112%;flex:none;filter:drop-shadow(2px 3px var(--ink))}
+[data-state=go] .pad-copy strong{background:var(--yellow);min-width:4em;transform:rotate(-4deg) scale(1.08)}
+[data-state=go] .tap-pad.hit .pad-copy strong{transform:translateY(4px);box-shadow:1px 2px var(--ink)}
+[data-state=result] .tap-lamp{font-size:calc(var(--lamp)*.33)}
+[data-state=result][data-won=red] .tap-lamp{background:var(--red)}
+[data-state=result][data-won=blue] .tap-lamp{background:var(--blue)}
+[data-state=result][data-won=red] .red strong,[data-state=result][data-won=blue] .blue strong{background:var(--yellow)}
+@media(prefers-reduced-motion:no-preference){
+ [data-state=go] .tap-lamp svg{animation:tap-pop .2s ease-out}
+ [data-state=result] .pad-art{animation:tap-cheer .24s ease-out}
+ @keyframes tap-pop{from{transform:scale(1.3) rotate(-6deg)}}
+ @keyframes tap-cheer{50%{transform:translateY(-8px) rotate(3deg)}}
+}
+@media(orientation:portrait){
+  .tap-arena{flex-direction:column-reverse;--lamp:clamp(85px,min(26vw,14svh),154px);--divider:clamp(54px,8svh,83px)}
+  .tap-pad{width:100%;height:auto}
+  .tap-center{height:var(--divider);width:100%;flex-direction:row;padding:0 max(15px,4.5vw)}
+  .tap-center button{width:clamp(36px,5.5svh,48px)}
+  .tap-arena:not(.solo) .blue .pad-wrap{transform:rotate(180deg)}
+  .pad-wrap{gap:clamp(8px,1.55svh,24px)}
+  .pad-title{font-size:clamp(14px,2.2svh,21px);gap:7px;padding:5px 12px;box-shadow:2px 2px var(--ink)}
+  .pad-copy{gap:clamp(6px,1.2svh,15px)}
+  .pad-copy strong{font-size:clamp(22px,min(7.5vw,3.65svh),42px);box-shadow:2px 4px var(--ink)}
+  .pad-copy small{font-size:clamp(14px,2.05svh,20px);padding-top:1px}
+  .pad-art{width:min(45vw,19svh)}
+  .tap-arena.solo .blue .pad-wrap{padding-bottom:14px}
+  .tap-arena.solo .red .pad-wrap{padding-top:14px}
+}
+@media(orientation:landscape) and (max-height:460px){
+  .pad-wrap{gap:3vh}
+  .pad-title{font-size:15px;padding:4px 11px}
+  .pad-title kbd{font-size:12px;line-height:18px;width:19px}
+  .pad-art{width:36vh}
+  .pad-copy{gap:6px}
+  .pad-copy strong{font-size:clamp(17px,min(4.2vw,6.2vh),28px);box-shadow:2px 4px var(--ink)}
+  .pad-copy small{font-size:14px}
+}
+@media(orientation:portrait) and (max-height:625px){
+  .pad-title{font-size:13px;gap:6px;padding:4px 9px}
+  .pad-art{width:16svh}
+  .pad-copy strong{font-size:20px}
+  .pad-copy small{font-size:13px}
+  .pad-wrap{gap:8px}
+  .tap-dots i{width:13px}
+}
+@media(orientation:portrait) and (max-height:480px),(max-height:265px){
+  .pad-art{display:none}
+  .pad-wrap{gap:7px}
 }
 
 /* The studio lives entirely inside the shared dialog. */
@@ -1688,6 +1964,9 @@ const Art = (() => {
   // Each entry is [pitch in Hz, offset, duration]. All times are in seconds.
   const chimes = {
     tap:     [[660, 0, 0.065]],
+    ready:   [[334, 0, 0.085]],
+    flash:   [[880, 0, 0.115], [1320, 0.016, 0.12]],
+    foul:    [[262, 0, 0.13], [196, 0.09, 0.2]],
     start:   [[392, 0, 0.12], [587, 0.078, 0.17]],
     reveal:  [[523, 0, 0.14], [659, 0.085, 0.19]],
     perfect: [[523, 0, 0.15], [659, 0.07, 0.16], [784, 0.14, 0.18], [1047, 0.21, 0.28]],
@@ -4102,12 +4381,66 @@ const MatchCode=(()=>{
     if(data>=16384||goal>5000)return null;
     return {seed:code.slice(0,4),dragon:data>=8192,goal};
   }
+  // Accept a short code, a shared link or a chat message. The only output
+  // used for routing is the decoded game data. Never navigate to pasted text.
+  function resolveInvite(input){
+    const invalid={kind:'invalid'};
+    if(typeof input!=='string'||!input.trim()||input.length>512)return invalid;
+    const text=input.normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'')
+      .replace(/[‐‑‒–—−]/g,'-').trim();
+    const hits=new Map();
+    function accept(raw,type){
+      const value=type==='beat'?decodeBeat(raw):decode(raw);
+      if(!value)return false;
+      const kind=type==='beat'?type:value.guest?'report':'duel';
+      hits.set(kind==='beat'?encodeBeat(value):encode(value),{kind,value});
+      return true;
+    }
+    // A raw, correctly-sized entry must be valid in its entirety. Never
+    // silently reinterpret part of a mistyped longer code as a shorter one.
+    const compact=text.replace(/[\s-]/g,'');
+    if(/^(?:[a-z0-9]{8}|[cd][a-z0-9]{11}|[rs][a-z0-9]{17})$/i.test(compact)
+        && !/^code[\s-]/i.test(text)){
+      accept(compact,compact.length===8?'beat':'duel');
+      return hits.values().next().value||invalid;
+    }
+    if(/(?:javascript|data|file|blob):/i.test(text))return invalid;
+    let badLink=false;
+    const rest=text.replace(/[a-z][a-z0-9+.-]*:\/\/[a-z0-9._~:/?#@!$&*+;=%-]*/gi,raw=>{
+      try{
+        const url=new URL(raw.replace(/[.!?;]+$/,''));
+        const q=url.searchParams;
+        if(url.origin+url.pathname!==base||url.username||url.password||
+           ['duel','rhythm','beat'].some(k=>q.getAll(k).length>1))badLink=true;
+        else if(q.get('duel')==='1'&&!q.has('rhythm')&&!q.has('beat'))
+          badLink=!accept(decodeURIComponent(url.hash.slice(1)),'duel')||badLink;
+        else if(q.get('rhythm')==='1'&&!q.has('duel')&&!url.hash)
+          badLink=!accept(q.get('beat'),'beat')||badLink;
+        else badLink=true;
+      }catch{badLink=true}
+      return ' · ';
+    });
+    if(badLink||rest.includes('://'))return invalid;
+    // Allow the same code to appear both as text and in its URL. Grouped
+    // codes in messages follow the 4-character blocks printed on cards.
+    const message=rest.replace(/\bcode(?=\s)/gi,' ');
+    const blocks=/\b(?:[rs][a-z0-9]{3}(?:[\s-]*[a-z0-9]{4}){3}[\s-]*[a-z0-9]{2}|[cd][a-z0-9]{3}(?:[\s-]*[a-z0-9]{4}){2}|[a-z0-9]{4}[\s-]*[a-z0-9]{4})\b/gi;
+    let match;
+    while((match=blocks.exec(message))){
+      const code=match[0].replace(/[\s-]/g,'');
+      // A four-letter word before a grouped code ("join XXXX YYYY")
+      // can look like its first block. Try the next word on a mismatch.
+      if(!accept(code,code.length===8?'beat':'duel'))blocks.lastIndex=match.index+1;
+    }
+    if(hits.size>1)return {kind:'many'};
+    return hits.values().next().value||invalid;
+  }
   const pretty=code=>code.match(/.{1,4}/g).join(' ');
   const link=(code,lang)=>base+'?duel=1&lang='+lang+'#'+code;
   const total=scores=>scores.reduce((a,b)=>a+b,0);
   // A stable order makes the 3 scores unambiguous even on another device.
   const plan=(seed,getTargets)=>fields.map(id=>({id,value:getTargets(id,'vs1-'+seed)[0]}));
-  return {encode,decode,newSeed,pretty,link,plan,total,fields,encodeBeat,decodeBeat};
+  return {encode,decode,newSeed,pretty,link,plan,total,fields,encodeBeat,decodeBeat,resolveInvite};
 })();
 
 </script>
@@ -4514,24 +4847,54 @@ const Duel=(()=>{
         <strong>VS</strong>
       </div></div>`;
   }
-  function enterCode(){
-    modal(L('输入挑战码','Enter a code'),`<form id="codeForm">
-      <label for="matchInput">${L('输入挑战码、战报码，或粘贴好友发来的完整链接。','Enter a duel or result code, or paste the full link.')}</label>
-      <input id="matchInput" type="text" maxlength="512" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="XXXX XXXX XXXX">
+  function enterCode(invalidBeat=false){
+    const actions={beat:L('打开节奏复刻','Open Rhythm Echo'),duel:L('打开对决','Open duel'),report:L('查看战报','View result')};
+    modal(L('输入好友码','Enter a code'),`<form id="codeForm">
+      <label for="matchInput">${L('输入代码，或直接粘贴朋友发来的消息。','Type a code or paste your friend’s message.')}</label>
+      <input id="matchInput" type="text" enterkeyhint="go" aria-describedby="codeKinds codeError" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${L('代码或游戏链接','Code or game link')}">
+      <div id="codeKinds">
+        <span><b>8</b>${L('节奏码','Rhythm')}</span>
+        <span><b>12</b>${L('挑战码','Duel')}</span>
+        <span><b>18</b>${L('战报码','Result')}</span>
+      </div>
+      <p id="codePreview" role="status"></p>
       <p id="codeError" role="alert"></p>
-      <button class="btn primary" type="submit">${L('打开对决','Open duel')} ${icon('arrow')}</button></form>`);
-    const field=$('#matchInput');
-    field.focus();
-    field.oninput=()=>{$('#codeError').textContent='';field.removeAttribute('aria-invalid')};
+      <button class="btn primary" type="submit"><span id="codeAction"></span> ${icon('arrow')}</button></form>`);
+    const field=$('#matchInput'),error=$('#codeError'),preview=$('#codePreview');
+    function update(){
+      field.removeAttribute('aria-invalid');error.textContent='';
+      const parsed=MatchCode.resolveInvite(field.value);
+      const {kind,value}=parsed;
+      $('#codeAction').textContent=actions[kind]||L('打开','Open');
+      $('#codeKinds').hidden=!!value;
+      preview.textContent='';
+      if(value){
+        const skin=value.dragon?L('奶龙','Nailong'):L('图标','Icons');
+        const score=kind==='beat'?decimal(value.goal)+' / 50':
+          kind==='report'?textScore(value.host)+' vs '+textScore(value.guest):textScore(value.host)+' / 30';
+        preview.dataset.kind=kind;
+        preview.textContent='✓ '+skin+' · '+score;
+      }
+      return parsed;
+    }
+    function fail(message){
+      error.textContent=message;field.setAttribute('aria-invalid','true');field.focus();
+    }
+    field.oninput=update;update();field.focus();
+    if(invalidBeat)fail(L('节奏链接有误，请粘贴好友发来的完整链接或节奏码。','Check the rhythm link or enter the rhythm code.'));
     $('#codeForm').onsubmit=e=>{
       e.preventDefault();
-      const match=decode(field.value);
-      if(!match){
-        field.setAttribute('aria-invalid','true');
-        $('#codeError').textContent=L('没有认出这个码。请检查 12 位挑战码或 18 位战报码。','Check your 12-character invite or 18-character result code.');
-        field.focus();return;
+      const {kind,value}=update();
+      if(!value){
+        fail(kind==='many'?L('找到了多个代码，请一次只粘贴一个。','Several codes found. Paste just one at a time.'):
+          L('没认出这个码，请核对字符或粘贴完整游戏链接。','Check the code or paste the complete game link.'));
+        return;
       }
-      dialog.close();open(match);
+      dialog.close();
+      if(kind==='beat'){
+        onMode('practice');
+        Rhythm.enter(false,null,value);
+      }else open(value);
     };
   }
   function render(shelf){
@@ -4558,7 +4921,7 @@ const Duel=(()=>{
       </div></section>`;
     $('#goDuel').onclick=()=>start();
     if($('#different'))$('#different').onclick=()=>open(null);
-    if($('#enterCode'))$('#enterCode').onclick=enterCode;
+    if($('#enterCode'))$('#enterCode').onclick=()=>enterCode();
     if($('#duelLog'))$('#duelLog').onclick=FriendBoard.showHistory;
     if($('#lastDuel'))$('#lastDuel').onclick=()=>{
       dragon=last.dragon;selected=null;showLast=true;lobby();
@@ -4693,7 +5056,7 @@ const Duel=(()=>{
     $('#copyInvite').onclick=()=>copy(link,L('链接已复制','Link copied!'));
     $('#copyCode').onclick=()=>copy(code,L('已复制代码','Code copied!'));
   }
-  return {init,onMode,render,newRun,finish,delta,results,share,open};
+  return {init,onMode,render,newRun,finish,delta,results,share,open,enterCode};
 })();
 
 </script>
@@ -4808,27 +5171,7 @@ const Rhythm=(()=>{
     game={id:'rhythm',mode,plan:BeatMap.plan(seed),seed,goal:previous?.goal??invited?.goal??null,rows:[]};
     route(true);document.title=info().title+L(' · 凭感觉！',' · By Feel!');
     if(previous)listen();else intro();
-    if(raw&&!invited)enterCode(true);
-  }
-  function enterCode(invalid=false){
-    modal(L('输入节奏码','Enter rhythm code'),`<form id="codeForm">
-      <label for="matchInput">${L('输入朋友发来的 8 位节奏码，或粘贴同题链接。','Enter an 8-character rhythm code or paste the invite link.')}</label>
-      <input id="matchInput" maxlength="512" placeholder="XXXX XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
-      <p id="codeError" role="alert"></p><button type="submit" class="btn primary">${L('打开同一组题','Load challenge')}${icon('arrow')}</button></form>`);
-    const field=$('#matchInput');
-    const message=L('节奏码不完整或有误，请核对后再试。','Please check the rhythm code and try again.');
-    field.focus();
-    if(invalid)$('#codeError').textContent=message;
-    field.oninput=()=>{$('#codeError').textContent='';field.removeAttribute('aria-invalid')};
-    $('#codeForm').onsubmit=e=>{
-      e.preventDefault();
-      const code=MatchCode.decodeBeat(field.value);
-      if(!code){
-        field.setAttribute('aria-invalid','true');
-        $('#codeError').textContent=message;field.focus();return;
-      }
-      dialog.close();enter(false,null,code);
-    };
+    if(raw!==null&&!invited)Duel.enterCode(true);
   }
   function intro(){
     setPhase('rIntro');
@@ -4847,7 +5190,7 @@ const Rhythm=(()=>{
     </div>`);
     $('#echoStart').onclick=()=>listen();
     $('#echoBack').onclick=()=>lobby();
-    $('#echoJoin').onclick=()=>enterCode();
+    $('#echoJoin').onclick=()=>Duel.enterCode();
   }
   // Schedule audio once, then light beats against the same wall clock.
   // The visual track also works with effects off or no AudioContext.
@@ -5075,6 +5418,508 @@ const Rhythm=(()=>{
 </script>
 <script>
 'use strict';
+// Button buddies. Inline shapes can be reused in the same page without ID clashes.
+const TapArt=(()=>{
+  const ink='#211d28',white='#fffef8',gold='#ffda47',sky='#6fc7ff',coral='#ff806d',ice='#d6d5f6';
+  const svg=(box,art)=>`<svg aria-hidden="true" viewBox="0 0 ${box}" fill="none" stroke="${ink}" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`;
+  const p=(d,fill='none',w=5.3,stroke=ink)=>`<path d="${d}" fill="${fill}" stroke-width="${w}" stroke="${stroke}"/>`;
+  const oval=(x,y,rx,ry,c,w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke-width="${w}"/>`;
+  const g=(tx,shapes)=>`<g transform="${tx}">${shapes}</g>`;
+  const move=(x,y,a,shapes)=>g(`translate(${x} ${y}) rotate(${a})`,shapes);
+  const spark=(x,y,s,col=gold)=>g(`translate(${x} ${y}) scale(${s})`,p('M0-18Q3-3 15 0Q3 3 0 18Q-3 3-15 0Q-3-3 0-18Z',col,4));
+  const rope=d=>p(d,'none',12.5);
+  function sneaker(x,y,a,col){
+    return move(x,y,a,g('scale(.89)',
+      p('M-23-17Q-27-23-19-26L-4-28Q4-29 4-23L6-12-19-9Z',white,4.5)+
+      p('M-26 8Q-28-7-23-16Q-19-20-9-15L-1-17Q5-26 14-16L24-11Q40-9 38 9Q36 17 18 18H-18Q-26 16-26 8Z',col)+
+      p('M11 6Q11-6 24-11Q38-10 38 7L12 9Z',white,4)+
+      p('M-26 3Q-2 9 37 3Q41 7 37 13Q29 22-20 18Q-30 17-26 3Z',white,4.5)+
+      p('M8-15 2-9M-1-17-6-12','none',4,white)));
+  }
+  function glove(x,y,a,mirror=false){
+    return move(x,y,a,g(mirror?'scale(-1 1)':'scale(1)',
+      p('M-13 11Q-27 10-26-6Q-27-16-17-18Q-14-28-3-23Q6-31 14-20Q25-17 23-7Q30 5 19 14Q7 21-13 11Z',white)+
+      p('M-23-2Q-16 14 1 8Q18 6 22 1Q24 12 12 14L-10 12Q-24 10-23-2Z',ice,0)+
+      p('M-17-18-16-11M-3-23-2-14M14-20 13-12','none',3.8)+
+      p('M22-4Q14-7 5-6Q-7-4 2 7M-1-8-6-7',white,4.6)+
+      p('M-15 10Q-3 16 13 11Q21 8 20 19Q19 26-5 24Q-23 23-20 14Q-19 10-15 10Z',white,4.8)
+    ));
+  }
+  function eye(x,y,left){
+    return move(x,y,left?-5:3,
+      oval(0,0,15.6,19.2,white,4.4)+oval(5,1,7.7,13,ink)+oval(7,-5,2.9,3.5,white));
+  }
+  function face(blue,win,lose){
+    const cheek=blue?'#ff8491':'#f63550';
+    const cheeks=oval(-22,26,8,4,cheek)+oval(42,24,6,3.8,cheek);
+    if(lose)return cheeks+
+      p('M-15-3 0 5-15 12M34-4 21 4 34 12','none',6.6)+
+      p('M-5 33Q-1 22 5 24L12 27Q19 20 27 32','none',5.4);
+    if(win)return cheeks+
+      p('M-20 7Q-14-16 1 6M19 6Q30-17 39 6','none',6.7)+
+      p('M-9 17Q14 24 32 13C28 45-1 46-9 17Z',ink,4)+
+      p('M0 30Q8 24 21 30Q13 41 0 30Z','#ff728e',0);
+    return cheeks+eye(-8,-1,true)+eye(22,-2,false)+
+      p(blue?'M-25-16Q-13-26-2-20M19-13 36-21':'M-22-19-1-12M17-13 34-23','none',6.8)+
+      (blue?p('M-7 24Q9 30 28 22Q19 40 6 35Z',ink,3.8)+p('M7 32Q11 28 19 31Q15 36 7 32Z','#ff7890',0):
+        p('M-7 25Q4 30 27 23Q19 43-2 33Z',white,4.3));
+  }
+  function cap(blue,win,lose){
+    const base=blue?sky:coral,shade=blue?'#3978da':'#df414b';
+    return p('M-74 25V40C-69 81 69 81 74 40V25Z',ink)+
+      oval(0,24,74,30,white,5.6)+
+      oval(0,23,65,24,ink,3.4)+
+      p('M-58 23L-57-13C-54-53 55-54 57-14L58 22C56 55-50 55-58 23Z',base,5.6)+
+      p('M-55 21V-13Q-53-23-43-28Q-47 19-29 29Q-12 40 22 41C-13 46-51 37-55 21Z',shade,0)+
+      p('M-48-23C-33-45 35-48 49-24Q34-17-6-21Q-26-24-48-14Z',blue?'#99e7ff':'#ffae8b',0)+
+      p('M-37-21Q-26-30-9-30','none',6.3,white)+
+      oval(-45,-12,3.5,3.5,white)+
+      p('M-63 46Q-47 54-23 57M42 53 54 50','none',4.2,blue?'#6875aa':'#8e6e8c')+
+      face(blue,win,lose);
+  }
+  function player(side,mood='idle'){
+    const blue=side===1,win=mood==='win',lose=mood==='lose';
+    const c=blue?sky:coral;
+    const floor=oval(119,213,81,6,ink);
+    const legs=win?
+      rope('M96 118Q94 166 51 154M133 110Q130 168 177 145')+
+      sneaker(36,170,-53,c)+sneaker(193,168,-28,c):
+      lose?rope('M90 132Q62 153 80 179M140 129Q171 148 154 181')+
+      sneaker(89,194,-2,c)+sneaker(166,194,1,c):
+      rope('M102 115Q92 175 37 151M135 112Q190 127 148 176')+
+      sneaker(40,172,45,c)+sneaker(163,193,-11,c);
+    const arms=win?rope('M65 93Q24 116 35 55M163 83Q208 117 201 61'):
+      lose?rope('M57 100Q25 113 33 145M163 99Q212 110 205 145'):
+      rope('M65 84Q8 79 15 116Q22 141 53 113M164 103Q210 143 208 75');
+    const fists=win?glove(34,36,-20,true)+glove(202,37,18):
+      lose?glove(34,148,167,true)+glove(201,154,-165):
+      glove(52,95,25,true)+glove(201,58,8);
+    const extras=win?
+      spark(75,19,.66)+spark(150,15,.58)+spark(116,181,.89,white)+
+      p('M81 176 87 190M151 175 145 190M215 84 226 77M214 98 223 102M18 83 9 76M17 96 9 101'):
+      lose? p('M61 43L64 16M48 47 50 23M36 54 36 37','none',5)+
+      p('M186 46Q185 26 203 21Q202 39 186 46ZM192 59Q202 45 218 54Q206 65 192 59Z','#aeebff',4):
+      p('M28 57 7 56M41 43 17 37M48 31 39 26M157 22 162 8M171 30 185 17','none',5.1)+spark(203,151,.86,white);
+    const center=win?move(117,70,-5,cap(blue,win,lose)):
+      lose?move(113,86,6,cap(blue,win,lose)):
+      move(114,67,7,cap(blue,win,lose));
+    return svg('236 224',g(blue?'translate(236 0) scale(-1 1)':'translate(0)',floor+extras+legs+arms+center+fists));
+  }
+  function bolt(){
+    return svg('120 144',
+      p('M91 7Q99 1 97 13L81 55H106Q118 56 109 65L29 137Q21 143 23 131L39 89H14Q2 88 11 79Z',gold,7.4)+
+      p('M28 126 71 78H28L12 85H45ZM92 18 49 66H92L108 59H75Z','#ffae1d',0)+
+      p('M27 76 60 46M93 68 60 98','none',5.8,white));
+  }
+  return {player,bolt};
+})();
+
+</script>
+<script>
+'use strict';
+// A tap is measured at pointer/key down, from the frame that shows the signal.
+// Collect both timestamps even if the slower player's event is delivered first.
+const Tap=(()=>{
+  const tone=['red','blue'],keys=['A','L'],tieMs=25,limit=3200;
+  const star=`<svg aria-hidden="true" viewBox="0 0 80 80" stroke="#211d28" stroke-width="5" stroke-linejoin="round"><path d="M40 5 51 27 76 31 58 49 62 74 40 62 17 74 22 49 4 31 29 27Z" fill="#b498ff"/><path d="M36 30 40 21" stroke="#fff" stroke-linecap="round"/></svg>`;
+  const pauseIcon=`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>`;
+  const title=()=>L('双人抢拍','Tap Duel');
+  const name=i=>game.solo?(i===0?L('你','You'):L('陪练','Bot')):(i===0?L('红方','Red'):L('蓝方','Blue'));
+  const inPlay=()=>phase==='tapField'&&game?.id==='tap';
+  const timing=ms=>ms==null?'—':Math.round(ms)+' ms';
+  const stateId=()=>game.solo?'solo':'pair';
+  const ghostRecord=()=>({played:0,best:null,wins:[0,0]});
+  const record=()=>saved.tap?.[stateId()]||ghostRecord();
+  const heldKeys=new Set();
+  let jobs=[],frame=0;
+
+  function cancel(){
+    for(const id of jobs)clearTimeout(id);
+    jobs=[];cancelAnimationFrame(frame);frame=0;
+  }
+  function later(fn,time){jobs.push(setTimeout(()=>{if(inPlay())fn()},time))}
+  function raf(fn){frame=requestAnimationFrame(()=>{if(inPlay())fn()})}
+  function leaveField(){
+    cancel();heldKeys.clear();audio.silence();
+    document.body.classList.remove('tap-field');
+  }
+  function route(open){
+    if(location.protocol==='file:')return;
+    const url=new URL(location.href);
+    url.searchParams.delete('tap');
+    if(open){
+      url.searchParams.delete('duel');url.hash='';
+      url.searchParams.set('tap','1');
+    }
+    if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
+  }
+  function dispose(){
+    leaveField();route(false);
+    document.body.classList.remove('tap-page');
+  }
+  function offer(shelf){
+    shelf.insertAdjacentHTML('beforeend',`<button id="tapShortcut">
+      <span class="tap-pair" aria-hidden="true">${TapArt.player(0)}${TapArt.player(1)}</span>
+      <span><b>${title()}</b><small>${L('两个人，一台设备，同时抢按','Two players, one screen. Tap first!')}</small></span>
+      <span class="tap-jump">${icon('arrow')}</span></button>`);
+    $('#tapShortcut').onclick=()=>enter();
+  }
+  function enter(direct=false){
+    serial++;reset();audio.silence();
+    const source=direct?'practice':mode;
+    game={id:'tap',source,solo:false,feints:true,series:[0,0]};
+    route(true);displayTheme();document.body.classList.add('tap-page');intro();
+  }
+  function help(){
+    modal(title()+L('怎么玩',' rules'),`<div class="tap-help">
+      <p>${L('各点自己一侧准备，两人都准备后等闪电。竖屏时两人面对面，横屏时左右并排。电脑用 A 和 L 键。','Tap your side to get ready. Sit opposite each other in portrait or side by side in landscape. Use A and L on a keyboard.')}</p>
+      <p>${L('只有闪电出现才抢按。抢先得 1 分，提前按给对手送 1 分，先拿到 3 分获胜。星星只会干扰你，可以在开局前关闭。','Tap only when the bolt appears. The faster player earns a point. A false start gives the opponent a point. First to three wins. You can turn off the star decoys before playing.')}</p>
+      <p>${L('两人都按对或都抢跑时，相差不超过 25 毫秒算平局，无人按也不计分。切出页面会暂停，已得分数保留。','If both taps are valid or both are early, a gap of 25 ms or less is a tie. No taps means no point. Leaving the tab pauses the match and keeps the score.')}</p>
+      <p>${L('单人时你是红方。陪练从 450 毫秒起步，你每得一分，它会快 80 毫秒。','In solo mode you play red. The bot starts at 450 ms and gets 80 ms faster each time you score.')}</p>
+    </div>`);
+  }
+  function stats(){
+    modal(L('本机抢拍记录','Tap records on this device'),`<div class="tap-stats">${['pair','solo'].map((key,i)=>{
+      const entry=saved.tap?.[key]||ghostRecord();
+      return `<div><h3>${i?L('单人陪练','Solo practice'):L('同屏双人','Two players')}</h3>
+      <p>${L('完成 '+entry.played+' 局',entry.played+' played')} · ${L('最快 ','Best ')}<b>${timing(entry.best)}</b></p>
+      <div class="tap-balance"><span>${i?L('你','You'):L('红方','Red')} ${entry.wins[0]}</span><span>${i?L('陪练','Bot'):L('蓝方','Blue')} ${entry.wins[1]}</span></div></div>`;
+    }).join('')}</div><p class="fine">${L('按本机浏览器分别统计双方获胜局数，最快反应不含陪练、抢跑或没结束的对局。','Wins are saved in this browser. Best times exclude the bot, false starts and unfinished matches.')}</p>`);
+  }
+  function cast(winner=-1){
+    const fighter=i=>`<div class="tap-fighter">${TapArt.player(i,winner===-1?'idle':winner===i?'win':'lose')}</div>`;
+    return `<div class="tap-cast" aria-hidden="true">
+      <div class="tap-figures">${fighter(0)}
+        <div class="tap-emblem">${winner===-1?TapArt.bolt():icon('trophy')}</div>
+        ${fighter(1)}</div>
+      <div class="tap-labels"><span>${name(0)} <kbd>A</kbd></span><span>${name(1)} ${game.solo?'':`<kbd>L</kbd>`}</span></div>
+    </div>`;
+  }
+  function intro(){
+    leaveField();setPhase('tapIntro');
+    document.title=title()+L(' · 凭感觉！',' · By Feel!');
+    const {solo,feints}=game;
+    show(`<section class="tap-intro enter">
+      <div class="tap-poster">${cast()}</div>
+      <div class="tap-settings">
+        <div class="tap-topline"><h1>${title()}</h1><span>${L('先得 3 分','First to 3')}</span></div>
+        <div class="tap-team" role="group" aria-label="${L('选择对手','Choose opponent')}">
+          <button id="tapTwo" aria-pressed="${!solo}">${L('同屏双人','Two players')}</button>
+          <button id="tapSolo" aria-pressed="${solo}">${L('单人陪练','Solo vs bot')}</button></div>
+        <p class="tap-description">${solo?L('你是红方。每赢一分，陪练就会加速。','You play red. The bot speeds up each time you score.'):L('两人各守半屏。竖屏面对面，横屏并排。','Take one side each. Face each other in portrait or sit side by side in landscape.')}</p>
+        <div class="tap-rule">${TapArt.bolt()}<span>${L('看到闪电就抢按','Tap when you see the bolt')}<small>${L('抢跑给对手送 1 分','Tap early and they get a point.')}</small></span></div>
+        <label class="tap-rule">${star}<span>${L('星星干扰','Star decoys')}<small>${L('看到星星要忍住','Ignore the purple star.')}</small></span><input id="tapFeints" role="switch" type="checkbox" ${feints?'checked':''} aria-label="${L('星星干扰','Star decoys')}"></label>
+        <button class="btn primary" id="tapStart">${icon('play')}${solo?L('开始练手','Start practice'):L('开始抢拍','Start duel')}</button>
+        <div class="tap-fine">${L('本机最快 ','Device best ')}<b>${timing(record().best)}</b><span>·</span><button id="tapHow">${L('详细规则','How to play')}</button></div>
+      </div>
+    </section>`);
+    for(const [i,id] of ['#tapTwo','#tapSolo'].entries())$(id).onclick=()=>{
+      if(game.solo===!!i)return;
+      game.solo=!!i;audio.unlock();intro();$(id).focus({preventScroll:true});
+    };
+    $('#tapFeints').onchange=e=>{game.feints=e.target.checked};
+    $('#tapHow').onclick=help;
+    $('#tapStart').onclick=()=>begin();
+  }
+  function begin(rematch=false){
+    cancel();audio.unlock();audio.silence();
+    if(!rematch)game.series=[0,0];
+    Object.assign(game,{score:[0,0],history:[],winner:null});
+    setPhase('tapField');document.body.classList.add('tap-field');
+    $('#toast').classList.remove('show');
+    const pad=i=>`<button class="tap-pad ${tone[i]}" id="tap${i}" data-side="${i}" aria-keyshortcuts="${keys[i]}" ${game.solo&&i===1?'disabled':''}>
+      <span class="pad-wrap"><span class="pad-title"><b>${name(i)}</b>${game.solo&&i===1?'':`<kbd>${keys[i]}</kbd>`}<span class="tap-dots"></span></span>
+      <span class="pad-art">${TapArt.player(i)}</span>
+      <span class="pad-copy"><strong></strong><small></small></span></span>
+    </button>`;
+    show(`<section class="tap-arena${game.solo?' solo':''}" data-state="ready">
+      ${pad(0)}
+      <div class="tap-center">
+        <button id="tapPause" aria-label="${L('暂停','Pause')}">${pauseIcon}</button>
+        <div id="tapIndicator" role="status" aria-live="polite"><span class="tap-lamp"></span></div>
+        <button id="tapSound"></button>
+      </div>
+      ${pad(1)}
+    </section>`);
+    $('#tapPause').onclick=()=>pause(false);
+    const soundIcon=()=>{
+      const b=$('#tapSound'),on=saved.fx!==false;
+      b.innerHTML=icon(on?'volume':'mute');
+      b.setAttribute('aria-label',on?L('关闭提示音','Mute'):L('开启提示音','Unmute'));
+    };
+    soundIcon();
+    $('#tapSound').onclick=()=>{
+      saved.fx=saved.fx===false;fxIcon();persist();soundIcon();
+      if(saved.fx)audio.unlock();
+    };
+    for(const el of main.querySelectorAll('.tap-pad:not(:disabled)')){
+      const id=Number(el.dataset.side);
+      el.oncontextmenu=e=>e.preventDefault();
+      // On a shared phone the second touch is *not* the primary pointer.
+      el.onpointerdown=e=>{
+        if(e.button!==0)return;
+        e.preventDefault();
+        input(id,stamp(e));
+      };
+      el.onclick=e=>{if(e.detail===0&&!e.pointerType)input(id,stamp(e))};
+    }
+    prepare();
+  }
+  function stamp(e){
+    const now=performance.now(),time=e.timeStamp;
+    return time>0&&time<=now+1?time:now;
+  }
+  window.addEventListener('keydown',e=>{
+    if(!inPlay()||dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.repeat&&['Enter','Space'].includes(e.code)&&e.target.closest('.tap-pad')){
+      e.preventDefault();return;
+    }
+    const i=['KeyA','KeyL'].indexOf(e.code);
+    if(i<0)return;
+    e.preventDefault();
+    if(!heldKeys.has(i)&&!e.repeat){heldKeys.add(i);input(i,stamp(e))}
+  });
+  window.addEventListener('keyup',e=>{
+    const i=['KeyA','KeyL'].indexOf(e.code);
+    heldKeys.delete(i);
+  });
+  function mark(i,title,tip){
+    const el=$('#tap'+i);
+    el.querySelector('strong').textContent=title;el.querySelector('small').textContent=tip;
+    el.setAttribute('aria-label',name(i)+' · '+title+' · '+tip);
+  }
+  function lamp(what,art,label){
+    game.step=what;$('.tap-arena').dataset.state=what;
+    $('.tap-lamp').innerHTML=art;
+    $('#tapIndicator').setAttribute('aria-label',label);
+  }
+  function points(){
+    game.score.forEach((n,i)=>{
+      const dots=$('#tap'+i+' .tap-dots');
+      dots.innerHTML=[0,1,2].map(k=>`<i class="${k<n?'won':''}"></i>`).join('');
+      dots.setAttribute('aria-label',n+' / 3');
+    });
+  }
+  const pace=()=>450-80*game.score[0];
+  const readyLabel=i=>game.solo&&i===1?L('陪练就绪','Bot ready'):L('已准备','Ready');
+  const hint=i=>game.solo&&i===1?timing(pace()):L('点这里或按 '+keys[i],'Tap here or press '+keys[i]);
+  function prepare(last=null){
+    cancel();points();
+    game.armed=[false,game.solo];game.stamps=[null,null];game.go=null;
+    game.roundStart=performance.now();
+    const number=game.history.length+1;
+    lamp('ready',`<b>${L('第 '+number+' 轮','Round '+number)}</b>`,L('准备','Ready up'));
+    for(const i of [0,1]){
+      const pad=$('#tap'+i);
+      pad.classList.toggle('armed',game.armed[i]);pad.classList.remove('hit');
+      const frozen=game.solo&&i===1;
+      const mood=last?.point==null?'idle':last.point===i?'win':'lose';
+      pad.querySelector('.pad-art').innerHTML=TapArt.player(i,mood);
+      const next=frozen?readyLabel(i):last?L('点按继续','Tap to continue'):L('点按准备','Tap to ready');
+      mark(i,next,last?verdict(last,i):hint(i));
+    }
+  }
+
+  function waitForBolt(){
+    for(const i of [0,1]){
+      $('#tap'+i+' .pad-art').innerHTML=TapArt.player(i);
+      mark(i,L('等闪电','Wait'),L('现在别按','Hold off'));
+    }
+    const dots='<i></i><i></i><i></i>';
+    lamp('wait',dots,L('等待闪电','Wait for the bolt'));
+    const trick=game.feints&&Math.random()<.55;
+    const first=900+Math.random()*(trick?850:2000);
+    later(()=>{
+      if(!trick)return raf(signal);
+      lamp('star',star,L('星星','Star'));
+      later(()=>{
+        lamp('wait',dots,L('等待闪电','Wait for the bolt'));
+        later(()=>raf(signal),480+Math.random()*1150);
+      },360);
+    },first);
+  }
+  function signal(){
+    if(document.hidden)return pause(true);
+    lamp('go',TapArt.bolt(),L('闪电！','Go!'));
+    for(const i of [0,1])mark(i,L('抢！','GO!'),game.solo&&i===1?timing(pace()):L('快按这里','Tap now'));
+    game.go=performance.now();
+    if(game.solo)later(()=>input(1,game.go+pace(),true),pace());
+    audio.cue('flash');
+    later(resolve,limit);
+  }
+  function input(i,t,bot=false){
+    if(!inPlay()||dialog.open||document.hidden||game.solo&&i===1&&!bot||t<game.roundStart)return;
+    if(game.step==='ready'){
+      if(game.armed[i])return;
+      game.armed[i]=true;
+      $('#tap'+i).classList.add('armed');
+      mark(i,readyLabel(i),L('等对方准备','Waiting for the other player'));
+      audio.cue('ready');
+      if(game.armed.every(Boolean))waitForBolt();
+      return;
+    }
+    if(!['wait','star','go','early'].includes(game.step)||game.stamps[i]!=null)return;
+    if(game.go!=null&&t-game.go>limit)return;
+    game.stamps[i]=t;
+    if(game.go==null||t<game.go){
+      cancel();game.step='early';
+      // Hold the referee's decision for one extra frame so two near-simultaneous
+      // false starts count as a tie, regardless of event delivery order.
+      later(resolve,60);return;
+    }
+    $('#tap'+i).classList.add('hit');
+    if(game.stamps.every(s=>s!=null))resolve();
+    else later(resolve,520);
+  }
+  function judge(go,stamps){
+    const early=stamps.map(t=>t!=null&&(go==null||t<go));
+    const times=stamps.map((t,i)=>t==null||early[i]?null:Math.round(t-go));
+    const [a,b]=stamps;
+    let point=null,reason;
+    if(a==null&&b==null)reason='miss';
+    else if(a!=null&&b!=null&&early[0]===early[1]&&Math.abs(a-b)<=tieMs)reason=early[0]?'both':'draw';
+    else{
+      const first=b==null||a!=null&&a<b?0:1;
+      point=early[first]?1-first:first;
+      reason=early[first]?'early':'win';
+    }
+    return {point,times,reason,early};
+  }
+  function verdict(row,i){
+    const won=row.point===i;
+    if(row.reason==='miss')return L('无人抢按 · 不计分','No taps · No point');
+    if(row.reason==='both')return L('双方抢跑 · 平局','Both early · Tie');
+    if(row.reason==='early')return won?L('对手抢跑 · +1','Opponent early · +1'):L('抢跑了 · 对手 +1','Too soon · They get 1');
+    if(row.reason==='draw')return L('平局 · ','Tie · ')+timing(row.times[i]);
+    return (won?L('得分','Scored'):L('慢了一步','Too slow'))+' · '+(row.times[i]==null?L('未按','No tap'):timing(row.times[i]));
+  }
+  function resolve(){
+    if(!inPlay()||!['go','early'].includes(game.step))return;
+    cancel();
+    const row=judge(game.go,game.stamps);
+    game.history.push(row);
+    if(row.point!=null)game.score[row.point]++;
+    const end=game.score.includes(3);
+    points();
+    const tied=row.point==null;
+    const result=tied?L('平局','Tie'):'+1';
+    lamp('result',`<b>${result}</b>`,tied?result:name(row.point)+' +1');
+    $('.tap-arena').dataset.won=tied?'tie':tone[row.point];
+    for(const i of [0,1]){
+      const pad=$('#tap'+i);
+      pad.classList.remove('hit','armed');
+      pad.querySelector('.pad-art').innerHTML=TapArt.player(i,tied?'idle':i===row.point?'win':'lose');
+      mark(i,tied?L('平局','Tie'):i===row.point?L('拿下一分！','Point!'):L('差一点！','So close!'),verdict(row,i));
+    }
+    audio.cue(tied?'ready':row.reason==='early'?'foul':'reveal');
+    if(end){
+      game.winner=row.point;game.series[row.point]++;
+      saveResult();
+    }
+    later(()=>end?finish():prepare(row),end?1150:970);
+  }
+  function fastest(rows,side=null){
+    let best=null;
+    for(const row of rows){
+      if(row.reason!=='win'&&row.reason!=='draw')continue;
+      row.times.forEach((t,i)=>{
+        if(t==null||(side!=null?i!==side:game.solo&&i===1))return;
+        best=best==null?t:Math.min(best,t);
+      });
+    }
+    return best;
+  }
+  function saveResult(){
+    const entry=record(),best=fastest(game.history);
+    game.newBest=best!=null&&entry.best!=null&&best<entry.best;
+    if(best!=null)entry.best=entry.best==null?best:Math.min(best,entry.best);
+    entry.played++;entry.wins[game.winner]++;
+    (saved.tap??={})[stateId()]=entry;
+    persist();
+  }
+  function pause(auto=false){
+    if(!inPlay()||dialog.open)return;
+    // Hold on to points already earned, even if the app loses focus
+    // during the brief window for measuring the other player's tap.
+    if(game.step==='go'||game.step==='early'){
+      if(game.solo&&game.go!=null&&game.stamps[1]==null&&performance.now()>=game.go+pace())game.stamps[1]=game.go+pace();
+      if(game.stamps.some(t=>t!=null))resolve();
+    }
+    cancel();heldKeys.clear();audio.silence();
+    if(game.winner!=null)return finish(true);
+    if(game.step!=='ready'||game.armed[0]||(!game.solo&&game.armed[1]))prepare(game.history.at(-1));
+    modal(L('暂停抢拍','Paused'),`<div class="tap-balance"><span>${name(0)} ${game.score[0]}</span><span>${name(1)} ${game.score[1]}</span></div>
+      <p>${auto?L('刚才中断了。分数已保留，准备好再继续。','Play was interrupted. Your score is safe. Ready up again to continue.'):L('继续后重新准备。退出会结束这场比赛。','Ready up again to continue. Leaving ends this match.')}</p>
+      <div class="duo"><button id="tapExit" class="btn plain">${L('退出本局','Leave')}</button><button id="tapResume" class="btn">${L('继续抢拍','Resume')}</button></div>`);
+    $('#tapExit').onclick=()=>{dialog.close();intro()};
+    $('#tapResume').onclick=()=>{audio.unlock();dialog.close();main.focus({preventScroll:true})};
+  }
+  function leave(){
+    if(inPlay())return pause();
+    if(phase==='tapEnd')return intro();
+    mode=game.source;lobby();
+  }
+  function interrupt(){
+    heldKeys.clear();
+    if(inPlay()&&!dialog.open)pause(true);
+  }
+  window.addEventListener('blur',interrupt);
+  window.addEventListener('pagehide',interrupt);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
+  const portrait=matchMedia('(orientation: portrait)');
+  if(portrait.addEventListener)portrait.addEventListener('change',interrupt);
+  else portrait.addListener?.(interrupt);
+
+  function detailLine(row,i){
+    if(row.early[i])return L('抢跑','Early');
+    if(row.reason==='early'&&row.point===i)return L('得分','Point');
+    return timing(row.times[i]);
+  }
+  function rowText(r,j){
+    const label=r.reason==='draw'||r.reason==='both'?L('平局','Tie'):r.reason==='miss'?L('无人按','No taps'):L('第 '+(j+1)+' 轮','Round '+(j+1));
+    return `<li><span class="${r.point===0?'scored':''}">${detailLine(r,0)}</span><b>${label}</b><span class="${r.point===1?'scored':''}">${detailLine(r,1)}</span></li>`;
+  }
+  function finish(silent=false){
+    leaveField();setPhase('tapEnd');if(!silent)audio.cue('finish');
+    const {history,winner,score,series,solo}=game;
+    const headline=solo?winner===0?L('你赢了！','You win!'):L('陪练获胜','Bot wins!'):L(name(winner)+'获胜！',name(winner)+' wins!');
+    const best=fastest(history);
+    const games=series[0]+series[1];
+    show(`<section class="tap-end enter">
+      <div class="tap-winner">${cast(winner)}
+        <div><h1>${headline}</h1><p>${L('本场比分','Match score')}</p>
+        <div class="tap-final"><span>${name(0)}<b>${score[0]}</b></span><em>:</em><span><b>${score[1]}</b>${name(1)}</span></div></div>
+      </div>
+      <div class="tap-details">
+        <div class="tap-summary">
+          <strong>${game.newBest?L('本机新纪录','New record'):solo?L('你的最快反应','Your fastest tap'):L('本场最快反应','Fastest tap')}</strong>
+          <b>${timing(best)}</b>
+        </div>
+        <div class="duo"><button class="btn plain" id="tapOptions">${L('换个玩法','Options')}</button>
+        <button class="btn" id="tapRematch">${icon('repeat')}${L('再来一局','Rematch')}</button></div>
+        <p class="tap-series">${games>1?L('累计胜场','Series')+' · '+name(0)+' '+series[0]+' – '+series[1]+' '+name(1):L('再来一局，继续累计胜场','Rematch to keep a running score.')}</p>
+        <ol class="tap-log"><li><span>${name(0)}</span><b>${L('逐轮回顾','Recap')}</b><span>${name(1)}</span></li>${history.map(rowText).join('')}</ol>
+        <button id="tapReport">${icon('copy')}${L('复制战报','Copy results')}</button>
+      </div>
+    </section>`);
+    $('#tapOptions').onclick=intro;
+    $('#tapRematch').onclick=()=>begin(true);
+    $('#tapReport').onclick=async()=>{
+      const msg=[L('凭感觉！','By Feel!')+' · '+title(),name(0)+' '+score[0]+' – '+score[1]+' '+name(1),
+        history.map(r=>r.point===0?'🟥':r.point===1?'🟦':'⬜').join(''),
+        ...[0,1].map(i=>name(i)+L('最快 ',' best ')+timing(fastest(history,i))),
+        'https://tataka1-ed.github.io/group-assignment1/nailong.html?tap=1&lang='+L('zh','en')].join('\n');
+      try{await navigator.clipboard.writeText(msg);toast(L('战报和游戏链接已复制','Results and link copied!'))}
+      catch{modal(L('复制战报','Copy results'),`<textarea id="manual" readonly aria-label="${L("战报","Report")}"></textarea>`);$('#manual').value=msg;$('#manual').select()}
+    };
+  }
+  function translate(){if(phase==='tapIntro')intro();else if(phase==='tapEnd')finish(true)}
+  return {enter,leave,dispose,translate,help,stats,offer};
+})();
+
+</script>
+<script>
+'use strict';
 const requestedLang=new URLSearchParams(location.search).get('lang');
 let language=requestedLang;
 if(!['en','zh'].includes(language)){
@@ -5275,7 +6120,7 @@ function reset(){
   clearTimeout(timer);audio.stop();Dragon.stop();held=null;drag=null;
 }
 function setPhase(next){
-  phase=next;$('#language').hidden=!['lobby','summary','rIntro','rEnd'].includes(phase);
+  phase=next;$('#language').hidden=!['lobby','summary','rIntro','rEnd','tapIntro','tapEnd'].includes(phase);
   for(const id of ['#stats','#help'])$(id).disabled=['ready','memory','holding','loading','rListen','rTap','rFinish'].includes(phase);
   $('#fx').disabled=phase==='rListen';
   document.body.classList.toggle('in-round',phase!=='lobby');
@@ -5322,6 +6167,7 @@ $('#language').onclick=()=>{
   }
   clearTimeout(toastTimer);$('#toast').classList.remove('show');
   localizeHeader();
+  if(game?.id==='tap')return Tap.translate();
   if(game?.id==='rhythm')return Rhythm.translate();
   if(phase==='summary'){summary(true);return;}
   lobby();if(nickname!=null&&$('#alias'))$('#alias').value=nickname;
@@ -5332,6 +6178,7 @@ for(const t of ['classic','dragon'])$('#'+t).onclick=()=>{
   audio.cue('tap');saved.theme=t;dragon=t==='dragon';persist();lobby();
 };
 function lobby(){
+  if(game?.id==='tap')Tap.dispose();
   if(game?.id==='rhythm')Rhythm.dispose();
   serial++;reset();game=null;setPhase('lobby');displayTheme();
   document.title=L('凭感觉！','By Feel!')+' · '+themeName();
@@ -5410,6 +6257,7 @@ function select(next,silent=false){
   const shelf=$('#shelf');
   if(mode==='duel'){
     Duel.render(shelf);
+    if($('#enterCode'))Tap.offer(shelf);
   }else if(mode==='practice'){
     shelf.innerHTML=`<div class="cards">${practiceIds.map(id=>`<button class="card ${id}" data-game="${id}">${illustration(id)}
       <span class="card-title label">${rules(id).title}</span><span class="desc">${rules(id).desc}</span>
@@ -5453,12 +6301,14 @@ function select(next,silent=false){
   Dragon.mount(shelf);
 }
 $('#help').onclick=()=>{
+  if(game?.id==='tap')return Tap.help();
   modal(L(themeName()+'玩法','How to play · '+themeName()),`<p>${L("每轮满分 10 分，还原得越准，得分越高。","The closer you get, the more you score. Each round is worth 10 points.")}</p>${practiceIds.map(id=>`<div class="rules ${id}"><div class="tinyart">${illustration(id)}</div><div><h3>${rules(id).title}</h3><p>${rules(id).hint}</p></div></div>`).join('')}
   <p class="fine">${L("练习每轮能回看一次。每日 5 题只记首次完成的成绩。冲榜有 3 颗心，每 3 轮提高及格线。","Practice gives you one replay per round. Daily counts your first finish. Ranked gives you three hearts and gets harder every three rounds.")}</p>
   <p class="fine">${L("好友对决各玩相同的 3 题，按总分决胜。把同一条邀请发给多位好友，再打开他们的战报，即可在好友榜上比较成绩。也可以在好友榜点「同机接力」轮流玩。","Play the same three rounds. Share one invite with everyone, then open their result links in this browser to compare scores. Choose Pass & play on the board to take turns on one device.")}</p>`);
   Dragon.mount(dialog);
 };
 $('#stats').onclick=()=>{
+  if(game?.id==='tap')return Tap.stats();
   const page=book();
   modal(L("我的战绩 · ","My scores · ")+themeName(),`<div class="stats-row titles"><span>${L("练习","Practice")}</span><span>${L("局数","Games")}</span><span>${L("最高分","Best")}</span><span>${L("最近一局","Last")}</span></div>
   ${practiceIds.map(id=>`<div class="stats-row ${id}"><strong>${short(id)}</strong><span>${page[id]?.count||0}</span><span>${page[id]?decimal(page[id].best):'—'}</span><span>${page[id]?decimal(page[id].last):'—'}</span></div>`).join('')}
@@ -5466,6 +6316,7 @@ $('#stats').onclick=()=>{
   <p class="fine">${L("战绩保存在当前浏览器，经典版和奶龙版分开统计。","This browser saves scores separately for Classic and Nailong.")}</p>`);
 };
 function goHome(){
+  if(game?.id==='tap')return Tap.leave();
   if(game?.id==='rhythm')return Rhythm.leave();
   if(!game||phase==='summary'||done()){lobby();return;}
   const restart=['ready','memory','holding'].includes(phase);
@@ -5822,8 +6673,14 @@ function summary(silent=false){
   };
 }
 Duel.init();
-if(mode!=='duel'&&new URL(location.href).searchParams.get('rhythm')==='1')Rhythm.enter(true);
-else lobby();
+const launchOptions=new URLSearchParams(location.search);
+if(mode!=='duel'&&launchOptions.get('rhythm')==='1')Rhythm.enter(true);
+else if(mode!=='duel'&&launchOptions.get('tap')==='1')Tap.enter(true);
+else if(mode!=='duel'&&launchOptions.get('join')==='1'){
+  const url=new URL(location.href);url.searchParams.delete('join');
+  if(location.protocol!=='file:')try{history.replaceState(null,'',url)}catch{}
+  mode='duel';lobby();Duel.enterCode();
+}else lobby();
 
 </script>
 <!--
