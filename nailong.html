@@ -1373,6 +1373,110 @@ body.tap-field main{padding:0;margin:0}
  .tap-skins{margin-top:14px}
 }
 
+/* Optional, playable comic panel. Keep match controls available throughout. */
+#warmLink{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:32px;padding:6px 12px;background:var(--yellow);box-shadow:2px 2px var(--ink);font-weight:780;color:var(--ink)}
+.tickle{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;container-type:inline-size;background:#ffda47;border-right:var(--edge);overflow:hidden;--pop:#ff887c;--line:clamp(2px,.77cqw,4px)}
+.tickle:before,.tickle:after{content:'';z-index:-1;position:absolute;inset:0;background:repeating-conic-gradient(from 9deg at 31% 58%,#fff5 0deg 8deg,transparent 8deg 19deg)}
+.tickle:after{background:radial-gradient(#5639164a 1.2px,transparent 1.3px) 0 0/7px 7px;mask-image:radial-gradient(ellipse,transparent 25%,#000)}
+#tickTarget{width:100%;display:grid;grid-template-rows:auto 1fr auto;place-items:center;flex:1;min-height:0;padding:5cqw 0 0;position:relative;font-family:system-ui,"PingFang SC",sans-serif;font-weight:900;-webkit-touch-callout:none}
+#tickTarget>*{pointer-events:none}
+#tickTarget:focus-visible{outline-offset:-7px;border-radius:16px}
+.tick-head{display:flex;align-items:center;justify-content:space-between;width:89%;font-size:clamp(13px,3.65cqw,18px);font-weight:800}
+.tick-head>span:first-child{background:var(--ink);color:white;padding:.23em .85em;transform:rotate(-4deg);border-radius:5px;letter-spacing:.04em}
+#tickBest{font-variant-numeric:tabular-nums}
+.tick-scene{width:100%;aspect-ratio:400/240;display:block;position:relative}
+.tick-doodles{width:100%;height:100%;position:absolute;inset:0}
+.tick-pic{position:absolute;bottom:9%;left:28%;height:83%;width:45%;object-fit:contain;filter:url(#decal);transform:translateX(-50%) rotate(-4deg);visibility:hidden}
+.tick-pic[data-pose=dragon]{transform:translateX(-50%) scaleX(-1) rotate(3deg)}
+.tick-pic[data-pose=fallen]{left:26%;height:48%}
+.tickle[data-pose=dragon] [data-pose=dragon],.tickle[data-pose=fallen] [data-pose=fallen],.tickle[data-pose=laughing] [data-pose=laughing],.tickle[data-pose=joy] [data-pose=joy]{visibility:visible}
+#tickBubble{position:absolute;display:grid;place-items:center;top:20%;left:47%;width:48%;min-height:37%;padding:1.8cqw 2cqw;transform:rotate(5deg);border:var(--line) solid;border-radius:48%;background:var(--paper);font-size:6.4cqw;line-height:1.12;letter-spacing:-.04em;box-shadow:.5cqw 1cqw var(--ink);text-wrap:balance}
+#tickBubble:after{content:'';position:absolute;left:12%;bottom:-10%;width:4cqw;height:4cqw;background:var(--paper);border-bottom:var(--line) solid;border-left:var(--line) solid;transform:skew(-23deg) rotate(-15deg)}
+#tickEffect{position:absolute;left:60%;top:59%;font:1000 italic 10cqw/1 system-ui;letter-spacing:-.075em;color:#fffef5;paint-order:stroke fill;-webkit-text-stroke:1.45cqw var(--ink);text-shadow:.65cqw 1.15cqw var(--ink);transform:rotate(-10deg)}
+.tick-action{display:flex;align-items:center;justify-content:center;gap:2cqw;min-width:59%;min-height:13cqw;border:var(--line) solid;border-radius:100px;background:var(--pop);padding:.4cqw 4cqw;font-size:5.6cqw;line-height:1.25;box-shadow:.6cqw 1cqw var(--ink);transform:rotate(-2deg)}
+.tick-action .icon{width:1.05em}
+.tick-foot{min-height:15cqw;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:1cqw 1.5cqw 0;font-size:clamp(12px,3.75cqw,18px);font-weight:700}
+#tickSend:not([hidden]){display:inline-flex;gap:1cqw;align-items:center;border:2px solid;border-radius:2.5em;background:var(--paper);padding:.33em .7em;font-size:inherit;font-weight:820}
+.tickle[data-act=nap],.tickle[data-act=miss],.tickle[data-act=early]{background:#bca8ff;--pop:white}
+.tickle[data-act=wait]{--pop:#fffef9}
+.tickle[data-act=laugh]{background:#ff9078;--pop:#ffdf42}
+.tickle[data-act=hit]{background:#78e7c7;--pop:#ffdf42}
+.tickle[data-act=hit] #tickBubble{font-size:7.7cqw}
+@media(prefers-reduced-motion:no-preference){
+ .tickle[data-act=idle] .tick-action{animation:nudge-tick 2.8s 1.3s ease-in-out 2}
+ .tickle[data-act=idle] .tick-scene{animation:panel-in .38s cubic-bezier(.2,.88,.35,1.22)}
+ .tickle[data-act=idle] #tickBubble,.tickle[data-act=hit] #tickBubble,.tickle[data-act=early] #tickBubble{animation:say-it .27s .14s ease-out backwards}
+ .tickle[data-act=laugh] #tickEffect{animation:tick-ha .22s ease-out}
+ @keyframes panel-in{from{translate:-25% 0;opacity:0}}
+ @keyframes say-it{from{scale:.25;opacity:0}}
+ @keyframes tick-ha{from{scale:1.5}}
+ @keyframes nudge-tick{0%,20%,100%{translate:0 0}8%{translate:0 -5px}14%{translate:0 1px}}
+}
+@media(max-width:700px){
+ .tickle{border:0;border-bottom:var(--edge)}
+ #tickTarget{display:block;padding:0;height:clamp(165px,60cqw,245px);flex:none}
+ .tick-scene{width:96%;position:absolute;top:0;left:0;height:100%}
+ .tick-head{position:absolute;top:3%;left:46%;width:51%;font-size:clamp(10px,3.25cqw,14px);z-index:1}
+ .tick-head>span:first-child{padding:.18em .5em}
+ #tickBubble{top:22%;min-height:32%;left:48%;width:50%;font-size:5.65cqw}
+ .tick-action{position:absolute;width:45%;min-width:0;right:5%;bottom:17%;font-size:5.1cqw;padding:.4cqw;gap:1.4cqw;min-height:12cqw}
+ .tick-foot{position:absolute;bottom:1%;right:2%;width:51%;min-height:12%;padding:0;pointer-events:none;line-height:1.2;font-size:clamp(10px,3.28cqw,14px)}
+ #tickEffect{top:10%;left:3%;font-size:6.6cqw}
+ .tickle[data-act=wait] #tickEffect{left:4%;top:12%}
+ .tickle[data-act=wait] .tick-action .icon,.tickle[data-act=nap] .tick-action .icon{display:none}
+ .tick-doodles path,.tick-doodles circle{display:none}
+ .tick-foot{justify-content:center;text-align:center}
+ .tickle[data-pose=fallen] #tickEffect{left:16%;top:18%;font-size:10cqw}
+ .tickle[data-act=hit] #tickEffect{display:none}
+ .tickle[data-act=hit] .tick-foot{font-size:clamp(12px,3.6cqw,16px)}
+ .tickle[data-act=hit] .tick-foot{width:96%;min-height:17%;justify-content:space-between;padding:0 3%}
+ .tickle[data-act=hit] .tick-pic{bottom:20%;height:76%}
+ .tickle[data-act=hit] .tick-doodles ellipse{transform:translateY(-25px)}
+ .tickle[data-act=hit] .tick-action{bottom:21%}
+ #tickSend{pointer-events:auto;min-height:32px}
+}
+@media(max-width:700px) and (max-height:690px){
+ #tickTarget{height:clamp(145px,28svh,188px)}
+ .tick-head,.tick-foot{font-size:11px}
+ .tickle[data-act=hit] .tick-action{bottom:24%}
+ .tickle[data-act=hit] .tick-pic{bottom:23%;height:71%}
+ .tick-action{min-height:35px;font-size:16px}
+ #tickBubble{font-size:17px;padding:3px}
+ .tickle[data-act=hit] #tickBubble{font-size:21px}
+}
+
+
+/* A shallow phone screen still has room for the entire practice panel. */
+@media(min-width:701px) and (max-height:580px){
+ .tap-intro:has(.tickle){overflow:visible;background:transparent;border:none;border-radius:0;box-shadow:none;gap:14px;grid-template-columns:44% 1fr;align-items:start}
+ .tickle,.tickle+.tap-settings{border:var(--edge);border-radius:20px;background-color:var(--paper);box-shadow:3px 4px var(--ink)}
+ .tickle[data-act=idle],.tickle[data-act=wait]{background-color:var(--yellow)}
+ .tickle{position:sticky;top:10px}
+ .tickle #tickTarget{padding-top:9px}
+ .tickle .tick-scene{width:min(95%,82svh)}
+ .tickle #tickBubble{font-size:min(6cqw,5.1svh)}
+ .tickle .tick-foot{min-height:40px;font-size:13px}
+ .tickle .tick-action{min-height:37px;font-size:18px}
+ .tickle .tick-head{font-size:12px}
+ .tap-page:has(.tickle) header{padding-block:6px}
+ .tap-page .tap-intro:has(.tickle){margin-top:3px}
+ .tickle+.tap-settings{padding:14px}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .tickle #tickTarget{height:clamp(171px,55svh,220px)}
+ .tickle .tick-scene{width:93%}
+ .tickle #tickBubble{left:51%;font-size:18px}
+}
+
+@media(max-width:700px){
+ .practice-foot:has(#warmLink){flex-wrap:wrap;gap:10px 14px}
+ .practice-foot:has(#warmLink)>span{width:100%;text-align:center}
+ .practice-foot #warmLink,.practice-foot #doodle{font-size:14px;padding:6px 13px}
+}
+@media(max-width:360px){
+ .tick-head{width:54%;left:44%;font-size:10px}
+}
+
 /* The studio lives entirely inside the shared dialog. */
 dialog:has(.nl-studio){width:min(474px,calc(100% - 28px));padding:20px;max-height:92dvh;overscroll-behavior:contain}
 dialog:has(.nl-studio) .modal-head{margin:0 0 14px}
@@ -5588,6 +5692,141 @@ const TapArt=(()=>{
 </script>
 <script>
 'use strict';
+// A self-contained, optional reaction game on the poster. Match scores are untouched.
+const Warmup=(()=>{
+  const limit=3000;
+  let session=null;
+  const poster=()=>`<section class="tickle" data-act="idle" aria-label="${L('逗笑奶龙','Tickle Nailong')}">
+    <button id="tickTarget" type="button" aria-describedby="tickCaption">
+      <span class="tick-head"><span>${L('开场热身','WARM-UP')}</span><span id="tickBest"></span></span>
+      <span class="tick-scene" aria-hidden="true">
+        <svg class="tick-doodles" viewBox="0 0 400 240" fill="none" stroke="#211d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="112" cy="219" rx="81" ry="6" fill="#211d28"/>
+          <path d="M60 48 47 29M49 60 27 51M44 75l-21-1M363 134l12-12m-6 25 16-4"/>
+          <path d="M34 139q1 21 17 24-15 3-17 24-3-21-17-24 15-3 17-24ZM331 3q1 17 15 20-13 2-15 20-2-17-14-20 12-3 14-20Z" fill="white"/>
+          <path d="M186 18l-9 21 18-4-9 20 33-34-18 4 5-11Z" fill="#ff857f"/>
+          <circle cx="373" cy="69" r="6" fill="#85ebcf"/>
+          <path d="M225 180c-21 17-53 11-58-7m-5 13 3-17 16 7"/>
+        </svg>
+        ${['dragon','fallen','laughing','joy'].map(id=>Dragon.sprite(id,'','tick-pic')).join('')}
+        <span id="tickBubble"></span><span id="tickEffect"></span>
+      </span>
+      <span class="tick-action"><span id="tickPrompt"></span>${icon('arrow')}</span>
+    </button>
+    <div class="tick-foot"><span role="status" aria-live="polite" id="tickCaption"></span>
+      <button id="tickSend" hidden>${icon('send')}${L('发起挑战','Challenge')}</button></div>
+  </section>`;
+  function stop(){
+    if(!session)return;
+    session.abort.abort();clearTimeout(session.clock);cancelAnimationFrame(session.frame);
+    session=null;audio.silence();
+  }
+  function reset(){if(session?.running)session.reset()}
+  function mount(){
+    stop();
+    const box=$('.tickle'),target=$('#tickTarget'),share=$('#tickSend'),caption=$('#tickCaption');
+    const s=session={abort:new AbortController(),running:false};
+    const {signal}=s.abort,goal=game.beat;
+    const best=()=>saved.tickleBest?L('最佳 ','Best ')+saved.tickleBest+' ms':L('不计胜负','Just for fun');
+    let shownAt,score,lastJoke=-1;
+    const later=(fn,ms)=>{clearTimeout(s.clock);s.clock=setTimeout(()=>{
+      if(session===s&&s.running&&box.isConnected&&!document.hidden&&!dialog.open)fn();
+      else if(session===s)reset();
+    },ms)};
+    function showAct(act,pose,line,action,hint,effect=''){
+      box.dataset.act=act;box.dataset.pose=pose;
+      $('#tickBest').textContent=goal?L('好友 ','Beat ')+goal+' ms':best();
+      $('#tickBubble').textContent=line;$('#tickEffect').textContent=effect;
+      $('#tickPrompt').textContent=action;caption.textContent=hint;
+      target.setAttribute('aria-label',line+' · '+action);
+      share.hidden=act!=='hit';
+    }
+    function halt(quiet=true){
+      clearTimeout(s.clock);cancelAnimationFrame(s.frame);s.running=false;
+      if(quiet)audio.silence();
+    }
+    s.reset=()=>{
+      halt();
+      showAct('idle','dragon',goal?L('敢比我快？','Beat me?'):L('我才不会笑！','I won’t laugh!'),
+        L('戳戳肚皮','Tickle me'),goal?L('笑了再拍，赢过好友','Tap again on a laugh!'):L('等它笑了再拍！','Tap again on a laugh!'),'?!');
+    };
+    const retry=()=>L('再逗一次','Try again');
+    function miss(){
+      halt();showAct('miss','fallen',L('笑累了…','All tired out!'),retry(),L('等它大笑就按','Tap as soon as he laughs'),'Zzz');
+    }
+    function laugh(){
+      s.frame=requestAnimationFrame(()=>{
+        if(session!==s||!s.running)return;
+        if(document.hidden||dialog.open)return reset();
+        showAct('laugh','laughing',L('哈哈哈！','HAHAHA!'),L('拍！','TAP!'),L('现在就按','Tap now'),'HA!');
+        shownAt=performance.now();
+        if(saved.fx!==false&&!audio.laughCue())audio.cue('flash');
+        later(miss,limit);
+      });
+    }
+    function tease(){
+      audio.silence();audio.unlock();
+      if(saved.fx!==false)audio.prepareLaugh();
+      audio.cue('tap');s.running=true;shownAt=null;
+      const jokes=[L('有点痒…','It tickles…'),L('我能憋住！','Still serious!'),L('别挠这里！','Not there!')];
+      lastJoke=(lastJoke+1+Math.floor(Math.random()*(lastJoke<0?3:2)))%3;
+      const wait=()=>showAct('wait','dragon',jokes[lastJoke],L('忍住…','Wait…'),L('等它大笑再按','Wait for the laugh'),'…');
+      wait();
+      const fake=game.feints&&(!saved.tickleBest||Math.random()<.66);
+      later(()=>{
+        if(!fake)return laugh();
+        showAct('nap','fallen',L('睡着了？','Asleep?'),L('先别按','Hold on'),L('躺平是假的！','It’s a fake nap!'),'Zzz');
+        later(()=>{wait();later(laugh,350+Math.random()*1080)},540);
+      },650+Math.random()*(fake?620:1500));
+    }
+    function press(e){
+      if(dialog.open||document.hidden||session!==s)return;
+      if(!s.running)return tease();
+      const t=e.timeStamp>0&&e.timeStamp<=performance.now()+1?e.timeStamp:performance.now();
+      if(shownAt==null||t<shownAt){
+        const nap=box.dataset.act==='nap';halt();audio.cue('foul');
+        return showAct('early','fallen',nap?L('上当了！','Gotcha!'):L('我没笑呀！','Too soon!'),retry(),
+          nap?L('躺平时别按，等它笑','Just a nap. Wait!'):L('抢跑啦，笑了再拍','Wait for the laugh!'),'Zzz');
+      }
+      if(t-shownAt>limit)return miss();
+      score=Math.max(1,Math.round(t-shownAt));halt(false);
+      const record=!saved.tickleBest||score<saved.tickleBest;
+      if(record){saved.tickleBest=score;persist()}
+      const diff=score-goal;
+      const result=goal?(diff===0?L('平手！','A tie!'):diff<0?L('快了 '+(-diff)+' ms',(-diff)+' ms faster'):L('慢了 '+diff+' ms',diff+' ms slower')):
+        record?L('热身新纪录！','New best!'):L('热身完成！','Nice tap!');
+      showAct('hit','joy',score+' ms',retry(),result,score<300?'WOW!':'HA!');
+      // Let the original laugh finish instead of cutting it off on quick taps.
+    }
+    target.onpointerdown=e=>{
+      if(e.button!==0||!e.isPrimary)return;
+      e.preventDefault();press(e);
+    };
+    target.onkeydown=e=>{
+      if(!['Enter','Space'].includes(e.code))return;
+      e.preventDefault();if(!e.repeat)press(e);
+    };
+    target.onclick=e=>{if(!e.detail&&!e.pointerType)press(e)};
+    share.onclick=async()=>{
+      const link='https://tataka1-ed.github.io/group-assignment1/nailong.html?tap=1&skin=nailong&lang='+L('zh','en')+'&beat='+score;
+      const msg=L('奶龙一笑，我用了 '+score+' 毫秒。你能更快吗？','I tapped in '+score+' ms when Nailong laughed. Can you beat me?')+'\n'+link;
+      try{await navigator.clipboard.writeText(msg);if(s===session)toast(L('已复制成绩和挑战链接','Time and challenge link copied!'))}
+      catch{
+        if(s!==session)return;
+        reset();modal(L('复制挑战链接','Copy challenge'),'<textarea readonly id="manual"></textarea>');
+        $('#manual').value=msg;$('#manual').select();
+      }
+    };
+    document.addEventListener('click',e=>{if(!box.contains(e.target))reset()},{signal,capture:true});
+    target.addEventListener('blur',reset,{signal});
+    s.reset();
+  }
+  return {poster,mount,stop,reset};
+})();
+
+</script>
+<script>
+'use strict';
 // A tap is measured at pointer/key down, from the frame that shows the signal.
 // Collect both timestamps even if the slower player's event is delivered first.
 const Tap=(()=>{
@@ -5629,6 +5868,7 @@ const Tap=(()=>{
   let jobs=[],frame=0;
 
   function cancel(){
+    Warmup.stop();
     for(const id of jobs)clearTimeout(id);
     jobs=[];cancelAnimationFrame(frame);frame=0;
   }
@@ -5643,10 +5883,14 @@ const Tap=(()=>{
     const url=new URL(location.href);
     url.searchParams.delete('tap');
     url.searchParams.delete('skin');
+    url.searchParams.delete('beat');
     if(open){
       url.searchParams.delete('duel');url.hash='';
       url.searchParams.set('tap','1');
-      if(themed())url.searchParams.set('skin','nailong');
+      if(themed()){
+        url.searchParams.set('skin','nailong');
+        if(game.beat)url.searchParams.set('beat',game.beat);
+      }
     }
     if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
   }
@@ -5666,11 +5910,14 @@ const Tap=(()=>{
     serial++;reset();audio.silence();
     const source=direct?'practice':mode;
     const nailong=direct?new URLSearchParams(location.search).get('skin')==='nailong':dragon;
-    game={id:'tap',source,nailong,solo:false,feints:true,series:[0,0]};
+    const target=Number(new URLSearchParams(location.search).get('beat'));
+    const beat=direct&&nailong&&Number.isInteger(target)&&target>=1&&target<=3000?target:null;
+    game={id:'tap',source,nailong,beat,solo:false,feints:true,series:[0,0]};
     route(true);displayTheme();document.body.classList.add('tap-page');intro();
   }
   function help(){
     modal(title()+L('怎么玩',' rules'),`<div class="tap-help">
+      ${themed()?`<p>${L('点黄色海报逗逗奶龙。等它笑出声再点一次，测测反应时间。热身单独记最佳，点「发起挑战」可以让朋友挑战你的成绩。','Tap the poster, then tap again when Nailong laughs. Warm-ups have their own best time. Send a challenge to let a friend race your time.')}</p>`:''}
       <p>${L('各点自己一侧准备。竖屏时两人面对面，横屏时左右并排。电脑用 A 和 L 键。','Tap your side to get ready. Sit opposite each other in portrait or side by side in landscape. Use A and L on a keyboard.')}</p>
       <p>${themed()?L('看到奶龙大笑、闪电亮起就抢按。躺平是干扰，可以在开局前关闭。静音也能玩。抢先得 1 分，抢跑给对方送 1 分，先拿 3 分获胜。','Tap when Nailong laughs and the bolt appears. Ignore naps or turn them off before you start. Sound is optional. First tap wins a point. Early taps give it away. First to three wins.'):L('只有闪电出现才抢按。抢先得 1 分，提前按给对手送 1 分，先拿到 3 分获胜。星星只会干扰你，可以在开局前关闭。','Tap only when the bolt appears. The faster player earns a point. A false start gives the opponent a point. First to three wins. You can turn off the star decoys before playing.')}</p>
       <p>${L('两人都按对或都抢跑时，相差不超过 25 毫秒算平局，无人按也不计分。切出页面会暂停，已得分数保留。','If both taps are valid or both are early, a gap of 25 ms or less is a tie. No taps means no point. Leaving the tab pauses the match and keeps the score.')}</p>
@@ -5700,7 +5947,7 @@ const Tap=(()=>{
     document.title=title()+L(' · 凭感觉！',' · By Feel!');
     const {solo,feints}=game;
     show(`<section class="tap-intro enter">
-      <div class="tap-poster">${cast()}</div>
+      ${themed()?Warmup.poster():`<div class="tap-poster">${cast()}</div>`}
       <div class="tap-settings">
         <div class="tap-topline"><h1>${title()}</h1><span>${L('先得 3 分','First to 3')}</span></div>
         <div class="tap-skins" role="group" aria-label="${L('抢拍风格','Duel style')}">
@@ -5717,6 +5964,7 @@ const Tap=(()=>{
         <div class="tap-fine">${L('本机最快 ','Device best ')}<b>${timing(record().best)}</b><span>·</span><button id="tapHow">${L('详细规则','How to play')}</button></div>
       </div>
     </section>`);
+    if(themed())Warmup.mount();
     for(const [i,id] of ['#tapArcade','#tapNailong'].entries())$(id).onclick=()=>{
       if(game.nailong===!!i)return;
       game.nailong=!!i;route(true);intro();$(id).focus({preventScroll:true});
@@ -5725,7 +5973,7 @@ const Tap=(()=>{
       if(game.solo===!!i)return;
       game.solo=!!i;audio.unlock();intro();$(id).focus({preventScroll:true});
     };
-    $('#tapFeints').onchange=e=>{game.feints=e.target.checked};
+    $('#tapFeints').onchange=e=>{game.feints=e.target.checked;Warmup.reset()};
     $('#tapHow').onclick=help;
     $('#tapStart').onclick=()=>begin();
   }
@@ -5970,6 +6218,7 @@ const Tap=(()=>{
   }
   function interrupt(){
     heldKeys.clear();
+    Warmup.reset();
     if(inPlay()&&!dialog.open)pause(true);
   }
   window.addEventListener('blur',interrupt);
@@ -6371,9 +6620,12 @@ function select(next,silent=false){
     shelf.innerHTML=`<div class="cards">${practiceIds.map(id=>`<button class="card ${id}" data-game="${id}">${illustration(id)}
       <span class="card-title label">${rules(id).title}</span><span class="desc">${rules(id).desc}</span>
       <span class="start">${icon('play')}${L("开始练习","Play")}</span></button>`).join('')}</div>
-      <div class="practice-foot"><span>${L("单项 5 轮 · 每题可回看一次","5 rounds · 1 replay each")}</span>${dragon?`<button id="doodle">${icon('brush')}${L("自由涂鸦","Doodle")}</button>`:''}</div>`;
+      <div class="practice-foot"><span>${L("单项 5 轮 · 每题可回看一次","5 rounds · 1 replay each")}</span>${dragon?`<button id="warmLink">${icon('bolt')}${L('逗笑奶龙','Tickle Nailong')}</button><button id="doodle">${icon('brush')}${L("自由涂鸦","Doodle")}</button>`:''}</div>`;
     for(const b of shelf.querySelectorAll('.card'))b.onclick=()=>b.dataset.game==='rhythm'?Rhythm.enter():start(b.dataset.game);
-    if($('#doodle'))$('#doodle').onclick=()=>openStudio('#ffca45');
+    if($('#doodle')){
+      $('#doodle').onclick=()=>openStudio('#ffca45');
+      $('#warmLink').onclick=()=>Tap.enter();
+    }
   }else if(mode==='daily'){
     const result=today(),plan=planFor('daily',null,day());
     shelf.innerHTML=`<section class="special daily-panel">
