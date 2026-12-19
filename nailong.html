@@ -1312,6 +1312,67 @@ body.tap-field main{padding:0;margin:0}
   .pad-wrap{gap:7px}
 }
 
+/* Style and opponent are independent choices. */
+.tap-skins{display:flex;align-items:center;gap:10px;margin:20px 0 12px}
+.tap-skins button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-height:44px;border:2px solid var(--ink);border-radius:13px;background:#fff;font-size:16px;font-weight:800}
+.tap-skins button[aria-pressed=true]{box-shadow:2px 3px var(--ink);background:#9addff}
+#tapNailong[aria-pressed=true]{background:var(--yellow)}
+.tap-skins :is(svg,canvas){width:26px;height:32px;object-fit:contain}
+.tap-skins+.tap-team{margin-top:12px}
+.tap-dragon{display:block;position:relative;aspect-ratio:200 / 170;width:100%;isolation:isolate}
+.tap-dragon canvas{position:absolute;left:0;top:0;width:100%;height:98%;object-fit:contain;filter:url(#decal)}
+.tap-dragon.side-0 canvas{transform:scaleX(-1)}
+.tap-dragon svg{position:absolute;inset:0;width:100%;height:100%}
+.tap-dragon.side-1 svg{transform:scaleX(-1)}
+.tap-dragon b{position:absolute;right:1%;top:4%;font:1000 1em/1 system-ui,sans-serif;letter-spacing:-.065em;color:#fffef8;-webkit-text-stroke:.24em var(--ink);paint-order:stroke fill;text-shadow:1px 3px var(--ink);transform:rotate(16deg)}
+.tap-dragon.side-1 b{right:auto;left:1%;transform:rotate(-16deg)}
+.tap-dragon.pose-fallen b{top:1%;color:#d3bcff}
+.tap-dragon.pose-fallen canvas{top:19%;height:73%}
+.tap-dragon.pose-fallen svg{display:none}
+.tap-dragon.pose-dragon svg{opacity:.6}
+.tap-fighter,.pad-art{container-type:inline-size}
+.tap-dragon{font-size:15cqw}
+.tap-pair .tap-dragon{width:50%}
+.tap-pair .tap-dragon :is(b,svg){display:none}
+.tap-nailong .tap-poster,.tap-nailong .tap-winner{background:linear-gradient(110deg,#ff9589 0 49.5%,var(--ink) 49.7% 50.3%,#91dcff 50.5%)}
+.tap-nailong .tap-figures{padding-inline:2%}
+.tap-nailong .tap-fighter{transform:rotate(-6deg)}
+.tap-nailong .tap-fighter:last-child{transform:rotate(6deg)}
+.tap-nailong .tap-emblem{top:55%;width:17%;left:41.5%;z-index:1}
+.tap-nailong .tap-winner .tap-emblem{top:35%;width:14%;left:43%}
+.tap-nailong .tap-winner .icon{width:100%;height:auto}
+.tap-nailong .pad-art{aspect-ratio:200 / 170;position:relative}
+.pad-art .tap-dragon{position:absolute;inset:0;visibility:hidden}
+[data-state=ready] [data-mood=idle] .pose-dragon,
+:is([data-state=ready],[data-state=result]) [data-mood=win] .pose-joy,
+:is([data-state=ready],[data-state=result]) [data-mood=lose] .pose-fallen,
+[data-state=result] [data-mood=idle] .pose-dragon,
+[data-state=wait] .pose-dragon,
+[data-state=star] .pose-fallen,
+[data-state=go] .pose-laughing{visibility:visible}
+.tap-nailong [data-state=star] .tap-lamp{background:#eae2ff}
+.tap-nailong [data-state=go] .pad-copy strong{background:#ffde46}
+@media(max-width:700px){
+ .tap-skins{margin:13px auto 10px}
+ .tap-skins button{font-size:15px;min-height:39px}
+ .tap-skins+.tap-team{margin-top:10px}
+ .tap-skins :is(svg,canvas){height:28px}
+ .tap-nailong .tap-poster{padding-top:16px}
+}
+@media(max-width:372px),(max-width:700px) and (max-height:720px){
+ .tap-skins{margin:9px 0 7px}
+ .tap-skins button{min-height:35px;font-size:14px}
+ .tap-skins+.tap-team{margin-top:7px}
+ .tap-skins :is(svg,canvas){height:25px}
+}
+@media(min-width:701px) and (max-height:800px){
+ .tap-intro{margin-top:16px}
+ .tap-settings{padding-block:20px}
+ .tap-rule{padding-block:9px}
+ .tap-description{margin-bottom:10px}
+ .tap-skins{margin-top:14px}
+}
+
 /* The studio lives entirely inside the shared dialog. */
 dialog:has(.nl-studio){width:min(474px,calc(100% - 28px));padding:20px;max-height:92dvh;overscroll-behavior:contain}
 dialog:has(.nl-studio) .modal-head{margin:0 0 14px}
@@ -1957,6 +2018,16 @@ const Art = (() => {
     current = play(sample, context.currentTime, length, 0.225);
     return true;
   }
+  // A short, non-looping effect. Unlike the pitch quiz this respects mute,
+  // can be cut off immediately, and never starts late after decoding.
+  function laughCue() {
+    if (!sfx || current || !laughBuffer || !unlock()) return false;
+    clearEffects();
+    const sample = context.createBufferSource();
+    sample.buffer = laughBuffer;
+    effects.add(play(sample, context.currentTime, 0.88, 0.22, true));
+    return true;
+  }
   function tuneLaugh(cents) {
     current?.source.playbackRate?.setTargetAtTime(laughRate(cents), context.currentTime, 0.009);
   }
@@ -2006,7 +2077,7 @@ const Art = (() => {
   }
   window.addEventListener('pagehide', silence);
   document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
-  window.SenseAudio = { unlock, setSfx, cue, beats, silence, tone, begin, tune, stop, prepareLaugh, laugh, tuneLaugh };
+  window.SenseAudio = { unlock, setSfx, cue, beats, silence, tone, begin, tune, stop, prepareLaugh, laugh, laughCue, tuneLaugh };
 })();
 
 </script>
@@ -5523,11 +5594,35 @@ const Tap=(()=>{
   const tone=['red','blue'],keys=['A','L'],tieMs=25,limit=3200;
   const star=`<svg aria-hidden="true" viewBox="0 0 80 80" stroke="#211d28" stroke-width="5" stroke-linejoin="round"><path d="M40 5 51 27 76 31 58 49 62 74 40 62 17 74 22 49 4 31 29 27Z" fill="#b498ff"/><path d="M36 30 40 21" stroke="#fff" stroke-linecap="round"/></svg>`;
   const pauseIcon=`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>`;
-  const title=()=>L('双人抢拍','Tap Duel');
+  const themed=()=>game?.id==='tap'&&game.nailong;
+  const title=(skin=themed())=>skin?L('奶龙抢拍','Nailong Tap'):L('双人抢拍','Tap Duel');
+  const decoyLabel=()=>themed()?L('躺平干扰','Fake naps'):L('星星干扰','Star decoys');
+  const waiting=()=>themed()?L('等奶龙大笑','Wait for the laugh'):L('等待闪电','Wait for the bolt');
+  const snooze=`<svg aria-hidden="true" viewBox="0 0 80 80" stroke="#211d28" stroke-width="4" stroke-linejoin="round" fill="#b498ff"><path d="M6 34h39v9L25 61h21v11H5V62l20-17H6zM42 6h30v8L58 28h16v9H42v-8l15-14H42z"/></svg>`;
+  // Each side gets the same pose change, upright from its player's seat.
+  function sticker(pose,i){
+    return `<span aria-hidden="true" class="tap-dragon pose-${pose} side-${i}">${Dragon.sprite(pose)}
+      <svg viewBox="0 0 200 170" fill="none" stroke="#211d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffef8" d="M166 91q2 16 13 18-11 2-13 18-2-16-13-18 11-2 13-18Z"/>
+      <path d="M32 59 16 55m20-8-14-12m23 4-5-15"/></svg>
+      ${pose==='fallen'?'<b>Zzz</b>':pose==='laughing'||pose==='joy'?'<b>HA!</b>':''}</span>`;
+  }
+  function fighterArt(i,mood){
+    if(!themed())return TapArt.player(i,mood);
+    return sticker(mood==='lose'?'fallen':mood==='win'?'laughing':i?'joy':'laughing',i);
+  }
+  // Mount every pose once so the timed frame never waits for an image.
+  function padArt(i){
+    return themed()?['dragon','laughing','fallen','joy'].map(pose=>sticker(pose,i)).join(''):TapArt.player(i);
+  }
+  function pose(i,mood='idle'){
+    const art=$('#tap'+i+' .pad-art');
+    if(themed())art.dataset.mood=mood;
+    else art.innerHTML=TapArt.player(i,mood);
+  }
   const name=i=>game.solo?(i===0?L('你','You'):L('陪练','Bot')):(i===0?L('红方','Red'):L('蓝方','Blue'));
   const inPlay=()=>phase==='tapField'&&game?.id==='tap';
   const timing=ms=>ms==null?'—':Math.round(ms)+' ms';
-  const stateId=()=>game.solo?'solo':'pair';
+  const stateId=(solo=game.solo)=>themed()?(solo?'nailongSolo':'nailongPair'):(solo?'solo':'pair');
   const ghostRecord=()=>({played:0,best:null,wins:[0,0]});
   const record=()=>saved.tap?.[stateId()]||ghostRecord();
   const heldKeys=new Set();
@@ -5547,39 +5642,43 @@ const Tap=(()=>{
     if(location.protocol==='file:')return;
     const url=new URL(location.href);
     url.searchParams.delete('tap');
+    url.searchParams.delete('skin');
     if(open){
       url.searchParams.delete('duel');url.hash='';
       url.searchParams.set('tap','1');
+      if(themed())url.searchParams.set('skin','nailong');
     }
     if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
   }
   function dispose(){
     leaveField();route(false);
-    document.body.classList.remove('tap-page');
+    document.body.classList.remove('tap-page','tap-nailong');
   }
   function offer(shelf){
     shelf.insertAdjacentHTML('beforeend',`<button id="tapShortcut">
-      <span class="tap-pair" aria-hidden="true">${TapArt.player(0)}${TapArt.player(1)}</span>
-      <span><b>${title()}</b><small>${L('两个人，一台设备，同时抢按','Two players, one screen. Tap first!')}</small></span>
+      <span class="tap-pair" aria-hidden="true">${dragon?sticker('laughing',0)+sticker('joy',1):TapArt.player(0)+TapArt.player(1)}</span>
+      <span><b>${title(dragon)}</b><small>${dragon?L('大笑就按，躺平别按','Tap the laugh, skip the nap!'):L('两个人，一台设备，同时抢按','Two players, one screen. Tap first!')}</small></span>
       <span class="tap-jump">${icon('arrow')}</span></button>`);
+    Dragon.mount($('#tapShortcut'));
     $('#tapShortcut').onclick=()=>enter();
   }
   function enter(direct=false){
     serial++;reset();audio.silence();
     const source=direct?'practice':mode;
-    game={id:'tap',source,solo:false,feints:true,series:[0,0]};
+    const nailong=direct?new URLSearchParams(location.search).get('skin')==='nailong':dragon;
+    game={id:'tap',source,nailong,solo:false,feints:true,series:[0,0]};
     route(true);displayTheme();document.body.classList.add('tap-page');intro();
   }
   function help(){
     modal(title()+L('怎么玩',' rules'),`<div class="tap-help">
-      <p>${L('各点自己一侧准备，两人都准备后等闪电。竖屏时两人面对面，横屏时左右并排。电脑用 A 和 L 键。','Tap your side to get ready. Sit opposite each other in portrait or side by side in landscape. Use A and L on a keyboard.')}</p>
-      <p>${L('只有闪电出现才抢按。抢先得 1 分，提前按给对手送 1 分，先拿到 3 分获胜。星星只会干扰你，可以在开局前关闭。','Tap only when the bolt appears. The faster player earns a point. A false start gives the opponent a point. First to three wins. You can turn off the star decoys before playing.')}</p>
+      <p>${L('各点自己一侧准备。竖屏时两人面对面，横屏时左右并排。电脑用 A 和 L 键。','Tap your side to get ready. Sit opposite each other in portrait or side by side in landscape. Use A and L on a keyboard.')}</p>
+      <p>${themed()?L('看到奶龙大笑、闪电亮起就抢按。躺平是干扰，可以在开局前关闭。静音也能玩。抢先得 1 分，抢跑给对方送 1 分，先拿 3 分获胜。','Tap when Nailong laughs and the bolt appears. Ignore naps or turn them off before you start. Sound is optional. First tap wins a point. Early taps give it away. First to three wins.'):L('只有闪电出现才抢按。抢先得 1 分，提前按给对手送 1 分，先拿到 3 分获胜。星星只会干扰你，可以在开局前关闭。','Tap only when the bolt appears. The faster player earns a point. A false start gives the opponent a point. First to three wins. You can turn off the star decoys before playing.')}</p>
       <p>${L('两人都按对或都抢跑时，相差不超过 25 毫秒算平局，无人按也不计分。切出页面会暂停，已得分数保留。','If both taps are valid or both are early, a gap of 25 ms or less is a tie. No taps means no point. Leaving the tab pauses the match and keeps the score.')}</p>
       <p>${L('单人时你是红方。陪练从 450 毫秒起步，你每得一分，它会快 80 毫秒。','In solo mode you play red. The bot starts at 450 ms and gets 80 ms faster each time you score.')}</p>
     </div>`);
   }
   function stats(){
-    modal(L('本机抢拍记录','Tap records on this device'),`<div class="tap-stats">${['pair','solo'].map((key,i)=>{
+    modal(themed()?L('奶龙抢拍记录','Nailong Tap records'):L('本机抢拍记录','Tap records on this device'),`<div class="tap-stats">${[stateId(false),stateId(true)].map((key,i)=>{
       const entry=saved.tap?.[key]||ghostRecord();
       return `<div><h3>${i?L('单人陪练','Solo practice'):L('同屏双人','Two players')}</h3>
       <p>${L('完成 '+entry.played+' 局',entry.played+' played')} · ${L('最快 ','Best ')}<b>${timing(entry.best)}</b></p>
@@ -5587,7 +5686,7 @@ const Tap=(()=>{
     }).join('')}</div><p class="fine">${L('按本机浏览器分别统计双方获胜局数，最快反应不含陪练、抢跑或没结束的对局。','Wins are saved in this browser. Best times exclude the bot, false starts and unfinished matches.')}</p>`);
   }
   function cast(winner=-1){
-    const fighter=i=>`<div class="tap-fighter">${TapArt.player(i,winner===-1?'idle':winner===i?'win':'lose')}</div>`;
+    const fighter=i=>`<div class="tap-fighter">${fighterArt(i,winner===-1?'idle':winner===i?'win':'lose')}</div>`;
     return `<div class="tap-cast" aria-hidden="true">
       <div class="tap-figures">${fighter(0)}
         <div class="tap-emblem">${winner===-1?TapArt.bolt():icon('trophy')}</div>
@@ -5597,22 +5696,31 @@ const Tap=(()=>{
   }
   function intro(){
     leaveField();setPhase('tapIntro');
+    document.body.classList.toggle('tap-nailong',themed());
     document.title=title()+L(' · 凭感觉！',' · By Feel!');
     const {solo,feints}=game;
     show(`<section class="tap-intro enter">
       <div class="tap-poster">${cast()}</div>
       <div class="tap-settings">
         <div class="tap-topline"><h1>${title()}</h1><span>${L('先得 3 分','First to 3')}</span></div>
+        <div class="tap-skins" role="group" aria-label="${L('抢拍风格','Duel style')}">
+          <button id="tapArcade" aria-pressed="${!themed()}">${TapArt.bolt()}${L('街机版','Arcade')}</button>
+          <button id="tapNailong" aria-pressed="${themed()}">${Dragon.sprite('laughing')}${L('奶龙版','Nailong')}</button>
+        </div>
         <div class="tap-team" role="group" aria-label="${L('选择对手','Choose opponent')}">
           <button id="tapTwo" aria-pressed="${!solo}">${L('同屏双人','Two players')}</button>
           <button id="tapSolo" aria-pressed="${solo}">${L('单人陪练','Solo vs bot')}</button></div>
         <p class="tap-description">${solo?L('你是红方。每赢一分，陪练就会加速。','You play red. The bot speeds up each time you score.'):L('两人各守半屏。竖屏面对面，横屏并排。','Take one side each. Face each other in portrait or sit side by side in landscape.')}</p>
-        <div class="tap-rule">${TapArt.bolt()}<span>${L('看到闪电就抢按','Tap when you see the bolt')}<small>${L('抢跑给对手送 1 分','Tap early and they get a point.')}</small></span></div>
-        <label class="tap-rule">${star}<span>${L('星星干扰','Star decoys')}<small>${L('看到星星要忍住','Ignore the purple star.')}</small></span><input id="tapFeints" role="switch" type="checkbox" ${feints?'checked':''} aria-label="${L('星星干扰','Star decoys')}"></label>
+        <div class="tap-rule">${TapArt.bolt()}<span>${themed()?L('奶龙大笑就抢按','Tap when Nailong laughs'):L('看到闪电就抢按','Tap when you see the bolt')}<small>${L('抢跑给对手送 1 分','Tap early and they get a point.')}</small></span></div>
+        <label class="tap-rule">${themed()?snooze:star}<span>${decoyLabel()}<small>${themed()?L('看到奶龙躺平要忍住','Don’t tap when he naps.'):L('看到星星要忍住','Ignore the purple star.')}</small></span><input id="tapFeints" role="switch" type="checkbox" ${feints?'checked':''} aria-label="${decoyLabel()}"></label>
         <button class="btn primary" id="tapStart">${icon('play')}${solo?L('开始练手','Start practice'):L('开始抢拍','Start duel')}</button>
         <div class="tap-fine">${L('本机最快 ','Device best ')}<b>${timing(record().best)}</b><span>·</span><button id="tapHow">${L('详细规则','How to play')}</button></div>
       </div>
     </section>`);
+    for(const [i,id] of ['#tapArcade','#tapNailong'].entries())$(id).onclick=()=>{
+      if(game.nailong===!!i)return;
+      game.nailong=!!i;route(true);intro();$(id).focus({preventScroll:true});
+    };
     for(const [i,id] of ['#tapTwo','#tapSolo'].entries())$(id).onclick=()=>{
       if(game.solo===!!i)return;
       game.solo=!!i;audio.unlock();intro();$(id).focus({preventScroll:true});
@@ -5623,13 +5731,14 @@ const Tap=(()=>{
   }
   function begin(rematch=false){
     cancel();audio.unlock();audio.silence();
+    if(themed()&&saved.fx!==false)audio.prepareLaugh();
     if(!rematch)game.series=[0,0];
     Object.assign(game,{score:[0,0],history:[],winner:null});
     setPhase('tapField');document.body.classList.add('tap-field');
     $('#toast').classList.remove('show');
     const pad=i=>`<button class="tap-pad ${tone[i]}" id="tap${i}" data-side="${i}" aria-keyshortcuts="${keys[i]}" ${game.solo&&i===1?'disabled':''}>
       <span class="pad-wrap"><span class="pad-title"><b>${name(i)}</b>${game.solo&&i===1?'':`<kbd>${keys[i]}</kbd>`}<span class="tap-dots"></span></span>
-      <span class="pad-art">${TapArt.player(i)}</span>
+      <span class="pad-art">${padArt(i)}</span>
       <span class="pad-copy"><strong></strong><small></small></span></span>
     </button>`;
     show(`<section class="tap-arena${game.solo?' solo':''}" data-state="ready">
@@ -5650,7 +5759,7 @@ const Tap=(()=>{
     soundIcon();
     $('#tapSound').onclick=()=>{
       saved.fx=saved.fx===false;fxIcon();persist();soundIcon();
-      if(saved.fx)audio.unlock();
+      if(saved.fx){audio.unlock();if(themed())audio.prepareLaugh()}
     };
     for(const el of main.querySelectorAll('.tap-pad:not(:disabled)')){
       const id=Number(el.dataset.side);
@@ -5714,7 +5823,7 @@ const Tap=(()=>{
       pad.classList.toggle('armed',game.armed[i]);pad.classList.remove('hit');
       const frozen=game.solo&&i===1;
       const mood=last?.point==null?'idle':last.point===i?'win':'lose';
-      pad.querySelector('.pad-art').innerHTML=TapArt.player(i,mood);
+      pose(i,mood);
       const next=frozen?readyLabel(i):last?L('点按继续','Tap to continue'):L('点按准备','Tap to ready');
       mark(i,next,last?verdict(last,i):hint(i));
     }
@@ -5722,29 +5831,29 @@ const Tap=(()=>{
 
   function waitForBolt(){
     for(const i of [0,1]){
-      $('#tap'+i+' .pad-art').innerHTML=TapArt.player(i);
-      mark(i,L('等闪电','Wait'),L('现在别按','Hold off'));
+      pose(i);
+      mark(i,themed()?L('等它笑','Wait'):L('等闪电','Wait'),L('现在别按','Hold off'));
     }
     const dots='<i></i><i></i><i></i>';
-    lamp('wait',dots,L('等待闪电','Wait for the bolt'));
+    lamp('wait',dots,waiting());
     const trick=game.feints&&Math.random()<.55;
     const first=900+Math.random()*(trick?850:2000);
     later(()=>{
       if(!trick)return raf(signal);
-      lamp('star',star,L('星星','Star'));
+      lamp('star',themed()?snooze:star,themed()?L('躺平','Nap'):L('星星','Star'));
       later(()=>{
-        lamp('wait',dots,L('等待闪电','Wait for the bolt'));
+        lamp('wait',dots,waiting());
         later(()=>raf(signal),480+Math.random()*1150);
       },360);
     },first);
   }
   function signal(){
     if(document.hidden)return pause(true);
-    lamp('go',TapArt.bolt(),L('闪电！','Go!'));
+    lamp('go',TapArt.bolt(),themed()?L('大笑！','Laugh!'):L('闪电！','Go!'));
     for(const i of [0,1])mark(i,L('抢！','GO!'),game.solo&&i===1?timing(pace()):L('快按这里','Tap now'));
     game.go=performance.now();
     if(game.solo)later(()=>input(1,game.go+pace(),true),pace());
-    audio.cue('flash');
+    if(!themed()||!audio.laughCue())audio.cue('flash');
     later(resolve,limit);
   }
   function input(i,t,bot=false){
@@ -5808,7 +5917,7 @@ const Tap=(()=>{
     for(const i of [0,1]){
       const pad=$('#tap'+i);
       pad.classList.remove('hit','armed');
-      pad.querySelector('.pad-art').innerHTML=TapArt.player(i,tied?'idle':i===row.point?'win':'lose');
+      pose(i,tied?'idle':i===row.point?'win':'lose');
       mark(i,tied?L('平局','Tie'):i===row.point?L('拿下一分！','Point!'):L('差一点！','So close!'),verdict(row,i));
     }
     audio.cue(tied?'ready':row.reason==='early'?'foul':'reveal');
@@ -5908,7 +6017,7 @@ const Tap=(()=>{
       const msg=[L('凭感觉！','By Feel!')+' · '+title(),name(0)+' '+score[0]+' – '+score[1]+' '+name(1),
         history.map(r=>r.point===0?'🟥':r.point===1?'🟦':'⬜').join(''),
         ...[0,1].map(i=>name(i)+L('最快 ',' best ')+timing(fastest(history,i))),
-        'https://tataka1-ed.github.io/group-assignment1/nailong.html?tap=1&lang='+L('zh','en')].join('\n');
+        'https://tataka1-ed.github.io/group-assignment1/nailong.html?tap=1'+(themed()?'&skin=nailong':'')+'&lang='+L('zh','en')].join('\n');
       try{await navigator.clipboard.writeText(msg);toast(L('战报和游戏链接已复制','Results and link copied!'))}
       catch{modal(L('复制战报','Copy results'),`<textarea id="manual" readonly aria-label="${L("战报","Report")}"></textarea>`);$('#manual').value=msg;$('#manual').select()}
     };
